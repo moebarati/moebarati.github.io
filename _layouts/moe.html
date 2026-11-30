@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · Moe Barati</title>
+  {% if page.url == "/" %}
+    <meta name="description" content="Moe Barati, knowledge engineer and content architect based in Antwerp, Belgium.">
+  {% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asul&amp;family=Instrument+Serif&amp;family=Radley&amp;display=swap">
+  <link rel="stylesheet" href="/assets/moe/site.css">
+</head>
+<body id="site">
+  <header class="moe-header">
+    <a class="moe-brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>
+      <span class="moe-signature" aria-hidden="true"></span>
+      <span>Moe Barati</span>
+    </a>
+    <nav class="moe-desktop moe-links" aria-label="Main menu">
+      {% include moe-navigation.html %}
+    </nav>
+    <details class="moe-menu">
+      <summary><span class="moe-menu-icon" aria-hidden="true"></span>Menu</summary>
+      <nav class="moe-links" aria-label="Mobile menu">
+        {% include moe-navigation.html %}
+      </nav>
+    </details>
+  </header>
+  <main class="moe-pages">
+    {{ content }}
+  </main>
+  <footer class="moe-footer">
+    <div>
+      <p>© {{ "now" | date: "%Y" }} · All rights reserved.</p>
+      <a href="#site">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+    <img class="moe-drawing" src="/assets/moe/portrait-illustration.webp" alt="Illustrated portrait of Moe Barati" width="1536" height="1536">
+  </footer>
+</body>
+</html>

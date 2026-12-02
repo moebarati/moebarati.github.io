@@ -180,7 +180,23 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-writing-list li { border-top: 1px solid var(--rule); padding: 16px 0; }
 #site .moe-writing-list h2 { line-height: 1.25; }
 #site .moe-writing-list p { margin-top: 6px; }
-#site .moe-writing-list .moe-writing-meta { font-size: var(--type-small); }
+#site .moe-writing-meta { font-size: var(--type-small); }
+
+#site .moe-post { max-width: 680px; }
+#site .moe-post-header .moe-title { margin-top: 12px; }
+#site .moe-post-body {
+  margin-top: 24px;
+  font-family: Asul, Georgia, serif;
+  line-height: 1.62;
+}
+#site .moe-post-body p + p { margin-top: 1em; }
+#site .moe-post-tags { overflow-wrap: anywhere; }
+#site .moe-post-credit {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--type-small);
+}
 #site .moe-cv { max-width: 680px; }
 #site .moe-cv-section { margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--rule); }
 #site .moe-cv-section h2 { font-family: Asul, Georgia, serif; line-height: 1.2; margin-bottom: 12px; }

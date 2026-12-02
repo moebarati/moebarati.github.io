@@ -14,3 +14,6 @@ layout: moe
     <p>Also posted on LinkedIn.</p>
   </footer>
 </article>
+{% if site.feedback_origin %}
+  {% include moe-post-feedback.html %}
+{% endif %}

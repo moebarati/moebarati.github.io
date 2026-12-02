@@ -24,9 +24,9 @@ permalink: /selected-work/
               <h3 id="work-title-{{ work.id | escape }}">
                 {{ work.title | escape }}{% if work.title_fa %} <bdi lang="fa" dir="rtl">{{ work.title_fa | escape }}</bdi>{% endif %}
               </h3>
-              {% if work.credit %}<p>{{ work.credit | escape }}</p>{% endif %}
+              {% if work.credit %}<p class="moe-work-meta">{{ work.credit | escape }}</p>{% endif %}
               <p>{{ work.description | escape }}</p>
-              {% if work.isbn %}<p>ISBN {{ work.isbn | escape }}</p>{% endif %}
+              {% if work.isbn %}<p class="moe-work-meta">ISBN {{ work.isbn | escape }}</p>{% endif %}
               {% assign work_url = work.url %}
               {% unless work_url contains "://" %}{% assign work_url = work_url | relative_url %}{% endunless %}
               <p><a class="moe-work-action" href="{{ work_url | escape }}"{% if work.download %} download{% endif %}>{{ work.action | escape }}</a></p>

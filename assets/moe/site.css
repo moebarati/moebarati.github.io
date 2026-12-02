@@ -295,8 +295,15 @@ h6 { font-size: var(--type-h6) !important; }
   display: grid;
   gap: 7px;
 }
-#site .moe-work-copy h3 { line-height: 1.25; }
+#site .moe-work-copy h3 {
+  font-family: "DM Serif Text", Radley, Georgia, serif;
+  line-height: 1.25;
+}
 #site .moe-work-copy h3 bdi { display: inline-block; margin-inline-start: 0.25em; }
+#site .moe-work-copy .moe-work-meta {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  color: #46574e !important;
+}
 #site .moe-work-action,
 #site .moe-works-controls button {
   display: inline-flex;

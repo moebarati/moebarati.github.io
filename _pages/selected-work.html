@@ -1,17 +1,47 @@
 ---
 layout: moe
-title: "Selected Work"
+title: "Selected Works"
 permalink: /selected-work/
 ---
-<article class="moe-page">
-  <h1 class="moe-title">Selected Work</h1>
-  <ul class="moe-writing-list" role="list">
-    <li>
-      <h2>50-Word Stories · <bdi lang="fa" dir="rtl">داستان‌های ۵۰ کلمه‌ای</bdi></h2>
-      <p>Compiled and translated from English into Persian · Amin Negar Publications, 2020</p>
-      <p>While I was a translation student, I selected and translated 150 stories from FiftyWordStories.com, looking for humour that would also work for Persian readers. The book presents each translation alongside its English original and includes a foreword by Tim Sevenhuysen, the site’s founder.</p>
-      <p>ISBN 978-622-683532-9</p>
-      <p><a href="{{ '/files/50-word-stories.pdf' | relative_url }}">Read the book (PDF)</a></p>
-    </li>
-  </ul>
+<article class="moe-page moe-works">
+  <h1 class="moe-title">Selected Works</h1>
+  <div class="moe-works-layout" data-works-carousel>
+    <nav class="moe-works-index" aria-label="Work sections">
+      {% for section in site.data.selected_works %}
+      {% assign first_work = section.works | first %}
+      <a href="#work-{{ first_work.id | escape }}" data-works-target="{{ section.id | escape }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ section.title | escape }}</a>
+      {% endfor %}
+    </nav>
+    <div class="moe-works-stage">
+      <div class="moe-works-panels" data-works-panels>
+        {% for section in site.data.selected_works %}
+        {% for work in section.works %}
+        <section class="moe-works-panel" id="work-{{ work.id | escape }}" data-works-section="{{ section.id | escape }}" aria-labelledby="work-title-{{ work.id | escape }}">
+          <h2>{{ section.title | escape }}</h2>
+          <div class="moe-work">
+            <img class="moe-work-thumbnail" src="{{ work.thumbnail | relative_url }}" alt="{{ work.thumbnail_alt | escape }}">
+            <div class="moe-work-copy">
+              <h3 id="work-title-{{ work.id | escape }}">
+                {{ work.title | escape }}{% if work.title_fa %} <bdi lang="fa" dir="rtl">{{ work.title_fa | escape }}</bdi>{% endif %}
+              </h3>
+              {% if work.credit %}<p>{{ work.credit | escape }}</p>{% endif %}
+              <p>{{ work.description | escape }}</p>
+              {% if work.isbn %}<p>ISBN {{ work.isbn | escape }}</p>{% endif %}
+              {% assign work_url = work.url %}
+              {% unless work_url contains "://" %}{% assign work_url = work_url | relative_url %}{% endunless %}
+              <p><a class="moe-work-action" href="{{ work_url | escape }}"{% if work.download %} download{% endif %}>{{ work.action | escape }}</a></p>
+            </div>
+          </div>
+        </section>
+        {% endfor %}
+        {% endfor %}
+      </div>
+      <div class="moe-works-controls" data-works-controls hidden>
+        <button type="button" data-works-previous>Previous</button>
+        <span data-works-position aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-works-next>Next</button>
+      </div>
+    </div>
+  </div>
 </article>
+<script src="{{ '/assets/moe/selected-works.js' | relative_url }}" defer></script>

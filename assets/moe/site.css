@@ -170,6 +170,17 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-about-actions a { display: inline-flex; min-height: 44px; align-items: center; }
 #site .moe-copy { max-width: 46ch; }
 #site .moe-tagline { color: var(--teal) !important; margin-bottom: 8px; }
+
+#site .moe-writing-list {
+  max-width: 680px;
+  padding: 0;
+  margin: 26px 0 0;
+  list-style: none;
+}
+#site .moe-writing-list li { border-top: 1px solid var(--rule); padding: 16px 0; }
+#site .moe-writing-list h2 { line-height: 1.25; }
+#site .moe-writing-list p { margin-top: 6px; }
+#site .moe-writing-list .moe-writing-meta { font-size: var(--type-small); }
 #site .moe-cv { max-width: 680px; }
 #site .moe-cv-section { margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--rule); }
 #site .moe-cv-section h2 { font-family: Asul, Georgia, serif; line-height: 1.2; margin-bottom: 12px; }

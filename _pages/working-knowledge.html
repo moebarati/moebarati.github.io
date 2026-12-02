@@ -7,7 +7,7 @@ permalink: /working-knowledge/
   <h1 class="moe-title">Working Knowledge</h1>
   <p class="moe-tagline">Professional writing on knowledge engineering and AI.</p>
   <p class="moe-copy">I write about knowledge graphs, ontologies, provenance and what it takes to make an AI answer easier to check.</p>
-  {% assign articles = site.pages | where: "layout", "moe-post" | sort: "published_on" %}
+  {% assign articles = site.pages | where: "layout", "moe-post" | sort: "published_on" | reverse %}
   <ol class="moe-writing-list" role="list">
     {% for article in articles %}
     <li>

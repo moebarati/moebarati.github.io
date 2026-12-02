@@ -1,0 +1,19 @@
+name = "working-knowledge-feedback"
+main = "worker.mjs"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://moebarati.github.io"
+MODERATION_URL = "https://<worker-host>/moderation"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "working-knowledge-feedback"
+database_id = "<database-id>"
+
+[[send_email]]
+name = "NOTIFICATIONS"
+
+[triggers]
+crons = ["0 * * * *"]

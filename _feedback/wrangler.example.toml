@@ -12,8 +12,8 @@ binding = "DB"
 database_name = "working-knowledge-feedback"
 database_id = "<database-id>"
 
-[[send_email]]
-name = "NOTIFICATIONS"
+[secrets]
+required = ["GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN", "EMAIL_TO", "RATE_KEY", "MODERATION_KEY"]
 
 [triggers]
 crons = ["0 * * * *"]

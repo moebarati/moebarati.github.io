@@ -9,11 +9,19 @@ the site configuration is set to the deployed Worker's HTTPS origin.
    `wrangler.toml` and set the database ID and moderation URL.
 2. Apply `schema.sql` with
    `npx wrangler d1 execute working-knowledge-feedback --remote --file=schema.sql`.
-3. Set up a sending domain in Cloudflare Email Service and verify the owner's
-   notification address. Set `EMAIL_FROM`, `EMAIL_TO`, `RATE_KEY`, and
-   `MODERATION_KEY` with `wrangler secret put`. Use independent random secrets
-   for the two keys. Keep real credentials and addresses out of the repository.
-4. Deploy with `npx wrangler deploy`. Once the backend serves the expected
+3. Use a dedicated Google Cloud project to enable the Gmail API and create an
+   OAuth client. For one owner, [Google Auth Platform Personal mode](https://support.google.com/cloud/answer/15544987#quick_setup)
+   limits authorization to the app creator's Gmail account. Create a Desktop
+   app client and authorize it with offline access and the
+   `https://www.googleapis.com/auth/gmail.send` scope to obtain a refresh token.
+   [Google's Desktop app OAuth guide](https://developers.google.com/identity/protocols/oauth2/native-app)
+   describes the consent and token steps.
+4. Set `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, and
+   `EMAIL_TO` as Worker secrets. Use the same Gmail address that authorized the
+   OAuth client for `EMAIL_TO`, which is both the sender and recipient. Also set
+   `RATE_KEY` and `MODERATION_KEY` as separate random Worker secrets. Keep
+   credentials and the email address out of the repository.
+5. Deploy with `npx wrangler deploy`. Once the backend serves the expected
    response, set `feedback_origin` in the GitHub Pages site's `_config.yml`
    and verify the form on an article.
 

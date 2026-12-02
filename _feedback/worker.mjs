@@ -94,16 +94,72 @@ async function publicState(env, article) {
   return { counts: Object.fromEntries(counts.results.map(row => [row.kind, row.count])), comments: comments.results };
 }
 
-async function sendEmail(env, subject, text) {
-  if (!env.NOTIFICATIONS || !env.EMAIL_FROM || !env.EMAIL_TO) throw new Error('Notification email is not configured.');
-  await env.NOTIFICATIONS.send({ from: env.EMAIL_FROM, to: env.EMAIL_TO, subject, text });
+async function gmailAccessToken(env) {
+  const response = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    body: new URLSearchParams({
+      client_id: env.GMAIL_CLIENT_ID,
+      client_secret: env.GMAIL_CLIENT_SECRET,
+      refresh_token: env.GMAIL_REFRESH_TOKEN,
+      grant_type: 'refresh_token'
+    }),
+    redirect: 'manual',
+    signal: AbortSignal.timeout(10_000)
+  });
+  if (!response.ok) {
+    await response.body?.cancel().catch(() => {});
+    throw new Error(`Gmail access token refresh failed (HTTP ${response.status}).`);
+  }
+  const result = await response.json().catch(() => null);
+  if (typeof result?.access_token !== 'string' || !result.access_token) {
+    throw new Error('Gmail access token response did not contain a token.');
+  }
+  return result.access_token;
+}
+
+function gmailSender(env) {
+  let token;
+  return async (subject, text) => {
+    const address = env.EMAIL_TO?.trim() ?? '';
+    if (!/^[a-z0-9._+-]+@[a-z0-9.-]+$/i.test(address) ||
+        !env.GMAIL_CLIENT_ID || !env.GMAIL_CLIENT_SECRET || !env.GMAIL_REFRESH_TOKEN) {
+      throw new Error('Gmail notifications are not configured.');
+    }
+
+    const bytes = encoder.encode(text.replace(/\r?\n/g, '\r\n'));
+    const body = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+    const message = [
+      `From: ${address}`,
+      `To: ${address}`,
+      `Subject: ${subject}`,
+      `Date: ${new Date().toUTCString()}`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      'Content-Transfer-Encoding: base64',
+      '',
+      ...(body.match(/.{1,76}/g) ?? []),
+      ''
+    ].join('\r\n');
+    const raw = btoa(message).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+    token ??= gmailAccessToken(env);
+    const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${await token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ raw }),
+      redirect: 'manual',
+      signal: AbortSignal.timeout(10_000)
+    });
+    await response.body?.cancel().catch(() => {});
+    if (!response.ok) throw new Error(`Gmail notification send failed (HTTP ${response.status}).`);
+  };
 }
 
 function postUrl(env, article) {
   return `${env.SITE_ORIGIN}/working-knowledge/${article}/`;
 }
 
-async function notifyComment(env, id, moderationUrl, now) {
+async function notifyComment(env, sendEmail, id, moderationUrl, now) {
   const row = await query(env, `
     UPDATE comments SET email_claimed_at = ?1
     WHERE id = ?2 AND status = 'pending' AND email_sent_at IS NULL
@@ -112,7 +168,7 @@ async function notifyComment(env, id, moderationUrl, now) {
   `, now, id, now - 15 * 60_000).first();
   if (!row) return;
   try {
-    await sendEmail(env, 'Working Knowledge comment awaiting review', `Article: ${postUrl(env, row.article)}\nReview comments: ${moderationUrl}`);
+    await sendEmail('Working Knowledge comment awaiting review', `Article: ${postUrl(env, row.article)}\nReview comments: ${moderationUrl}`);
     await query(env, 'UPDATE comments SET email_sent_at = ? WHERE id = ?', Date.now(), id).run();
   } catch (error) {
     await query(env, 'UPDATE comments SET email_claimed_at = NULL WHERE id = ? AND email_sent_at IS NULL', id).run();
@@ -120,7 +176,7 @@ async function notifyComment(env, id, moderationUrl, now) {
   }
 }
 
-async function digest(env, now) {
+async function digest(env, sendEmail, now) {
   const state = await query(env, `
     UPDATE reaction_digest SET claimed_at = ?1 WHERE id = 1
       AND (claimed_at IS NULL OR claimed_at < ?2) RETURNING sent_through
@@ -133,7 +189,7 @@ async function digest(env, now) {
     `, state.sent_through, now).all();
     if (results.length) {
       const counts = results.map(row => `${row.count} ${row.kind} · ${postUrl(env, row.article)}`);
-      await sendEmail(env, 'Working Knowledge reaction digest', counts.join('\n'));
+      await sendEmail('Working Knowledge reaction digest', counts.join('\n'));
     }
     await query(env, 'UPDATE reaction_digest SET sent_through = ?, claimed_at = NULL WHERE id = 1', now).run();
   } catch (error) {
@@ -210,7 +266,7 @@ async function feedback(request, env, ctx, url) {
     const raced = await query(env, 'SELECT id FROM comments WHERE id = ?', values.id).first();
     assert(raced, 429, 'The comment queue is busy. Try again later.');
   } else {
-    ctx.waitUntil(notifyComment(env, row.id, new URL('/moderation', url).href, now));
+    ctx.waitUntil(notifyComment(env, gmailSender(env), row.id, new URL('/moderation', url).href, now));
   }
   return json({ success: true }, 202);
 }
@@ -253,9 +309,10 @@ export default {
       SELECT id FROM comments WHERE status = 'pending' AND email_sent_at IS NULL
       ORDER BY created_at LIMIT 20
     `).all();
-    const jobs = results.map(row => notifyComment(env, row.id, env.MODERATION_URL, now));
+    const sendEmail = gmailSender(env);
+    const jobs = results.map(row => notifyComment(env, sendEmail, row.id, env.MODERATION_URL, now));
     const localHour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', hour: '2-digit', hourCycle: 'h23' }).format(now);
-    if (localHour === '08') jobs.push(digest(env, now));
+    if (localHour === '08') jobs.push(digest(env, sendEmail, now));
     jobs.push(query(env, 'DELETE FROM rate_limits WHERE expires_at < ?', now).run());
     const outcomes = await Promise.allSettled(jobs);
     const failed = outcomes.filter(outcome => outcome.status === 'rejected');

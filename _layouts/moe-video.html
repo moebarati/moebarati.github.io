@@ -9,9 +9,8 @@ layout: moe
       {% assign work = section.works | where: "id", page.work_id | first %}
       {% if work %}
         <div class="moe-video-context">
-          <p>{{ work.credit | escape }}{% if work.language %} · In {{ work.language | escape }}{% endif %}</p>
-          <p>{{ work.description | escape }}</p>
-          {% if work.role %}<p><strong>My role.</strong> {{ work.role | escape }}</p>{% endif %}
+          <p>{{ work.credit | escape }}</p>
+          {{ work.description | markdownify }}
         </div>
         {% break %}
       {% endif %}

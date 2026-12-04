@@ -25,8 +25,7 @@ permalink: /selected-work/
                 {{ work.title | escape }}{% if work.title_fa %} <bdi lang="fa" dir="rtl">{{ work.title_fa | escape }}</bdi>{% endif %}
               </h3>
               {% if work.credit %}<p class="moe-work-meta">{{ work.credit | escape }}</p>{% endif %}
-              <p>{{ work.description | escape }}</p>
-              {% if work.role %}<p>{{ work.role | escape }}</p>{% endif %}
+              {{ work.description | markdownify }}
               {% if work.isbn %}<p class="moe-work-meta">ISBN {{ work.isbn | escape }}</p>{% endif %}
               {% assign work_url = work.url %}
               {% unless work_url contains "://" %}{% assign work_url = work_url | relative_url %}{% endunless %}

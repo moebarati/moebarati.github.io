@@ -12,3 +12,15 @@
       url: /files/50-word-stories.pdf
       action: Download PDF
       download: true
+- id: media
+  title: Media
+  works:
+    - id: rahyaft
+      title: Rahyaft · Chamber of Commerce
+      description: A two-part recording of the Rahyaft programme at the Chamber of Commerce.
+      thumbnail: /assets/moe/works/rahyaft-part-1.jpg
+      thumbnail_alt: A speaker from the Rahyaft programme
+      url: /selected-work/rahyaft/part-1/
+      action: Watch Part 1
+      secondary_url: /selected-work/rahyaft/part-2/
+      secondary_action: Watch Part 2

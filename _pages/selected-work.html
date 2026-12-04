@@ -30,6 +30,7 @@ permalink: /selected-work/
               {% assign work_url = work.url %}
               {% unless work_url contains "://" %}{% assign work_url = work_url | relative_url %}{% endunless %}
               <p><a class="moe-work-action" href="{{ work_url | escape }}"{% if work.download %} download{% endif %}>{{ work.action | escape }}</a></p>
+              {% if work.secondary_url %}<p><a class="moe-work-action" href="{{ work.secondary_url | relative_url | escape }}">{{ work.secondary_action | escape }}</a></p>{% endif %}
             </div>
           </div>
         </section>

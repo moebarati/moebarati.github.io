@@ -1,0 +1,19 @@
+name = "working-knowledge-feedback"
+main = "worker.mjs"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://moebarati.github.io"
+MODERATION_URL = "https://<worker-host>/moderation"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "working-knowledge-feedback"
+database_id = "<database-id>"
+
+[secrets]
+required = ["GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN", "EMAIL_TO", "RATE_KEY", "MODERATION_KEY"]
+
+[triggers]
+crons = ["0 * * * *"]

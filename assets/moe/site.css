@@ -197,6 +197,58 @@ h6 { font-size: var(--type-h6) !important; }
   border-top: 1px solid var(--rule);
   font-size: var(--type-small);
 }
+
+#site .moe-feedback {
+  max-width: 680px;
+  margin: 30px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+#site .moe-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+#site .moe-feedback button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--teal);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+}
+#site .moe-feedback button[aria-pressed="true"] {
+  background: var(--teal);
+  color: var(--paper);
+}
+#site .moe-feedback button:disabled { opacity: 0.6; }
+#site .moe-feedback-comments article {
+  margin-bottom: 12px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+#site .moe-feedback-comments time {
+  margin-inline-start: 8px;
+  font-size: var(--type-small);
+}
+#site .moe-feedback-comments p { white-space: pre-wrap; }
+#site .moe-comment-form label { display: block; margin-bottom: 12px; }
+#site .moe-comment-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid var(--teal);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+#site .moe-comment-form p { margin-bottom: 10px; }
+#site .moe-feedback-status { margin-top: 10px; }
 #site .moe-cv { max-width: 680px; }
 #site .moe-cv-section { margin-top: 26px; padding-top: 15px; border-top: 1px solid var(--rule); }
 #site .moe-cv-section h2 { font-family: Asul, Georgia, serif; line-height: 1.2; margin-bottom: 12px; }

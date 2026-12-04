@@ -1,0 +1,17 @@
+<section class="moe-feedback" data-feedback="{{ site.feedback_origin | escape }}" data-article="{{ page.url | split: '/' | last | escape }}" aria-labelledby="feedback-heading" hidden>
+  <h2 id="feedback-heading">React or comment</h2>
+  <div class="moe-reactions" role="group" aria-label="Article reactions">
+    <button type="button" data-reaction="like" aria-pressed="false" disabled>Like <span aria-hidden="true"></span></button>
+    <button type="button" data-reaction="insightful" aria-pressed="false" disabled>Insightful <span aria-hidden="true"></span></button>
+  </div>
+  <div class="moe-feedback-comments" aria-live="polite"></div>
+  <form class="moe-comment-form">
+    <label>Display name <input name="name" maxlength="60" required></label>
+    <label>Comment <textarea name="comment" minlength="3" maxlength="2000" rows="5" required></textarea></label>
+    <div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <p>Approved comments appear with your display name.</p>
+    <button type="submit">Submit for review</button>
+  </form>
+  <p class="moe-feedback-status" role="status"></p>
+</section>
+<script type="module" src="{{ '/assets/moe/feedback.js' | relative_url }}"></script>

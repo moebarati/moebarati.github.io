@@ -1,0 +1,12 @@
+---
+layout: moe
+---
+<article class="moe-page">
+  <a href="{{ '/selected-work/#work-rahyaft' | relative_url }}">Selected Works</a>
+  <h1 class="moe-title">{{ page.title | escape }}</h1>
+  <video class="moe-work-video" controls playsinline preload="metadata" width="436" height="320" poster="{{ page.poster | relative_url }}" aria-label="{{ page.title | escape }}">
+    <source src="{{ page.video | relative_url }}" type="video/mp4">
+  </video>
+  <p><a href="{{ page.video | relative_url }}" download>Download the recording</a></p>
+  <p><a href="{{ page.other_part | relative_url }}">{{ page.other_part_label | escape }}</a></p>
+</article>

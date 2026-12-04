@@ -375,6 +375,12 @@ h6 { font-size: var(--type-h6) !important; }
   background: var(--teal);
 }
 #site .moe-work-action:hover { background: #174d51; }
+#site .moe-video-context {
+  display: grid;
+  gap: 10px;
+  max-width: 68ch;
+  margin-block: 14px;
+}
 #site .moe-work-video {
   display: block;
   width: min(100%, 640px);

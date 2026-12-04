@@ -4,6 +4,19 @@ layout: moe
 <article class="moe-page">
   <a href="{{ '/selected-work/#work-rahyaft' | relative_url }}">Selected Works</a>
   <h1 class="moe-title">{{ page.title | escape }}</h1>
+  {% if page.work_id %}
+    {% for section in site.data.selected_works %}
+      {% assign work = section.works | where: "id", page.work_id | first %}
+      {% if work %}
+        <div class="moe-video-context">
+          <p>{{ work.credit | escape }}{% if work.language %} · In {{ work.language | escape }}{% endif %}</p>
+          <p>{{ work.description | escape }}</p>
+          {% if work.role %}<p><strong>My role.</strong> {{ work.role | escape }}</p>{% endif %}
+        </div>
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
   <video class="moe-work-video" controls playsinline preload="metadata" width="436" height="320" poster="{{ page.poster | relative_url }}" aria-label="{{ page.title | escape }}">
     <source src="{{ page.video | relative_url }}" type="video/mp4">
   </video>

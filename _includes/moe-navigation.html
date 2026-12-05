@@ -1,3 +1,15 @@
 {% for link in site.data.moe_navigation %}
-  <a href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+  {% assign current = nil %}
+  {% if page.url == link.url %}
+    {% assign current = "page" %}
+  {% elsif link.section_urls %}
+    {% for section_url in link.section_urls %}
+      {% assign prefix = page.url | slice: 0, section_url.size %}
+      {% if prefix == section_url %}
+        {% assign current = "location" %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  <a href="{{ link.url | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ link.title | escape }}</a>
 {% endfor %}

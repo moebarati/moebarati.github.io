@@ -1,10 +1,13 @@
-- title: Selected Works
-  url: /selected-work/
-- title: Working Knowledge
-  url: /working-knowledge/
-- title: Loose Certainties
-  url: /loose-certainties/
-- title: Photography
-  url: /photography/
+- title: About
+  url: /
 - title: CV
   url: /cv/
+- title: Selected Works
+  url: /selected-work/
+- title: Writing
+  url: /writing/
+  section_urls:
+    - /working-knowledge/
+    - /loose-certainties/
+- title: Photography
+  url: /photography/

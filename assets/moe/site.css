@@ -93,7 +93,7 @@ h6 { font-size: var(--type-h6) !important; }
 }
 #site .moe-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 13px; }
 #site .moe-links a { font-size: var(--type-nav); padding-block: 6px; text-decoration: none; }
-#site .moe-links a:is(:hover, [aria-current="page"]) {
+#site .moe-links a:is(:hover, [aria-current="page"], [aria-current="location"]) {
   color: var(--teal) !important;
   text-decoration: underline;
   text-decoration-color: var(--pink);

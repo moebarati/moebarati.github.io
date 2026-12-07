@@ -8,7 +8,7 @@ redirect_from:
 <div class="moe-page moe-cv">
 <header class="cv-identity" id="cv-top">
   <h1 class="moe-title">Moe Barati</h1>
-  <p><strong>Knowledge Engineering · Organisational Leadership · AI &amp; Digital Transformation</strong></p>
+  <p><strong>Business · Leadership · Technology</strong></p>
   <p class="location">Antwerp, Belgium</p>
   <nav class="profile-links" aria-label="External profiles">
     <a class="profile-link" aria-label="LinkedIn" href="https://be.linkedin.com/in/mohammadreza-barati">
@@ -27,12 +27,10 @@ redirect_from:
       <li><a href="#profile">Profile</a></li>
       <li><a href="#competencies">Competencies</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#projects">Projects &amp; initiatives</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#qualifications">Qualifications</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#skills">Technical skills</a></li>
+      <li><a href="#qualifications">Professional development</a></li>
+      <li><a href="#publications">Publications &amp; distinctions</a></li>
       <li><a href="#languages">Languages</a></li>
     </ul>
   </nav>
@@ -43,12 +41,10 @@ redirect_from:
       <li><a href="#profile">Profile</a></li>
       <li><a href="#competencies">Competencies</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#projects">Projects &amp; initiatives</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#qualifications">Qualifications</a></li>
-      <li><a href="#awards">Awards</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#skills">Technical skills</a></li>
+      <li><a href="#qualifications">Professional development</a></li>
+      <li><a href="#publications">Publications &amp; distinctions</a></li>
       <li><a href="#languages">Languages</a></li>
     </ul>
     </nav>
@@ -56,19 +52,29 @@ redirect_from:
   <article class="cv-content" aria-label="Curriculum vitae">
     <section class="cv-section" aria-labelledby="profile">
       <h2 id="profile" tabindex="-1">Professional profile</h2>
-      <p>I am a multidisciplinary professional with experience spanning enterprise knowledge engineering, semantic architecture, organisational management, entrepreneurship, education and professional communication.</p>
-      <p>At Wolters Kluwer, I work on the design, governance and evolution of enterprise semantic content models, translating business requirements into technical solutions across interconnected systems and international markets.</p>
-      <p>My background extends beyond technology. Before entering knowledge engineering, I managed an educational institution, established and operated a business, held educational leadership positions and worked extensively in teaching, translation and interpretation.</p>
-      <p>My professional interests lie at the intersection of technology, people and organisational strategy, particularly how structured knowledge, intelligent automation and effective management can improve organisational capabilities and support sustainable transformation.</p>
+      <p>My professional experience spans organisational management, entrepreneurship, education, enterprise technology and professional communication.</p>
+      <p>I have managed multidisciplinary teams, established and operated a business, held educational leadership positions and worked with stakeholders across different industries and institutional environments.</p>
+      <p>At Wolters Kluwer, my responsibilities encompass semantic architecture, enterprise knowledge management, cross-functional collaboration and AI-assisted engineering.</p>
+      <p>My professional interests centre on organisational strategy, leadership, value creation and the role of technology in improving how organisations operate, make decisions and adapt to change.</p>
     </section>
     <section class="cv-section" aria-labelledby="competencies">
       <h2 id="competencies" tabindex="-1">Core competencies</h2>
       <dl class="cv-list">
-        <div><dt>Leadership and management</dt><dd>Executive and operational management, cross-functional leadership, stakeholder engagement, organisational development, entrepreneurship and strategic decision-making.</dd></div>
-        <div><dt>Knowledge and information management</dt><dd>Knowledge engineering, semantic architecture, metadata management, knowledge graphs, ontology alignment, information architecture and technical documentation.</dd></div>
-        <div><dt>AI and digital transformation</dt><dd>Multi-agent architecture, AI-assisted workflows, process automation, human-in-the-loop decision-making, knowledge governance and specification-driven development.</dd></div>
-        <div><dt>Education and communication</dt><dd>Educational leadership, professional development, training coordination, translation, interpretation and intercultural communication.</dd></div>
+        <div><dt>Leadership and management</dt><dd>People management, operational leadership, management of departmental leaders, stakeholder engagement, negotiation, organisational coordination and decision-making.</dd></div>
+        <div><dt>Business and entrepreneurship</dt><dd>Business operations, entrepreneurship, customer experience, brand development and commercial decision-making.</dd></div>
+        <div><dt>Knowledge and information management</dt><dd>Knowledge engineering, semantic architecture, knowledge governance, metadata management, knowledge graphs, ontology alignment, information architecture and technical documentation.</dd></div>
+        <div><dt>Technology and innovation</dt><dd>AI-assisted engineering, process improvement, automation, multi-agent architecture, human-in-the-loop workflows and specification-driven development.</dd></div>
+        <div><dt>Learning and communication</dt><dd>Educational leadership, professional development, training coordination, teaching, translation, interpretation and intercultural communication.</dd></div>
       </dl>
+      <section id="moe-skills" aria-labelledby="skills">
+        <h3 class="subsection-title" id="skills" tabindex="-1">Technical toolkit</h3>
+        <dl class="cv-list">
+          <div><dt>Semantic technologies</dt><dd>RDF, SHACL, knowledge graphs, ontologies, semantic modelling, metadata and XML.</dd></div>
+          <div><dt>Engineering and documentation tools</dt><dd>YAML, Jira, Confluence, Git, Bitbucket and Artifactory.</dd></div>
+          <div><dt>AI-assisted engineering</dt><dd>GitHub Copilot, multi-agent orchestration and structured knowledge bases.</dd></div>
+          <div><dt>Academic and analytical background</dt><dd>Natural language processing, computational linguistics, text mining, Python, machine learning and statistical analysis.</dd></div>
+        </dl>
+      </section>
     </section>
     <section class="cv-section" id="moe-experience" aria-labelledby="experience">
       <h2 id="experience" tabindex="-1">Professional experience</h2>
@@ -80,19 +86,17 @@ redirect_from:
             <p class="entry-focus"><em>Functional focus: Knowledge Engineering and Semantic Solution Architecture</em></p>
             <p class="entry-date">March 2023 – Present <span aria-hidden="true">·</span> Mechelen, Belgium</p>
           </header>
-          <p>Responsible for the development, maintenance and technical lifecycle of enterprise semantic content models supporting multiple products and international business units.</p>
-          <p>My work connects business requirements, content architecture, ontology engineering, knowledge graph integration, validation and downstream product functionality.</p>
+          <p>Responsible for the development, governance and technical lifecycle of enterprise semantic content models supporting multiple products and international business units.</p>
+          <p>My work connects business requirements, content architecture, knowledge representation and downstream product functionality.</p>
           <h4>Responsibilities and achievements</h4>
           <ul>
-            <li>Independently manage the technical lifecycle of a major enterprise semantic content model, including modelling, validation, version management, releases and corrective patches.</li>
-            <li>Maintain and validate an additional enterprise content model.</li>
-            <li>Translate business and product requirements into technically viable semantic solutions.</li>
-            <li>Evaluate architectural decisions across content processing, knowledge graphs, search infrastructure and product interfaces.</li>
+            <li>Independently manage the technical lifecycle of a major enterprise semantic content model, alongside maintenance and validation of an additional content model.</li>
+            <li>Translate business and product requirements into technically viable solutions, evaluating architectural implications across interconnected systems.</li>
             <li>Collaborate with architects, business analysts, ontology specialists and product stakeholders across international business units.</li>
-            <li>Harmonise modelling requirements across jurisdictions, languages and heterogeneous legacy content structures.</li>
-            <li>Contribute to enterprise ontology development and alignment.</li>
-            <li>Develop and maintain SHACL constraints, validation artefacts and technical standards.</li>
-            <li>Coordinate technical delivery, negotiate timelines and manage stakeholder expectations.</li>
+            <li>Harmonise modelling requirements across jurisdictions, languages and heterogeneous legacy content structures, contributing to enterprise ontology development and alignment.</li>
+            <li>Develop and maintain technical standards, documentation, SHACL constraints and validation artefacts.</li>
+            <li>Coordinate model releases, negotiate delivery timelines and manage stakeholder expectations.</li>
+            <li>Design AI-assisted engineering workflows supporting architectural analysis, documentation, modelling and quality assurance.</li>
             <li>Independently delivered an urgent corrective patch within 48 hours, receiving recognition from senior platform leadership.</li>
           </ul>
         </section>
@@ -100,22 +104,22 @@ redirect_from:
           <header class="entry-heading">
             <h3 id="sadr" tabindex="-1">Sadr Institute of Higher Education</h3>
             <p class="entry-role"><strong>General Manager</strong></p>
-            <p class="entry-date">2016 <span aria-hidden="true">·</span> Isfahan, Iran</p>
+            <p class="entry-date">2016 <span aria-hidden="true">·</span> Two-month appointment <span aria-hidden="true">·</span> Isfahan, Iran</p>
           </header>
           <p>Appointed to lead an established language education institution during a period of organisational and financial challenges.</p>
           <h4>Organisational scope</h4>
-          <ul class="scope">
-            <li>Approximately <strong>750 students</strong></li>
-            <li>Approximately <strong>60</strong> teaching and operational personnel</li>
-            <li><strong>Five departmental heads</strong> reporting directly to me</li>
-          </ul>
+          <dl class="cv-scope">
+            <div><dt>Students</dt><dd>~750</dd></div>
+            <div><dt>Teaching and operational personnel</dt><dd>~60</dd></div>
+            <div><dt>Directly reporting departmental heads</dt><dd>5</dd></div>
+          </dl>
           <h4>Responsibilities and contributions</h4>
           <ul>
-            <li>Oversaw academic studies, educational quality, finance, student services and information technology.</li>
-            <li>Exercised broad operational decision-making authority and managed a multidisciplinary leadership team.</li>
+            <li>Led a multidisciplinary management team covering academic studies, educational quality, finance, student services and information technology.</li>
+            <li>Exercised broad operational decision-making responsibilities across the institution.</li>
             <li>Appointed a new Head of Studies to support academic development.</li>
-            <li>Introduced a monthly teacher remuneration policy in place of end-of-term payments, improving financial predictability for teachers and attracting interest from prospective teaching staff.</li>
-            <li>Initiated and coordinated an institution-wide, three-day teacher development programme, engaging a CELTA-qualified instructor to support consistency in teaching practices.</li>
+            <li>Introduced a monthly teacher remuneration policy in place of end-of-term payments, with the aim of improving financial predictability and attracting teaching talent. The policy was implemented during the first month of my appointment.</li>
+            <li>Initiated and coordinated an institution-wide, three-day teacher development programme, engaging a CELTA-qualified instructor.</li>
             <li>Managed competing operational priorities during a period of institutional financial difficulty.</li>
           </ul>
         </section>
@@ -175,6 +179,7 @@ redirect_from:
             <li>Office of the President, 2017</li>
             <li>University of Isfahan, 2017–2018</li>
           </ul>
+          <p>Selected televised interpretation assignments are available in <a href="/selected-work/#work-rahyaft">Selected Works</a>.</p>
         </section>
         <section class="cv-entry" aria-labelledby="translation">
           <header class="entry-heading">
@@ -182,42 +187,69 @@ redirect_from:
             <p class="entry-date">2008–2022 <span aria-hidden="true">·</span> Iran</p>
           </header>
           <p>Translated academic and professional material across engineering, physics, economics, humanities, politics and literature, including research papers, educational publications and collaborative book projects.</p>
+          <p>A selection of my published translation work is available in <a href="/selected-work/#work-fifty-word-stories">Selected Works</a>.</p>
         </section>
       </div>
     </section>
     <section class="cv-section" aria-labelledby="projects">
-      <h2 id="projects" tabindex="-1">Selected professional projects</h2>
-      <section class="cv-entry">
-        <h3>Enterprise semantic content architecture</h3>
-        <p>Development and governance of semantic content models supporting international legal information products.</p>
-        <p>The work involves balancing centralised modelling standards with jurisdiction-specific requirements, multilingual content, legacy systems and downstream application constraints.</p>
+      <h2 id="projects" tabindex="-1">Selected projects and initiatives</h2>
+      <section class="cv-project-group" aria-labelledby="leadership-initiatives">
+        <h3 class="subsection-title" id="leadership-initiatives">Leadership and business initiatives</h3>
+        <section class="cv-entry">
+          <h4>Teacher remuneration reform</h4>
+          <p class="entry-date">Sadr Institute of Higher Education, 2016</p>
+          <p>Initiated a transition from end-of-term teacher payments to monthly remuneration, seeking to improve financial predictability and attract teaching talent. Implemented the policy during the first month of my appointment.</p>
+        </section>
+        <section class="cv-entry">
+          <h4>Teacher development programme</h4>
+          <p class="entry-date">Sadr Institute of Higher Education, 2016</p>
+          <p>Coordinated a three-day teacher development programme intended to improve consistency in teaching practices and continuity across courses.</p>
+        </section>
+        <section class="cv-entry">
+          <h4>Brand and customer experience development</h4>
+          <p class="entry-date">Raimoon Pizza &amp; Coffee, 2013–2015</p>
+          <p>Developed the identity and customer-facing proposition of an independent hospitality business, coordinating visual branding, packaging, menu development and customer engagement initiatives.</p>
+        </section>
+        <section class="cv-entry">
+          <h4>Isfahan Marathon</h4>
+          <p class="entry-date">2018</p>
+          <p>Social entrepreneurship project recognised with the Try It Award at the University of Isfahan’s first Social Entrepreneurship Awards.</p>
+        </section>
       </section>
-      <section class="cv-entry">
-        <h3>Structured technical documentation and validation</h3>
-        <p>Redesigned technical standards documentation towards structured, machine-readable specifications using YAML.</p>
-        <p>Designed an approach to generating SHACL validation artefacts from structured knowledge and co-developed automated testing for individual SHACL constraints. Further development focuses on extending automated validation to complete content assets.</p>
-      </section>
-      <section class="cv-entry">
-        <h3>AI-assisted knowledge engineering workspace</h3>
-        <p>Designed and operationalised an AI-assisted engineering environment integrating:</p>
-        <ul>
-          <li>Semantic modelling and architectural analysis</li>
-          <li>Identification of potential modelling and integration risks</li>
-          <li>Reuse of existing modelling structures</li>
-          <li>Requirements and Jira ticket management</li>
-          <li>Technical documentation generation</li>
-          <li>Domain-specific question answering</li>
-          <li>Knowledge base maintenance</li>
-        </ul>
-        <p>The workspace provides source citations, evidence-linked explanations and direct references to authoritative knowledge, enabling efficient human verification of AI-generated recommendations.</p>
-        <p>Its use reduced personal workload by an estimated 50% on selected modelling tasks and supported the identification of potential architectural incompatibilities before release.</p>
-      </section>
-      <section class="cv-entry">
-        <h3>Governed multi-agent architecture</h3>
-        <p class="entry-date"><em>Under development</em></p>
-        <p>Designing a multi-agent engineering environment in which specialised agents collaborate through an orchestration layer and operate against structured, curated knowledge.</p>
-        <p>The architecture is intended to incorporate human authorisation of knowledge changes, evidence-based conflict resolution, provenance, change traceability, integrity controls and exception management.</p>
-        <p>The project explores how AI-assisted engineering can become more consistent, auditable and accountable while retaining human responsibility for architectural decisions.</p>
+      <section class="cv-project-group" aria-labelledby="technology-projects">
+        <h3 class="subsection-title" id="technology-projects">Technology and innovation</h3>
+        <section class="cv-entry">
+          <h4>Enterprise semantic content architecture</h4>
+          <p>Development and governance of semantic content models supporting international legal information products.</p>
+          <p>The work involves balancing centralised modelling standards with jurisdiction-specific requirements, multilingual content, legacy systems and downstream application constraints.</p>
+        </section>
+        <section class="cv-entry">
+          <h4>Structured technical documentation and validation</h4>
+          <p>Redesigned technical standards documentation towards structured, machine-readable specifications using YAML.</p>
+          <p>Designed an approach to generating SHACL validation artefacts from structured knowledge and co-developed automated testing for individual SHACL constraints. Further development focuses on extending automated validation to complete content assets.</p>
+        </section>
+        <section class="cv-entry">
+          <h4>AI-assisted knowledge engineering workspace</h4>
+          <p>Designed and operationalised an AI-assisted engineering environment integrating:</p>
+          <ul>
+            <li>Semantic modelling and architectural analysis</li>
+            <li>Identification of potential modelling and integration risks</li>
+            <li>Reuse of existing modelling structures</li>
+            <li>Requirements and Jira ticket management</li>
+            <li>Technical documentation generation</li>
+            <li>Domain-specific question answering</li>
+            <li>Knowledge base maintenance</li>
+          </ul>
+          <p>The workspace provides source citations, evidence-linked explanations and direct references to authoritative knowledge, enabling efficient human verification of AI-generated recommendations.</p>
+          <p>Its use reduced personal workload by an estimated 50% on selected modelling tasks and supported the identification of potential architectural incompatibilities before release.</p>
+        </section>
+        <section class="cv-entry">
+          <h4>Governed multi-agent architecture</h4>
+          <p class="entry-date"><em>Under development</em></p>
+          <p>Designing a multi-agent engineering environment in which specialised agents collaborate through an orchestration layer and operate against structured, curated knowledge.</p>
+          <p>The architecture is intended to incorporate human authorisation of knowledge changes, evidence-based conflict resolution, provenance, change traceability, integrity controls and exception management.</p>
+          <p>The project explores how AI-assisted engineering can become more consistent, auditable and accountable while retaining human responsibility for architectural decisions.</p>
+        </section>
       </section>
     </section>
     <section class="cv-section" id="moe-education" aria-labelledby="education">
@@ -243,43 +275,37 @@ redirect_from:
       </div>
     </section>
     <section class="cv-section" id="moe-qualifications" aria-labelledby="qualifications">
-      <h2 id="qualifications" tabindex="-1">Qualifications and professional development</h2>
+      <h2 id="qualifications" tabindex="-1">Professional development</h2>
+      <p>Between 2024 and 2026, I completed 36 LinkedIn Learning courses covering management, business, data, technology and artificial intelligence.</p>
+      <h3 class="subsection-title">Business, management and leadership</h3>
       <dl class="cv-list">
-        <div><dt>Knowledge Graphs — Foundations and Applications</dt><dd>openHPI, 2023 — Assessed programme in knowledge representation, semantic web technologies, ontology engineering and knowledge graph applications.</dd></div>
+        <div><dt>GROW — Wolters Kluwer Career Development Programme</dt><dd>Participation in the individual-contributor development pathway, including completed workshops in self-leadership and coaching.</dd></div>
+        <div><dt>Continuing professional development</dt><dd>Business acumen, business analysis, project management, decision-making, systems thinking, problem-solving, business ethics and crisis management.</dd></div>
+      </dl>
+      <h3 class="subsection-title">Knowledge, data and technology</h3>
+      <dl class="cv-list">
+        <div><dt>Knowledge Graphs — Foundations and Applications</dt><dd>openHPI, 2023 — Assessed programme covering knowledge representation, semantic web technologies, ontology engineering and knowledge graph applications.</dd></div>
+        <div><dt>Continuing professional development</dt><dd>Data analytics, Python, GraphQL, machine learning, Git, AI-assisted development, AI architecture, responsible AI, enterprise applications of large language models and AI-related privacy.</dd></div>
+      </dl>
+      <h3 class="subsection-title">Education and languages</h3>
+      <dl class="cv-list">
         <div><dt>ELTeach — Professional Knowledge for ELT</dt><dd>ETS and National Geographic Learning, 2016 — Band Three.</dd></div>
         <div><dt>Teaching Persian as a Foreign Language</dt><dd>University of Isfahan, 2019.</dd></div>
-        <div><dt>TOEFL iBT</dt><dd>111/120, 2020.</dd></div>
-      </dl>
-      <h3 class="subsection-title">Continuing professional development</h3>
-      <p>Completed 36 LinkedIn Learning courses between 2024 and 2026 across three principal areas:</p>
-      <ul>
-        <li><strong>Management and strategy:</strong> Business acumen, business analysis, project management, decision-making, systems thinking, ethics and crisis management.</li>
-        <li><strong>Data and technology:</strong> Data analytics, Python, GraphQL, machine learning, Git and AI-assisted development.</li>
-        <li><strong>Artificial intelligence:</strong> AI architecture, responsible AI, enterprise applications of large language models and AI-related privacy.</li>
-      </ul>
-    </section>
-    <section class="cv-section" aria-labelledby="awards">
-      <h2 id="awards" tabindex="-1">Awards and distinctions</h2>
-      <dl class="cv-list">
-        <div><dt>Social Entrepreneurship Award — University of Isfahan, 2018</dt><dd>Recipient of the “Try It” Award for the Isfahan Marathon project.</dd></div>
-        <div><dt>ELTeach Scholarship, 2016</dt><dd>Scholarship for participation in an international professional development programme for English language teachers.</dd></div>
+        <div><dt>TOEFL iBT</dt><dd>111/120, 2020 — historical examination result.</dd></div>
       </dl>
     </section>
     <section class="cv-section" id="moe-publications" aria-labelledby="publications">
-      <h2 id="publications" tabindex="-1">Publications and selected works</h2>
+      <h2 id="publications" tabindex="-1">Publications and distinctions</h2>
+      <h3 class="subsection-title">Publications</h3>
       <ul>
         <li><cite>An English-Turkish Idiom Dictionary for Turkish and Foreign Learner</cite> — collaborative publication, 2021.</li>
         <li><cite>A Step-by-step Guide for Data Analysis Using SPSS along with Video Tutorials in Persian</cite> — collaborative translation, 2022.</li>
       </ul>
-      <p>Additional translation, interpretation and professional writing projects are available in the <a href="/selected-work/">Selected Works</a> and <a href="/loose-certainties/">Loose Certainties</a> sections of this website.</p>
-    </section>
-    <section class="cv-section" id="moe-skills" aria-labelledby="skills">
-      <h2 id="skills" tabindex="-1">Technical skills</h2>
+      <p>Additional translation and interpretation projects are available in <a href="/selected-work/">Selected Works</a>. My professional articles are available in <a href="/working-knowledge/">Working Knowledge</a>.</p>
+      <h3 class="subsection-title" id="awards" tabindex="-1">Awards and distinctions</h3>
       <dl class="cv-list">
-        <div><dt>Semantic technologies</dt><dd>RDF, SHACL, knowledge graphs, ontologies, metadata, semantic modelling and XML.</dd></div>
-        <div><dt>Engineering and documentation tools</dt><dd>YAML, Jira, Confluence, Git, Bitbucket and Artifactory.</dd></div>
-        <div><dt>AI-assisted engineering</dt><dd>GitHub Copilot, multi-agent orchestration, structured knowledge bases and specification-driven development.</dd></div>
-        <div><dt>Academic and analytical background</dt><dd>Natural language processing, computational linguistics, text mining, Python, machine learning and statistical analysis.</dd></div>
+        <div><dt>Social Entrepreneurship Award — University of Isfahan, 2018</dt><dd>Recipient of the “Try It” Award for the Isfahan Marathon project.</dd></div>
+        <div><dt>ELTeach Scholarship, 2016</dt><dd>Scholarship for participation in an international professional development programme for English language teachers.</dd></div>
       </dl>
     </section>
     <section class="cv-section" aria-labelledby="languages">

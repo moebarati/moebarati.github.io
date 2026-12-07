@@ -1,3 +1,9 @@
+## 2026-12-07
+
+- Refined the CV headline, profile, competencies and experience, including the Sadr appointment and organisational scope.
+- Grouped leadership and technology projects, reorganised professional development, and combined publications and distinctions.
+- Updated the responsive CV section menu and preserved previous section links.
+
 ## [3.4.2](https://github.com/mmistakes/minimal-mistakes/releases/tag/3.4.2)
 
 ### Enhancements

@@ -21,7 +21,13 @@
       next = index;
     }
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) {
-      next = headings.length - 1;
+      // The page can run out of scroll before the linked section reaches the menu.
+      const target = document.getElementById(window.location.hash.slice(1));
+      const section = target?.closest('.cv-section');
+      const linkedIndex = headings.indexOf(section?.querySelector('h2'));
+      next = linkedIndex >= next && target.getBoundingClientRect().top >= menuHeight
+        ? linkedIndex
+        : headings.length - 1;
     }
     if (next === activeIndex) return;
 
@@ -54,5 +60,6 @@
   observer.observe(desktopMenu);
   observer.observe(mobileSummary);
   window.addEventListener('scroll', updateCurrentSection, { passive: true });
+  window.addEventListener('hashchange', updateCurrentSection);
   updateMenuHeight();
 })();

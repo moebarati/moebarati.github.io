@@ -6,11 +6,11 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-locale                   : "en-US"
-title                    : "Mohammadreza 'Moe' Barati"
+locale                   : "en-GB"
+title                    : "Moe Barati"
 title_separator          : "-"
 name                     : &name "Moe Barati"
-description              : &description "Content Analyst"
+description              : &description "Moe Barati works in knowledge engineering and enterprise AI at Wolters Kluwer, with interests in business strategy, leadership and organisational development."
 url                      : https://moebarati.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "moebarati.github.io"
@@ -69,7 +69,10 @@ og_image                 :  # Open Graph/Twitter default site image
 social:
   type                   : # Person or Organization (defaults to Person)
   name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  links:
+    - https://be.linkedin.com/in/mohammadreza-barati
+    - https://substack.com/@moebarati
+    - https://github.com/moebarati
 
 
 # Analytics
@@ -83,9 +86,9 @@ analytics:
 author:
   name             : "Moe Barati"
   avatar           : "profile.png"
-  bio              : "Content and Publishing Analyst"
-  location         : "Belgium"
-  employer         : 
+  bio              : "Knowledge engineering, enterprise AI and organisational leadership"
+  location         : "Antwerp, Belgium"
+  employer         : "Wolters Kluwer"
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=B-siInYAAAAJ&hl=en"
   email            :

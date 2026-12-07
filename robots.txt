@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moebarati.github.io/sitemap.xml

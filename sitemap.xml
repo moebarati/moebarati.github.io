@@ -1,0 +1,19 @@
+---
+layout: none
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign pages = site.html_pages | sort: "url" %}
+  {%- for entry in pages %}
+    {%- if entry.sitemap == false %}{% continue %}{% endif %}
+    {%- if entry.layout == "moe" or entry.layout == "moe-post" or entry.layout == "moe-video" %}
+  <url>
+    <loc>{{ entry.url | absolute_url | xml_escape }}</loc>
+    {%- if entry.last_modified_at %}
+    <lastmod>{{ entry.last_modified_at | date: "%Y-%m-%d" }}</lastmod>
+    {%- endif %}
+  </url>
+    {%- endif %}
+  {%- endfor %}
+</urlset>

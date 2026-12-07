@@ -3,11 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }} · Moe Barati</title>
-  {% if page.url == "/" %}
-    <meta name="description" content="Moe Barati, knowledge engineer and content architect based in Antwerp, Belgium.">
-  {% endif %}
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% include moe-seo.html %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asul&amp;family=Instrument+Serif&amp;family=Radley&amp;display=swap">

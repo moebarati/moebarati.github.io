@@ -1,0 +1,72 @@
+{%- assign page_title = page.title | append: " · " | append: site.name -%}
+{%- assign seo_title = page.seo_title | default: page_title -%}
+{%- assign default_description = site.data.moe_page_descriptions[page.url] | default: site.description -%}
+{%- assign summary = page.description | default: page.summary | default: default_description | strip_html | strip_newlines | strip -%}
+{%- assign canonical = page.url | absolute_url -%}
+{%- assign image_url = "/assets/moe/headshot.webp" | absolute_url -%}
+{%- assign share_type = "website" -%}
+{%- if page.url == "/" -%}
+  {%- assign share_type = "profile" -%}
+{%- elsif page.layout == "moe-post" -%}
+  {%- assign share_type = "article" -%}
+{%- endif -%}
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ summary | escape }}">
+<meta name="author" content="{{ site.name | escape }}">
+<link rel="canonical" href="{{ canonical | escape }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon" sizes="16x16 32x32 48x48 96x96">
+{% if site.google_site_verification -%}
+<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{% endif -%}
+<meta property="og:type" content="{{ share_type }}">
+<meta property="og:site_name" content="{{ site.name | escape }}">
+<meta property="og:locale" content="{{ site.locale | replace: '-', '_' }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ summary | escape }}">
+<meta property="og:url" content="{{ canonical | escape }}">
+<meta property="og:image" content="{{ image_url | escape }}">
+<meta property="og:image:alt" content="Photograph of {{ site.name | escape }}">
+<meta name="twitter:card" content="summary">
+{% if page.url == "/" -%}
+{%- assign person_id = canonical | append: "#moe-barati" -%}
+{%- assign website_id = canonical | append: "#website" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "name": {{ site.name | jsonify }},
+      "url": {{ canonical | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": {{ site.locale | jsonify }},
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "ProfilePage",
+      "url": {{ canonical | jsonify }},
+      "name": {{ seo_title | jsonify }},
+      "description": {{ summary | jsonify }},
+      "dateModified": {{ page.last_modified_at | jsonify }},
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": {
+        "@type": "Person",
+        "@id": {{ person_id | jsonify }},
+        "name": {{ site.name | jsonify }},
+        "alternateName": ["محمدرضا براتی", "Mohammadreza Barati"],
+        "url": {{ canonical | jsonify }},
+        "image": {{ image_url | jsonify }},
+        "description": {{ summary | jsonify }},
+        "worksFor": { "@type": "Organization", "name": {{ site.author.employer | jsonify }} },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Isfahan" },
+          { "@type": "CollegeOrUniversity", "name": "University of Antwerp" }
+        ],
+        "sameAs": {{ site.social.links | jsonify }}
+      }
+    }
+  ]
+}
+</script>
+{% endif -%}

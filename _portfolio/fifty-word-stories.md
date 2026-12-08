@@ -2,7 +2,7 @@
 project_id: fifty-word-stories
 title: 50-Word Stories
 title_fa: داستان‌های ۵۰ کلمه‌ای
-primary_category: translation-and-interpretation
+primary_category: translation
 period: '2020'
 organisation: Amin Negar Publications
 role: Compiler and translator

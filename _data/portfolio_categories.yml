@@ -4,5 +4,7 @@
   title: Management and organisational development
 - id: technology-and-research
   title: Technology and research
-- id: translation-and-interpretation
-  title: Translation and interpretation
+- id: translation
+  title: Translation
+- id: interpretation
+  title: Interpretation

@@ -1,0 +1,9 @@
+{% assign cover = include.image %}
+<div class="portfolio-cover{% if cover.src %}{% if cover.width and cover.height and cover.width < cover.height %} portfolio-cover-portrait{% endif %}{% else %} portfolio-cover-document{% endif %}">
+  {% if cover.src %}
+    <img src="{{ cover.src | relative_url | escape }}" alt="{{ cover.alt | default: '' | escape }}"
+      {% if cover.width and cover.height %}width="{{ cover.width }}" height="{{ cover.height }}"{% endif %} loading="lazy" decoding="async">
+  {% else %}
+    <span aria-hidden="true"></span>
+  {% endif %}
+</div>

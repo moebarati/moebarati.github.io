@@ -1,0 +1,7 @@
+{% if include.category or include.period %}
+  <p class="portfolio-card-category">
+    {%- if include.category %}{{ include.category.title | escape }}{% endif -%}
+    {%- if include.category and include.period %} · {% endif -%}
+    {%- if include.period %}{{ include.period | escape }}{% endif -%}
+  </p>
+{% endif %}

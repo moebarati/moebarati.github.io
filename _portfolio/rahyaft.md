@@ -2,7 +2,7 @@
 project_id: rahyaft
 title: Interpreting on Iranian state television
 short_title: Rahyaft
-primary_category: translation-and-interpretation
+primary_category: interpretation
 period: February 2018
 organisation: Isfahan TV (IRIB)
 role: Persian interpreter for Dr Kwon Hyung Lee

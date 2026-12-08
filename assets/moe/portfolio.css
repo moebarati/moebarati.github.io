@@ -8,9 +8,7 @@
 #site :is(.portfolio-narrative, .portfolio-evidence) { max-width: var(--portfolio-measure); }
 #site .portfolio-intro .moe-title { margin-bottom: 16px; }
 
-#site .portfolio-category-nav,
-#site .portfolio-category { margin-top: clamp(24px, 5vw, 42px); }
-#site :is(.portfolio-category-nav, .portfolio-breadcrumb, .portfolio-related) :is(ul, ol) {
+#site :is(.portfolio-breadcrumb, .portfolio-related) :is(ul, ol) {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
@@ -18,39 +16,214 @@
   margin: 0;
   list-style: none;
 }
-#site .portfolio-category-nav a {
+
+#site.moe-gallery-page :is(.moe-header, .moe-pages, .moe-footer),
+#site .portfolio-index { max-width: 1000px; }
+#site .portfolio-index {
+  --portfolio-card-paper: #fffdf8;
+  --portfolio-accent: #22565a;
+  --portfolio-sans: "Instrument Sans", system-ui, sans-serif;
+}
+#site .portfolio-index .portfolio-intro p {
+  color: var(--portfolio-muted) !important;
+  font-family: var(--portfolio-sans);
+  line-height: 1.65;
+}
+#site .portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 8px;
+  margin-top: clamp(23px, 4vw, 34px);
+}
+#site .portfolio-filters button,
+#site .portfolio-preview-top button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 var(--type-small)/1.35 var(--portfolio-sans);
+  cursor: pointer;
+}
+#site :is(.portfolio-filters, .portfolio-preview-top) button:hover {
+  background: #e9eddf;
+  border-color: #a9b4a3;
+}
+#site .portfolio-filters button[aria-pressed="true"] {
+  background: var(--portfolio-accent);
+  border-color: var(--portfolio-accent);
+  color: #fff;
+}
+#site .portfolio-index .portfolio-result-count {
+  margin-block: 12px 13px;
+  color: var(--portfolio-muted) !important;
+  font: 400 var(--type-small)/1.4 var(--portfolio-sans);
+}
+#site .portfolio-result-count[hidden] + .portfolio-collection { margin-top: 24px; }
+#site .portfolio-collection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 24px);
+}
+#site .portfolio-card {
+  min-width: 0;
+  scroll-margin-top: 18px;
+}
+#site .portfolio-card .portfolio-card-link {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  background: var(--portfolio-card-paper);
+  box-shadow: 0 2px 5px #25372a14;
+  text-decoration: none;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+#site .portfolio-card .portfolio-card-link:is(:hover, :focus-visible) {
+  border-color: #6a8a84;
+  box-shadow: 0 7px 20px #25372a24;
+}
+#site .portfolio-cover {
+  width: 100%;
+  aspect-ratio: 1.68;
+  overflow: hidden;
+  background: #e1e7de;
+}
+#site .portfolio-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+#site :is(.portfolio-cover-portrait, .portfolio-cover-document) {
+  display: grid;
+  place-items: center;
+}
+#site .portfolio-cover-portrait {
+  background: linear-gradient(135deg, #eae2d1, #d8cbb9);
+}
+#site .portfolio-cover-portrait img {
+  width: auto;
+  height: 85%;
+  max-width: 80%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 4px 5px 13px #172b2946;
+}
+#site .portfolio-cover-document span {
+  width: 29%;
+  height: 65%;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, #75857966 0 1px, transparent 1px 8px) center / 60% 49% no-repeat, #fffdf6;
+  box-shadow: 6px 7px 0 #a7baa9;
+  transform: rotate(-6deg);
+}
+#site .portfolio-card-copy { padding: clamp(13px, 2.4vw, 20px); }
+#site .portfolio-index .portfolio-card-category {
+  color: var(--portfolio-accent) !important;
+  font: 650 var(--type-small)/1.4 var(--portfolio-sans);
+}
+#site .portfolio-index :is(.portfolio-card-copy, .portfolio-preview-content) h2 {
+  --type-h2: clamp(23px, 3vw, 31px);
+  margin-block: 6px 8px;
+  font-family: "DM Serif Text", Radley, Georgia, serif;
+  line-height: 1.13;
+}
+#site .portfolio-card-copy h2 bdi { display: block; margin-top: 4px; font-size: .69em; }
+#site .portfolio-index .portfolio-card-summary {
+  color: var(--portfolio-muted) !important;
+  font-family: var(--portfolio-sans);
+  line-height: 1.52;
+}
+
+#site .portfolio-project-preview {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(482px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 55px #182c2a42;
+}
+#site .portfolio-project-preview::backdrop { background: #18272481; }
+#site.moe-gallery-page:has(.portfolio-project-preview[open]) { overflow: hidden; }
+#site .portfolio-preview-top {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: flex-end;
+  padding: 11px 22px 9px;
+  background: var(--paper);
+}
+#site .portfolio-preview-content { padding: 0 22px 24px; }
+#site .portfolio-preview-content .portfolio-cover {
+  margin-bottom: 17px;
+  border-radius: 7px;
+}
+#site .portfolio-index .portfolio-preview-content h2 { --type-h2: clamp(26px, 4.5vw, 34px); }
+#site .portfolio-preview-content h2 bdi { font-size: .68em; }
+#site .portfolio-preview-content .portfolio-meta {
+  margin-block: 14px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+#site .portfolio-preview-materials { margin-top: 16px; }
+#site .portfolio-preview-materials h3 {
+  --type-h3: 16px;
+  font: 650 1rem/1.45 var(--portfolio-sans);
+  margin-bottom: 4px;
+}
+#site .portfolio-preview-materials a { font: 400 var(--type-small)/1.45 var(--portfolio-sans); }
+#site .portfolio-index .portfolio-open-project {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  margin-top: 18px;
+  padding: 7px 14px;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 5px;
+  background: var(--portfolio-accent);
+  color: #fff !important;
+  font: 650 var(--type-small)/1.4 var(--portfolio-sans);
+  text-decoration: none;
 }
-#site .portfolio-category h2 { color: var(--teal) !important; margin-bottom: 12px; }
+#site .portfolio-index .portfolio-open-project:hover { background: #184448; }
 
-#site .portfolio-preview {
-  display: grid;
-  align-items: start;
-  gap: clamp(14px, 4vw, 32px);
-  border-top: 1px solid var(--rule);
-  padding-block: clamp(16px, 3vw, 24px);
-  scroll-margin-top: 18px;
+@media (min-width: 960px) {
+  #site .portfolio-collection:has(.portfolio-card:nth-of-type(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-#site .portfolio-preview-with-image { grid-template-columns: clamp(74px, 20vw, 150px) minmax(0, 1fr); }
-#site .portfolio-thumbnail {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 174px;
-  border-radius: 3px;
+@media (max-width: 640px) {
+  #site .portfolio-project-preview {
+    inset: auto 0 0;
+    width: 100vw;
+    height: auto;
+    max-height: 88dvh;
+    border: 1px solid var(--rule);
+    border-radius: 14px 14px 0 0;
+  }
+  #site .portfolio-preview-content .portfolio-cover { aspect-ratio: 2.03; }
 }
-#site .portfolio-preview-copy { display: grid; gap: 5px; }
-#site .portfolio-preview h3 a {
-  color: var(--ink) !important;
-  font: inherit;
-  font-family: "DM Serif Text", Radley, Georgia, serif;
-  text-decoration-color: var(--teal);
-  text-decoration-thickness: 1px;
+@media (max-width: 525px) {
+  #site .portfolio-collection { grid-template-columns: minmax(0, 1fr); }
 }
-#site .portfolio-preview h3 a:hover { color: var(--teal) !important; }
+@media (prefers-reduced-motion: reduce) {
+  #site .portfolio-card .portfolio-card-link { transition: none; }
+}
 #site .moe-portfolio bdi[lang="fa"] { display: inline-block; white-space: normal; }
 #site .portfolio-meta,
 #site .portfolio-tags,
@@ -143,5 +316,4 @@
 @media (max-width: 540px) {
   #site .portfolio-project-with-image { grid-template-columns: 1fr; }
   #site .portfolio-project-heading .portfolio-figure { max-width: 145px; }
-  #site .portfolio-preview h3 bdi { display: block; }
 }

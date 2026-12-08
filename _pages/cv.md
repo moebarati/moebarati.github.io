@@ -280,7 +280,16 @@ redirect_from:
       <p>Between 2024 and 2026, I completed 36 LinkedIn Learning courses covering management, business, data, technology and artificial intelligence.</p>
       <h3 class="subsection-title">Business, management and leadership</h3>
       <dl class="cv-list">
-        <div><dt>GROW — Wolters Kluwer Career Development Programme</dt><dd>Participation in the individual-contributor development pathway, including completed workshops in self-leadership and coaching.</dd></div>
+        <div>
+          <dt>GROW — Wolters Kluwer Career Development Programme</dt>
+          <dd>
+            <p>Completed instructor-led professional development workshops delivered by Wolters Kluwer’s Global Learning team:</p>
+            <ul>
+              <li><strong>Self Leadership Experience (SLX)</strong> — <time datetime="2025-11-12">12 November 2025</time>. One-day programme focusing on personal accountability, initiative, proactive problem-solving and professional development.</li>
+              <li><strong>Everyday Coaching Conversations (ECC)</strong> — <time datetime="2025-10-22">22 October 2025</time>. 3.5-hour programme focusing on coaching techniques, mindful listening and collaborative problem-solving through the Explore, Collaborate, Commit framework.</li>
+            </ul>
+          </dd>
+        </div>
         <div><dt>Continuing professional development</dt><dd>Business acumen, business analysis, project management, decision-making, systems thinking, problem-solving, business ethics and crisis management.</dd></div>
       </dl>
       <h3 class="subsection-title">Knowledge, data and technology</h3>

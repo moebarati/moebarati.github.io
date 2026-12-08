@@ -1,3 +1,7 @@
+## 2026-12-08
+
+- Added the names, completion dates, durations, training provider and learning objectives for the two completed GROW workshops on the CV.
+
 ## 2026-12-07
 
 - Refined the CV headline, profile, competencies and experience, including the Sadr appointment and organisational scope.

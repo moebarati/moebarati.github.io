@@ -1,0 +1,5 @@
+{% assign metadata = "" | split: "" %}
+{% if include.project.period %}{% assign metadata = metadata | push: include.project.period %}{% endif %}
+{% if include.project.organisation %}{% assign metadata = metadata | push: include.project.organisation %}{% endif %}
+{% if include.project.role %}{% assign metadata = metadata | push: include.project.role %}{% endif %}
+{% if metadata.size > 0 %}<p class="portfolio-meta">{{ metadata | join: " · " | escape }}</p>{% endif %}

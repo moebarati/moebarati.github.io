@@ -1,48 +1,8 @@
 ---
-layout: moe
-title: "Selected Works"
+layout: portfolio-redirect
+title: Go to the Professional Portfolio
 permalink: /selected-work/
+portfolio_destination: /portfolio/
+preserve_work_anchors: true
+sitemap: false
 ---
-<article class="moe-page moe-works">
-  <h1 class="moe-title">Selected Works</h1>
-  <div class="moe-works-layout" data-works-carousel>
-    <nav class="moe-works-index" aria-label="Work sections">
-      {% for section in site.data.selected_works %}
-      {% assign first_work = section.works | first %}
-      <a href="#work-{{ first_work.id | escape }}" data-works-target="{{ section.id | escape }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ section.title | escape }}</a>
-      {% endfor %}
-    </nav>
-    <div class="moe-works-stage">
-      <div class="moe-works-panels" data-works-panels>
-        {% for section in site.data.selected_works %}
-        {% for work in section.works %}
-        <section class="moe-works-panel" id="work-{{ work.id | escape }}" data-works-section="{{ section.id | escape }}" aria-labelledby="work-title-{{ work.id | escape }}">
-          <h2>{{ section.title | escape }}</h2>
-          <div class="moe-work">
-            <img class="moe-work-thumbnail" src="{{ work.thumbnail | relative_url }}" alt="{{ work.thumbnail_alt | escape }}">
-            <div class="moe-work-copy">
-              <h3 id="work-title-{{ work.id | escape }}">
-                {{ work.title | escape }}{% if work.title_fa %} <bdi lang="fa" dir="rtl">{{ work.title_fa | escape }}</bdi>{% endif %}
-              </h3>
-              {% if work.credit %}<p class="moe-work-meta">{{ work.credit | escape }}</p>{% endif %}
-              {{ work.description | markdownify }}
-              {% if work.isbn %}<p class="moe-work-meta">ISBN {{ work.isbn | escape }}</p>{% endif %}
-              {% assign work_url = work.url %}
-              {% unless work_url contains "://" %}{% assign work_url = work_url | relative_url %}{% endunless %}
-              <p><a class="moe-work-action" href="{{ work_url | escape }}"{% if work.download %} download{% endif %}>{{ work.action | escape }}</a></p>
-              {% if work.secondary_url %}<p><a class="moe-work-action" href="{{ work.secondary_url | relative_url | escape }}">{{ work.secondary_action | escape }}</a></p>{% endif %}
-            </div>
-          </div>
-        </section>
-        {% endfor %}
-        {% endfor %}
-      </div>
-      <div class="moe-works-controls" data-works-controls hidden>
-        <button type="button" data-works-previous>Previous</button>
-        <span data-works-position aria-live="polite" aria-atomic="true"></span>
-        <button type="button" data-works-next>Next</button>
-      </div>
-    </div>
-  </div>
-</article>
-<script src="{{ '/assets/moe/selected-works.js' | relative_url }}" defer></script>

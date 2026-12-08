@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Professional Portfolio · {{ site.name | escape }}</title>
+  <link rel="canonical" href="{{ page.portfolio_destination | absolute_url | escape }}">
+  {% unless page.preserve_work_anchors %}
+    <meta http-equiv="refresh" content="0;url={{ page.portfolio_destination | relative_url | escape }}">
+  {% endunless %}
+</head>
+<body>
+  <main>
+    <h1>Professional Portfolio</h1>
+    <p><a id="portfolio-destination" href="{{ page.portfolio_destination | relative_url | escape }}">{{ page.title | escape }}</a></p>
+    {% if page.preserve_work_anchors %}
+      <ul>
+        {% assign projects = site.portfolio | where: "published", true | sort: "order" %}
+        {% for project in projects %}
+          <li id="work-{{ project.project_id | escape }}">
+            <a id="work-title-{{ project.project_id | escape }}" href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+      <script>
+        const fragment = window.location.hash.slice(1);
+        const work = fragment.startsWith("work-") ? document.getElementById(fragment) : null;
+        const link = work?.closest("a") || work?.querySelector("a") || document.getElementById("portfolio-destination");
+        window.location.replace(link.href);
+      </script>
+    {% endif %}
+  </main>
+</body>
+</html>

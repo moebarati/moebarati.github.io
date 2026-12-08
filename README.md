@@ -24,6 +24,18 @@ See more info at https://academicpages.github.io/
 1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
 1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
 
+## Professional Portfolio
+
+Each approved project lives in `_portfolio/<url-slug>.md`. The filename defines its URL under `/portfolio/`. Keep `project_id` stable so CV links and deep links survive URL changes. Add only approved entries to the public repository. Jekyll publishes portfolio documents only when their front matter sets `published: true`. Keep working copy and private evidence outside this repository. The local `portfolio-drafts/` and `portfolio-private/` folders are also ignored by Git and excluded from the site.
+
+- Set `title`, `project_id`, `primary_category`, `summary`, and `order` (lower numbers first). Add `period`, `organisation`, `role`, `tags` and `secondary_categories` where supported by the evidence. Add categories in `_data/portfolio_categories.yml`. The index only shows categories with published projects assigned as their primary category.
+- Write the narrative in Markdown beneath the front matter. Use level-two headings for applicable sections such as Overview, Context and objectives, Approach and implementation, or Outcomes and achievements. Omit sections for which there is no approved material.
+- Use `featured_image` for the index and project page. Supply `src`, `alt`, `width`, `height` and, when useful, `caption` and `full_src`. Use an optimised preview and a larger, approved public image when details need inspection.
+- Under `materials`, use `kind: image` with the same fields as a featured image, or `kind: gallery` with an optional `title` and an `images` list. For `pdf` and `link` use `title`, `url`, and optionally `caption` and `download`. For `video` use `title`, `url`, optional `poster`, dimensions and WebVTT `captions` with `url`, `lang` and `label`. Put further references in `external_references` with `title` and `url`.
+- To connect a project to the CV, list `anchor` and `title` under `related_cv`. From the CV, use `{% include portfolio-link.html id="project-id" label="View project" %}`. The link resolves from the stable project ID.
+
+Run `JEKYLL_ENV=production bundle exec jekyll build`, check the project, media and links, and commit the approved text and public assets. GitHub Pages builds and publishes changes to `master`.
+
 # Changelog -- bugfixes and enhancements
 
 There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 

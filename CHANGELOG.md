@@ -1,5 +1,6 @@
 ## 2026-12-08
 
+- Replaced Selected Works with the Professional Portfolio. Migrated 50-Word Stories and Rahyaft with their original descriptions and media, kept the old links working, and added a reusable project layout and publication workflow.
 - Added the names, completion dates, durations, training provider and learning objectives for the two completed GROW workshops on the CV.
 
 ## 2026-12-07

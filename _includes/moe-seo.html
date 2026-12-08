@@ -3,7 +3,9 @@
 {%- assign default_description = site.data.moe_page_descriptions[page.url] | default: site.description -%}
 {%- assign summary = page.description | default: page.summary | default: default_description | strip_html | strip_newlines | strip -%}
 {%- assign canonical = page.url | absolute_url -%}
-{%- assign image_url = "/assets/moe/headshot.webp" | absolute_url -%}
+{%- assign image_url = page.featured_image.full_src | default: page.featured_image.src | default: page.poster | default: "/assets/moe/headshot.webp" | absolute_url -%}
+{%- assign default_image_alt = "Photograph of " | append: site.name -%}
+{%- assign image_alt = page.featured_image.alt | default: page.poster_alt | default: default_image_alt -%}
 {%- assign share_type = "website" -%}
 {%- if page.url == "/" -%}
   {%- assign share_type = "profile" -%}
@@ -25,7 +27,7 @@
 <meta property="og:description" content="{{ summary | escape }}">
 <meta property="og:url" content="{{ canonical | escape }}">
 <meta property="og:image" content="{{ image_url | escape }}">
-<meta property="og:image:alt" content="Photograph of {{ site.name | escape }}">
+<meta property="og:image:alt" content="{{ image_alt | escape }}">
 <meta name="twitter:card" content="summary">
 {% if page.url == "/" -%}
 {%- assign person_id = canonical | append: "#moe-barati" -%}

@@ -1,14 +1,57 @@
 ---
-layout: archive
-title: "Portfolio"
+layout: moe
+title: Professional Portfolio
 permalink: /portfolio/
-author_profile: true
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+{% assign projects = site.portfolio | where: "published", true | sort: "order" %}
+{% assign categories = site.data.portfolio_categories %}
+{% assign empty_tags = "" | split: "" %}
+{% assign visible_category_count = 0 %}
+{% capture category_links %}
+  {% for category in categories %}
+    {% assign group = projects | where: "primary_category", category.id %}
+    {% if group.size > 0 %}
+      {% assign visible_category_count = visible_category_count | plus: 1 %}
+      <li><a href="#{{ category.id | escape }}">{{ category.title | escape }}</a></li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+<article class="moe-page moe-portfolio">
+  <header class="portfolio-intro">
+    <h1 class="moe-title">Professional Portfolio</h1>
+    <p>A selection of projects, ventures and professional contributions from across my career, spanning business, education, technology, research and professional communication. Each entry offers a closer look at the work, its context and, where available, the materials that document it.</p>
+  </header>
+  {% if visible_category_count > 1 %}
+    <nav class="portfolio-category-nav" aria-label="Portfolio categories">
+      <ul>{{ category_links }}</ul>
+    </nav>
+  {% endif %}
+  {% for category in categories %}
+    {% assign group = projects | where: "primary_category", category.id %}
+    {% if group.size > 0 %}
+      <section class="portfolio-category" aria-labelledby="{{ category.id | escape }}">
+        <h2 id="{{ category.id | escape }}">{{ category.title | escape }}</h2>
+        {% for project in group %}
+          <article class="portfolio-preview{% if project.featured_image %} portfolio-preview-with-image{% endif %}" id="work-{{ project.project_id | escape }}" aria-labelledby="work-title-{{ project.project_id | escape }}">
+            {% if project.featured_image %}
+              <img class="portfolio-thumbnail" src="{{ project.featured_image.src | relative_url | escape }}" alt="{{ project.featured_image.alt | escape }}"{% if project.featured_image.width and project.featured_image.height %} width="{{ project.featured_image.width }}" height="{{ project.featured_image.height }}"{% endif %} loading="lazy" decoding="async">
+            {% endif %}
+            <div class="portfolio-preview-copy">
+              <h3 id="work-title-{{ project.project_id | escape }}">
+                <a href="{{ project.url | relative_url }}">{{ project.title | escape }}{% if project.title_fa %} <bdi lang="fa" dir="rtl">{{ project.title_fa | escape }}</bdi>{% endif %}</a>
+              </h3>
+              {% include portfolio-meta.html project=project %}
+              {% if project.summary %}<p>{{ project.summary | escape }}</p>{% endif %}
+              {% assign tags = project.tags | default: empty_tags %}
+              {% for id in project.secondary_categories %}
+                {% assign tag = categories | where: "id", id | first %}
+                {% if tag %}{% assign tags = tags | push: tag.title %}{% endif %}
+              {% endfor %}
+              {% if tags.size > 0 %}<p class="portfolio-tags">{{ tags | join: " · " | escape }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+  {% endfor %}
+</article>

@@ -180,7 +180,7 @@ redirect_from:
             <li>Office of the President, 2017</li>
             <li>University of Isfahan, 2017–2018</li>
           </ul>
-          <p>Selected televised interpretation assignments are available in <a href="/selected-work/#work-rahyaft">Selected Works</a>.</p>
+          <p>Selected televised interpretation assignments are available in the {% include portfolio-link.html id="rahyaft" label="Professional Portfolio" %}.</p>
         </section>
         <section class="cv-entry" aria-labelledby="translation">
           <header class="entry-heading">
@@ -188,7 +188,7 @@ redirect_from:
             <p class="entry-date">2008–2022 <span aria-hidden="true">·</span> Iran</p>
           </header>
           <p>Translated academic and professional material across engineering, physics, economics, humanities, politics and literature, including research papers, educational publications and collaborative book projects.</p>
-          <p>A selection of my published translation work is available in <a href="/selected-work/#work-fifty-word-stories">Selected Works</a>.</p>
+          <p>A selection of my published translation work is available in the {% include portfolio-link.html id="fifty-word-stories" label="Professional Portfolio" %}.</p>
         </section>
       </div>
     </section>
@@ -311,7 +311,7 @@ redirect_from:
         <li><cite>An English-Turkish Idiom Dictionary for Turkish and Foreign Learner</cite> — collaborative publication, 2021.</li>
         <li><cite>A Step-by-step Guide for Data Analysis Using SPSS along with Video Tutorials in Persian</cite> — collaborative translation, 2022.</li>
       </ul>
-      <p>Additional translation and interpretation projects are available in <a href="/selected-work/">Selected Works</a>. My professional articles are available in <a href="/working-knowledge/">Working Knowledge</a>.</p>
+      <p>Additional translation and interpretation projects are available in the <a href="/portfolio/">Professional Portfolio</a>. My professional articles are available in <a href="/working-knowledge/">Working Knowledge</a>.</p>
       <h3 class="subsection-title" id="awards" tabindex="-1">Awards and distinctions</h3>
       <dl class="cv-list">
         <div><dt>Social Entrepreneurship Award — University of Isfahan, 2018</dt><dd>Recipient of the “Try It” Award for the Isfahan Marathon project.</dd></div>

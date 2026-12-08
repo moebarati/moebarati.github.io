@@ -2,8 +2,10 @@
   url: /
 - title: CV
   url: /cv/
-- title: Selected Works
-  url: /selected-work/
+- title: Professional Portfolio
+  url: /portfolio/
+  section_urls:
+    - /portfolio/
 - title: Writing
   url: /writing/
   section_urls:

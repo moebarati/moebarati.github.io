@@ -1,0 +1,8 @@
+{% assign image_detail = include.image %}
+{% assign full_image = image_detail.full_src | default: image_detail.src %}
+<figure class="portfolio-figure">
+  <a href="{{ full_image | relative_url | escape }}" data-portfolio-image aria-label="View larger image: {{ image_detail.alt | escape }}">
+    <img src="{{ image_detail.src | relative_url | escape }}" alt="{{ image_detail.alt | escape }}"{% if image_detail.width and image_detail.height %} width="{{ image_detail.width }}" height="{{ image_detail.height }}"{% endif %} loading="lazy" decoding="async">
+  </a>
+  {% if image_detail.caption %}<figcaption>{{ image_detail.caption | escape }}</figcaption>{% endif %}
+</figure>

@@ -1,22 +1,22 @@
 ---
 layout: moe
 ---
-<article class="moe-page">
-  <a href="{{ '/selected-work/#work-rahyaft' | relative_url }}">Selected Works</a>
+{% assign work = site.portfolio | where: "project_id", page.work_id | where: "published", true | first %}
+<article class="moe-page moe-portfolio">
+  <nav class="portfolio-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ '/portfolio/' | relative_url }}">Professional Portfolio</a></li>
+      {% if work %}<li><a href="{{ work.url | relative_url }}">{{ work.short_title | default: work.title | escape }}</a></li>{% endif %}
+    </ol>
+  </nav>
   <h1 class="moe-title">{{ page.title | escape }}</h1>
-  {% if page.work_id %}
-    {% for section in site.data.selected_works %}
-      {% assign work = section.works | where: "id", page.work_id | first %}
-      {% if work %}
-        <div class="moe-video-context">
-          <p>{{ work.credit | escape }}</p>
-          {{ work.description | markdownify }}
-        </div>
-        {% break %}
-      {% endif %}
-    {% endfor %}
+  {% if work %}
+    <div class="moe-video-context">
+      <p class="portfolio-meta">{{ work.credit | escape }}</p>
+      {{ work.content | markdownify }}
+    </div>
   {% endif %}
-  <video class="moe-work-video" controls playsinline preload="metadata" width="436" height="320" poster="{{ page.poster | relative_url }}" aria-label="{{ page.title | escape }}">
+  <video class="moe-work-video" controls playsinline preload="metadata" width="436" height="320" poster="{{ page.poster | relative_url }}" aria-label="{{ page.title | escape }}" lang="fa">
     <source src="{{ page.video | relative_url }}" type="video/mp4">
   </video>
   <p><a href="{{ page.video | relative_url }}" download>Download the recording</a></p>

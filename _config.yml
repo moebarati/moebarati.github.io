@@ -127,6 +127,8 @@ include:
   - _pages
   - files
 exclude:
+  - portfolio-drafts
+  - portfolio-private
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -236,10 +238,8 @@ defaults:
       path: ""
       type: portfolio
     values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
+      layout: moe-portfolio-project
+      published: false
   # _talks
   - scope:
       path: ""

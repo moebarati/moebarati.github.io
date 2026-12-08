@@ -1,0 +1,6 @@
+{%- assign linked_project = site.portfolio | where: "project_id", include.id | where: "published", true | first -%}
+{%- if linked_project -%}
+  <a href="{{ linked_project.url | relative_url }}">{{ include.label | default: "View project" | escape }}</a>
+{%- else -%}
+  {{ include.label | default: "View project" | escape }}
+{%- endif -%}

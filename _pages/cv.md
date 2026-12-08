@@ -125,7 +125,7 @@ redirect_from:
         </section>
         <section class="cv-entry" aria-labelledby="raimoon">
           <header class="entry-heading">
-            <h3 id="raimoon" tabindex="-1">café &amp; pizzeria</h3>
+            <h3 id="raimoon" tabindex="-1">Raimoon Café &amp; Pizzeria</h3>
             <p class="entry-role"><strong>Founder and Business Owner</strong></p>
             <p class="entry-date">2013–2015 <span aria-hidden="true">·</span> Isfahan, Iran</p>
           </header>
@@ -207,7 +207,7 @@ redirect_from:
         </section>
         <section class="cv-entry">
           <h4>Brand and customer experience development</h4>
-          <p class="entry-date">café &amp; pizzeria, 2013–2015</p>
+          <p class="entry-date">Raimoon Café &amp; Pizzeria, 2013–2015</p>
           <p>Developed the identity and customer-facing proposition of an independent hospitality business, coordinating visual branding, packaging, menu development and customer engagement initiatives.</p>
         </section>
         <section class="cv-entry">

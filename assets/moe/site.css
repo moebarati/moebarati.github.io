@@ -264,7 +264,7 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .cv-identity { padding-bottom: 25px; }
 #site .moe-cv .moe-title { line-height: 1; }
 #site .moe-cv .location { margin-top: 5px; }
-#site .moe-cv :is(.location, .entry-date) {
+#site .moe-cv :is(.location, .entry-date, .entry-official-title) {
   font: 400 var(--type-small)/1.5 Radley, Georgia, serif;
   color: var(--cv-muted) !important;
 }
@@ -358,7 +358,7 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .cv-entry + .cv-entry { margin-top: 1.45rem; }
 #site .moe-cv .cv-entry > h3 { margin-bottom: .38rem; }
 #site .moe-cv .entry-heading { margin-bottom: .5rem; }
-#site .moe-cv .cv-content :is(.entry-role, .entry-focus, .entry-date) { margin-top: .14rem; }
+#site .moe-cv .cv-content :is(.entry-role, .entry-focus, .entry-date, .entry-official-title) { margin-top: .14rem; }
 #site .moe-cv .entry-focus { margin-bottom: .12rem; }
 #site .moe-cv .cv-content p.entry-date + p { margin-top: .4rem; }
 #site .moe-cv .cv-content h4 { margin: .85rem 0 .35rem; line-height: 1.35; }

@@ -81,9 +81,10 @@ redirect_from:
         <div class="career-entries">
         <section class="cv-entry" aria-labelledby="wolters-kluwer">
           <header class="entry-heading">
-            <h3 id="wolters-kluwer" tabindex="-1">Wolters Kluwer — Legal &amp; Regulatory</h3>
-            <p class="entry-role"><strong>Content &amp; Publishing Analyst</strong></p>
-            <p class="entry-focus"><em>Functional focus: Knowledge Engineering and Semantic Solution Architecture</em></p>
+            <h3 id="wolters-kluwer" tabindex="-1">Wolters Kluwer — Digital Experience Group (DXG)</h3>
+            <p class="entry-role"><strong>Knowledge Engineer | Semantic Solution Architecture</strong></p>
+            <p class="entry-official-title">Official employment title: Content &amp; Publishing Analyst</p>
+            <p class="entry-focus"><em>Supporting the Legal &amp; Regulatory (L&amp;R) division</em></p>
             <p class="entry-date">March 2023 – Present <span aria-hidden="true">·</span> Mechelen, Belgium</p>
           </header>
           <p>Responsible for the development, governance and technical lifecycle of enterprise semantic content models supporting multiple products and international business units.</p>

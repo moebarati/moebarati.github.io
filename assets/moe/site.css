@@ -136,14 +136,15 @@ h6 { font-size: var(--type-h6) !important; }
   margin: 0;
   font-family: Asul, Georgia, serif;
 }
-#site .moe-about {
+#site .moe-about-page {
   display: grid;
-  max-width: 760px;
-  grid-template-columns: minmax(0, 1fr) clamp(132px, 24vw, 164px);
-  grid-template-areas: "title photo" "intro photo";
+  /* Give the portrait the space beyond the original 760px grid. */
+  grid-template-columns: minmax(0, 1fr) calc(clamp(132px, 24vw, 164px) + max(0px, 100% - 760px));
+  grid-template-areas: "title photo" "intro photo" "body photo";
   align-items: start;
   gap: 12px clamp(18px, 4vw, 34px);
 }
+#site .moe-about { display: contents; }
 #site .moe-headshot {
   grid-area: photo;
   display: block;
@@ -152,7 +153,7 @@ h6 { font-size: var(--type-h6) !important; }
   border-radius: 5px;
 }
 #site .moe-lead { grid-area: intro; max-width: 46ch; }
-#site .moe-about-body { max-width: 56ch; margin-top: 22px; }
+#site .moe-about-body { grid-area: body; max-width: 56ch; margin-top: 22px; }
 #site :is(.moe-lead p, .moe-about-body p, .moe-about-body a, .moe-cv p, .moe-cv li) {
   font-family: Asul, Georgia, serif;
   line-height: 1.62;
@@ -519,7 +520,8 @@ h6 { font-size: var(--type-h6) !important; }
   }
   #site .moe-menu:not([open]) .moe-links { display: none; }
   #site .moe-menu .moe-links a { min-height: 44px; display: flex; align-items: center; }
+  #site .moe-about-page { display: block; }
   #site .moe-about { display: flow-root; }
   #site .moe-home-title { margin-bottom: 12px; }
-  #site .moe-headshot { float: right; width: clamp(84px, 25vw, 118px); margin: 0 0 8px 14px; }
+  #site .moe-headshot { float: right; width: calc(clamp(84px, 25vw, 118px) * 1.17); margin: 0 0 8px 14px; }
 }

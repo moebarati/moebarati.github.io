@@ -8,7 +8,7 @@ redirect_from:
   - /about/
   - /about.html
 ---
-<article class="moe-page" aria-labelledby="moe-about-heading">
+<article class="moe-page moe-about-page" aria-labelledby="moe-about-heading">
   <div class="moe-about">
     <h1 class="moe-title moe-home-title" id="moe-about-heading">About me</h1>
     <img class="moe-headshot" src="/assets/moe/headshot.webp" alt="Photograph of Moe Barati" width="1229" height="1536">

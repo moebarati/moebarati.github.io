@@ -523,5 +523,5 @@ h6 { font-size: var(--type-h6) !important; }
   #site .moe-about-page { display: block; }
   #site .moe-about { display: flow-root; }
   #site .moe-home-title { margin-bottom: 12px; }
-  #site .moe-headshot { float: right; width: calc(clamp(84px, 25vw, 118px) * 1.17); margin: 0 0 8px 14px; }
+  #site .moe-headshot { float: right; width: clamp(101px, 30vw, 142px); margin: 0 0 8px 14px; }
 }

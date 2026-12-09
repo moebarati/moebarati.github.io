@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&amp;family=Instrument+Sans&amp;display=swap">
     <link rel="stylesheet" href="{{ '/assets/moe/portfolio.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="/assets/moe/site.css">
+  <link rel="stylesheet" href="/assets/moe/site.css{% if page.url == '/' %}?v={{ site.time | date: '%s' }}{% endif %}">
 </head>
 <body id="site"{% if page.url == "/portfolio/" or page.collection == "portfolio" %} class="moe-gallery-page"{% endif %}>
   <header class="moe-header">

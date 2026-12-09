@@ -180,6 +180,10 @@ redirect_from:
             <li>Office of the President, 2017</li>
             <li>University of Isfahan, 2017–2018</li>
           </ul>
+          <h4>Selected international assignments</h4>
+          <ul>
+            <li id="wcc-general-assembly" tabindex="-1"><strong>{% include portfolio-link.html id="world-crafts-council-general-assembly" label="18th General Assembly of the World Crafts Council (WCC)" %}</strong> — Isfahan, Iran, September 2016. Provided Persian–English interpreting at the international General Assembly of the World Crafts Council.</li>
+          </ul>
           <p>Selected televised interpretation assignments are available in the {% include portfolio-link.html id="rahyaft" label="Professional Portfolio" %}.</p>
         </section>
         <section class="cv-entry" aria-labelledby="translation">
@@ -313,6 +317,10 @@ redirect_from:
         <li><cite>A Step-by-step Guide for Data Analysis Using SPSS along with Video Tutorials in Persian</cite> — collaborative translation, 2022.</li>
       </ul>
       <p>Additional translation and interpretation projects are available in the <a href="/portfolio/">Professional Portfolio</a>. My professional articles are available in <a href="/working-knowledge/">Working Knowledge</a>.</p>
+      <h3 class="subsection-title" id="acknowledged-research-contributions" tabindex="-1">Acknowledged Research Contributions</h3>
+      <p id="lilah-emotion-lexicon" tabindex="-1"><strong>Lemmens, J., Markov, I., &amp; Daelemans, W. (2023).</strong> <cite>The LiLaH Emotion Lexicon of Greek, Kurdish, Turkish, Spanish, Farsi and Chinese.</cite> CLiPS Technical Report Series, CTRS-009, University of Antwerp.</p>
+      <p>Contributed to the development of the Persian emotion lexicon in 2022 through translation, linguistic validation and semantic disambiguation of approximately 6,000 emotion-associated lexical entries. Acknowledged by the authors on page 4 of the published technical report.</p>
+      <p><a href="https://medialibrary.uantwerpen.be/files/9512/01782d5d-b7fe-4e6f-be23-6deecb0c948b.pdf#page=4">Technical report</a> <span aria-hidden="true">·</span> <a href="https://hdl.handle.net/10032/tm-a2-v7">Research dataset</a> <span aria-hidden="true">·</span> {% include portfolio-link.html id="lilah-emotion-lexicon" label="LiLaH portfolio entry" %}</p>
       <h3 class="subsection-title" id="awards" tabindex="-1">Awards and distinctions</h3>
       <dl class="cv-list">
         <div><dt>Social Entrepreneurship Award — University of Isfahan, 2018</dt><dd>Recipient of the “Try It” Award for the Isfahan Marathon project.</dd></div>

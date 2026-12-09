@@ -9,6 +9,14 @@
         {% include portfolio-image.html image=image %}
       {% endfor %}
     </div>
+  {% when "audio" %}
+    <figure class="portfolio-recording">
+      <figcaption>{{ material.title | escape }}{% if material.caption %} · {{ material.caption | escape }}{% endif %}</figcaption>
+      <audio controls preload="none" aria-label="{{ material.title | escape }}">
+        <source src="{{ material.url | relative_url | escape }}" type="{{ material.mime_type | default: 'audio/mpeg' | escape }}">
+        <a href="{{ material.url | relative_url | escape }}">Open {{ material.title | escape }}</a>
+      </audio>
+    </figure>
   {% when "video" %}
     <figure class="portfolio-recording">
       <figcaption>{{ material.title | escape }}{% if material.caption %} · {{ material.caption | escape }}{% endif %}</figcaption>

@@ -32,7 +32,7 @@
   }
 
   function clearProject() {
-    content.querySelectorAll("video").forEach(video => video.pause());
+    content.querySelectorAll("audio, video").forEach(media => media.pause());
     content.replaceChildren();
   }
 
@@ -84,6 +84,13 @@
 
   filters.hidden = false;
   count.hidden = false;
+  gallery.addEventListener("play", event => {
+    const playing = event.target;
+    const project = playing.closest(".portfolio-project-content");
+    project?.querySelectorAll("audio, video").forEach(media => {
+      if (media !== playing) media.pause();
+    });
+  }, true);
   if (canOpen) {
     if (fallback) {
       fallback.hidden = true;

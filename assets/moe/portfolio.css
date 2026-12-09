@@ -124,6 +124,10 @@
   background: #292e2b;
   border-radius: 5px;
 }
+#site .portfolio-evidence .portfolio-recording audio {
+  display: block;
+  width: 100%;
+}
 #site .portfolio-recording + a { display: inline-block; margin-top: 5px; }
 #site .portfolio-index a[download][href$=".pdf"] { font-weight: 700; }
 

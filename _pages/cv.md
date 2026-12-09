@@ -299,7 +299,7 @@ redirect_from:
       </dl>
       <h3 class="subsection-title">Education and languages</h3>
       <dl class="cv-list">
-        <div><dt>ELTeach — Professional Knowledge for ELT</dt><dd>ETS and National Geographic Learning, 2016 — Band Three.</dd></div>
+        <div><dt>ELTeach — Professional Knowledge for ELT</dt><dd>ETS and National Geographic Learning, 2016 — 295/300 (above Band Three). <a href="{{ '/files/cv/elteach-professional-knowledge-for-elt-certificate.pdf' | relative_url }}">View certificate (PDF)</a></dd></div>
         <div><dt>Teaching Persian as a Foreign Language</dt><dd>University of Isfahan, 2019.</dd></div>
         <div><dt>TOEFL iBT</dt><dd>111/120, 2020 — historical examination result.</dd></div>
       </dl>
@@ -308,7 +308,8 @@ redirect_from:
       <h2 id="publications" tabindex="-1">Publications and distinctions</h2>
       <h3 class="subsection-title">Publications</h3>
       <ul>
-        <li><cite>An English-Turkish Idiom Dictionary for Turkish and Foreign Learner</cite> — collaborative publication, 2021.</li>
+        <li><cite>{% include portfolio-link.html id="fifty-word-stories" label="50-Word Stories" %}</cite> — bilingual collection, 2020. <a href="{{ '/files/cv/50-word-stories-publication-permit-persian.pdf' | relative_url }}" hreflang="fa" aria-label="Publication permit for 50-Word Stories (Persian PDF)">Publication permit (Persian PDF)</a></li>
+        <li><cite>An English-Turkish Idiom Dictionary for Turkish and Foreign Learner</cite> — collaborative publication, 2021. <a href="{{ '/files/cv/english-turkish-idiom-dictionary-publication-permit-persian.pdf' | relative_url }}" hreflang="fa" aria-label="Publication permit for the English-Turkish Idiom Dictionary (Persian PDF)">Publication permit (Persian PDF)</a></li>
         <li><cite>A Step-by-step Guide for Data Analysis Using SPSS along with Video Tutorials in Persian</cite> — collaborative translation, 2022.</li>
       </ul>
       <p>Additional translation and interpretation projects are available in the <a href="/portfolio/">Professional Portfolio</a>. My professional articles are available in <a href="/working-knowledge/">Working Knowledge</a>.</p>

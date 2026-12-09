@@ -24,6 +24,22 @@ See more info at https://academicpages.github.io/
 1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
 1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
 
+## Site design standards
+
+Public pages use the `moe` layout, either directly or through a child layout. The layout owns the calligraphy mark, navigation, footer and asset loading. Define shared styles in `assets/moe/site.css` and use component stylesheets for layouts and artwork.
+
+| Element | Standard |
+| --- | --- |
+| Site frame | Header, main and footer share one centred frame, up to 840 px wide. Side gutters grow from 18 to 36 px. Reserve scrollbar space so the menu stays in place between short and long pages. |
+| Reading column | Long-form articles, CV prose and feedback can use a 680 px reading column aligned to the left edge of the site frame. Galleries and covers use the available frame. |
+| Body and controls | Asul with Georgia fallback, 16–17 px body text at 1.62 line height. Navigation uses 15 px and metadata uses 14 px. Interactive controls have a visible focus outline. |
+| Heading hierarchy | Instrument Serif at weight 400 for the page title and H2/H3. Page titles use 32–58 px, H2 uses 24 px and H3 uses 19 px. H4–H6 use bold Asul at 17, 16 and 15 px. |
+| Card and panel titles | Use `moe-card-title` for browse cards and article-list titles and `moe-drawer-title` for panel titles. Both inherit the site's typefaces and use their own shared size tokens. |
+| Spacing and colour | Page content starts 22–42 px below the header. Use the shared paper, ink, muted, rule and teal tokens. The active primary navigation item uses the pink accent. |
+| Responsive layout | Primary navigation switches to the Menu disclosure at 680 px. Browse cards stack and the shared `moe-drawer` becomes a bottom sheet at 640 px. The Close control stays visible while the panel scrolls. |
+
+Use one H1 for each page view. Reuse the layout, type roles and interaction patterns for new pages. Check desktop and phone widths, including navigation position, keyboard focus and direct links.
+
 ## Professional Portfolio
 
 Each approved project lives in `_portfolio/<url-slug>.md`. The filename defines its URL under `/portfolio/`. Keep `project_id` stable so CV links and deep links survive URL changes. Add only approved entries to the public repository. Jekyll publishes portfolio documents only when their front matter sets `published: true`. Keep working copy and private evidence outside this repository. The local `portfolio-drafts/` and `portfolio-private/` folders are also ignored by Git and excluded from the site.

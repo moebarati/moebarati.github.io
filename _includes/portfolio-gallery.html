@@ -22,10 +22,10 @@
 
     {% if projects.size > 0 %}
       <div class="portfolio-filters" role="group" aria-label="Filter by category" hidden>
-        <button type="button" data-portfolio-filter="" aria-pressed="true">All projects</button>
+        <button type="button" class="moe-pill" data-portfolio-filter="" aria-pressed="true">All projects</button>
         {% for category in categories %}
           {% if active_categories contains category.id %}
-            <button type="button" data-portfolio-filter="{{ category.id | escape }}" aria-pressed="false">{{ category.title | escape }}</button>
+            <button type="button" class="moe-pill" data-portfolio-filter="{{ category.id | escape }}" aria-pressed="false">{{ category.title | escape }}</button>
           {% endif %}
         {% endfor %}
       </div>
@@ -48,7 +48,7 @@
               {% include portfolio-cover.html image=project.featured_image %}
               <div class="portfolio-card-copy">
                 {% include portfolio-card-category.html category=category period=card_period %}
-                <h2 id="{{ project_title_id | escape }}">{{ project.short_title | default: project.title | escape }}</h2>
+                <h2 class="moe-card-title" id="{{ project_title_id | escape }}">{{ project.short_title | default: project.title | escape }}</h2>
                 {% if project.card_hints.size > 0 %}
                   <p class="portfolio-card-summary">{{ project.card_hints | join: ' · ' | escape }}</p>
                 {% elsif project.summary %}
@@ -69,11 +69,11 @@
     {% endif %}
   </div>
   {% if projects.size > 0 %}
-    <dialog class="portfolio-project-preview" aria-labelledby="portfolio-project-title">
-      <div class="portfolio-preview-top">
-        <button type="button" class="portfolio-preview-close" autofocus>Close</button>
+    <dialog class="portfolio-project-preview moe-drawer" aria-labelledby="portfolio-project-title">
+      <div class="portfolio-preview-top moe-drawer-actions">
+        <button type="button" class="portfolio-preview-close moe-pill" autofocus>Close</button>
       </div>
-      <div class="portfolio-preview-content"></div>
+      <div class="portfolio-preview-content moe-drawer-content"></div>
     </dialog>
     <script src="{{ '/assets/moe/portfolio-gallery.js' | relative_url }}" defer></script>
     {% include portfolio-image-dialog.html %}

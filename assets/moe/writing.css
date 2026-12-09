@@ -1,19 +1,14 @@
-#site.moe-writing-page :is(.moe-header, .moe-pages, .moe-footer) { max-width: 1000px; }
-#site .moe-writing-title {
-  --type-h1: clamp(3.1rem, 8vw, 6.4rem);
-  margin-bottom: clamp(18px, 3vw, 29px);
-}
 #site .moe-writing-covers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(13px, 2.5vw, 22px);
+  gap: var(--card-gap);
 }
 #site .moe-writing a.moe-writing-cover {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: #213b39;
-  border-radius: 5px;
+  border-radius: var(--card-radius);
   text-decoration: none;
   box-shadow: 0 2px 6px #1626221c;
 }
@@ -28,12 +23,6 @@
 }
 #site .moe-writing-cover-copy { padding: clamp(14px, 2.2vw, 24px); }
 #site .moe-writing-cover :is(h2, p, .moe-writing-cover-action) { color: #fff6e7 !important; }
-#site .moe-writing-cover h2 {
-  --type-h2: clamp(2rem, 4.2vw, 2.8rem);
-  font-family: "Instrument Serif", Georgia, serif;
-  line-height: .97;
-  letter-spacing: -.032em;
-}
 #site .moe-writing-cover p {
   margin-block: 9px 12px;
   max-width: 43ch;
@@ -45,58 +34,9 @@
   text-underline-offset: .25em;
 }
 #site .moe-writing-cover:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; }
-#site .moe-writing :is(a, button):focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
-
-#site .moe-writing-panel {
-  position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0;
-  width: min(650px, 100vw - 64px);
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  padding: 0;
-  border: 0;
-  border-inline-start: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 16px 55px #182c2a42;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scroll-padding-top: 76px;
-}
-#site .moe-writing-panel::backdrop { background: #18272481; }
-#site.moe-writing-page:has(.moe-writing-panel[open]) { overflow: hidden; }
-#site .moe-writing-panel-actions {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: flex-end;
-  padding: 11px 24px 9px;
-  background: var(--paper);
-}
-#site .moe-writing-panel-actions button {
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font: 600 var(--type-small)/1.4 system-ui, sans-serif;
-  cursor: pointer;
-}
-#site .moe-writing-panel-actions button:hover { background: #e9eddf; }
-#site .moe-writing-panel-body { padding: 0 24px 27px; }
 #site .moe-writing-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; }
-#site .moe-publication { max-width: 760px; }
+#site .moe-publication { max-width: var(--reading-width); }
 #site .moe-publication-heading { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
-#site .moe-publication-heading .moe-title {
-  --type-h1: clamp(2.65rem, 5.6vw, 4.35rem);
-  --type-h2: var(--type-h1);
-  margin-bottom: 8px;
-  font-family: "Instrument Serif", Georgia, serif;
-}
 #site .moe-publication-heading p + p { margin-top: 6px; }
 #site .moe-publication-articles { margin: 0; padding: 0; list-style: none; }
 #site .moe-publication-articles li { border-bottom: 1px solid var(--rule); }
@@ -109,36 +49,20 @@
 }
 #site .moe-publication-entry time {
   padding-top: 3px;
-  color: #536158;
-  font: 400 var(--type-small)/1.5 system-ui, sans-serif;
+  color: var(--muted);
+  font-size: var(--type-small);
 }
 #site .moe-publication-entry :is(h2, h3) {
-  --type-h2: 1.46rem;
-  --type-h3: 1.46rem;
   color: var(--teal) !important;
-  line-height: 1.17;
 }
 #site .moe-publication-entry:hover :is(h2, h3),
 #site .moe-publication-entry:focus-visible :is(h2, h3) { text-decoration: underline; }
-#site .moe-publication-entry p {
-  margin-top: 5px;
-  font-size: .97rem;
-  line-height: 1.55;
-}
+#site .moe-publication-entry p { margin-top: 5px; }
 #site .moe-publication-empty { margin-top: 18px; }
 
 @media (max-width: 640px) {
   #site .moe-writing-covers { grid-template-columns: minmax(0, 1fr); }
   #site .moe-writing-cover img { aspect-ratio: 2.18; }
   #site .moe-writing-cover-copy { padding: 14px 17px 17px; }
-  #site .moe-writing-panel {
-    inset: auto 0 0;
-    width: 100vw;
-    height: auto;
-    max-height: 88dvh;
-    border: 1px solid var(--rule);
-    border-radius: 14px 14px 0 0;
-  }
-  #site .moe-writing-panel-actions, #site .moe-writing-panel-body { padding-inline: 17px; }
   #site .moe-writing a.moe-publication-entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }

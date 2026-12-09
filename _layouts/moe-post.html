@@ -7,8 +7,8 @@ layout: moe
 {% assign publication_title = publication.title | default: 'Writing' %}
 <article class="moe-page moe-post">
   <header class="moe-post-header">
-    <p><a href="{{ publication_url | relative_url }}">Back to {{ publication_title | escape }}</a></p>
     <h1 class="moe-title">{{ page.title | escape }}</h1>
+    <p><a href="{{ publication_url | relative_url }}">Back to {{ publication_title | escape }}</a></p>
     <p class="moe-writing-meta"><time datetime="{{ page.published_on }}">{{ page.published_on | date: "%-d %B %Y" }}</time></p>
   </header>
   <div class="moe-post-body">

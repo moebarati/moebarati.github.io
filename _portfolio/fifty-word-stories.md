@@ -25,9 +25,8 @@ tags:
   - Publication
 materials:
   - kind: pdf
-    title: Download bilingual PDF
+    title: View bilingual PDF
     url: /files/50-word-stories.pdf
-    download: true
 related_cv:
   - anchor: translation
     title: Freelance Translator

@@ -1,0 +1,23 @@
+<dialog class="moe-file-viewer" aria-labelledby="file-viewer-title">
+  <header class="file-viewer-toolbar">
+    <h2 id="file-viewer-title">File preview</h2>
+    <a class="moe-pill file-viewer-download" download>Download</a>
+    <form method="dialog">
+      <button class="moe-pill" autofocus>Close</button>
+    </form>
+  </header>
+  <div class="file-viewer-body" tabindex="0" role="region" aria-label="File preview">
+    <p class="file-viewer-status" role="status"></p>
+    <figure class="file-viewer-image" hidden>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <canvas class="file-viewer-page" aria-hidden="true" hidden></canvas>
+    <div class="file-viewer-page-text"></div>
+  </div>
+  <nav class="file-viewer-pagination" aria-label="PDF pages" hidden>
+    <button class="moe-pill" type="button" data-page-step="-1" aria-label="Previous page">Previous</button>
+    <label>Page <input type="number" min="1" value="1" inputmode="numeric"> <span></span></label>
+    <button class="moe-pill" type="button" data-page-step="1" aria-label="Next page">Next</button>
+  </nav>
+</dialog>

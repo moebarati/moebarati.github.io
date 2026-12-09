@@ -37,6 +37,8 @@ Public pages use the `moe` layout, either directly or through a child layout. Th
 | Card and panel titles | Use `moe-card-title` for browse cards and article-list titles and `moe-drawer-title` for panel titles. Both inherit the site's typefaces and use their own shared size tokens. |
 | Spacing and colour | Page content starts 22–42 px below the header. Use the shared paper, ink, muted, rule and teal tokens. The active primary navigation item uses the pink accent. |
 | Responsive layout | Primary navigation switches to the Menu disclosure at 680 px. Browse cards stack and the shared `moe-drawer` becomes a bottom sheet at 640 px. The Close control stays visible while the panel scrolls. |
+| Pinned navigation | The site header stays at the top of the viewport. The CV section menu pins directly beneath it, and section links account for both heights. |
+| Link behaviour | Ordinary links to local PDFs and image files open the shared in-page viewer. Use `data-file-title` for a descriptive viewer title and `download` for explicit downloads. External web links open in a new tab. |
 
 Use one H1 for each page view. Reuse the layout, type roles and interaction patterns for new pages. Check desktop and phone widths, including navigation position, keyboard focus and direct links.
 

@@ -299,7 +299,7 @@ redirect_from:
       </dl>
       <h3 class="subsection-title">Education and languages</h3>
       <dl class="cv-list">
-        <div><dt>ELTeach — Professional Knowledge for ELT</dt><dd>ETS and National Geographic Learning, 2016 — 295/300 (above Band Three). <a href="{{ '/files/cv/elteach-professional-knowledge-for-elt-certificate.pdf' | relative_url }}">View certificate (PDF)</a></dd></div>
+        <div><dt>ELTeach — Professional Knowledge for ELT</dt><dd>ETS and National Geographic Learning, 2016 — 295/300 (above Band Three). <a href="{{ '/files/cv/elteach-professional-knowledge-for-elt-certificate.pdf' | relative_url }}" data-file-title="ELTeach completion certificate">View certificate (PDF)</a></dd></div>
         <div><dt>Teaching Persian as a Foreign Language</dt><dd>University of Isfahan, 2019.</dd></div>
         <div><dt>TOEFL iBT</dt><dd>111/120, 2020 — historical examination result.</dd></div>
       </dl>
@@ -330,4 +330,4 @@ redirect_from:
   </article>
 </div>
 </div>
-<script src="/assets/moe/cv.js" defer></script>
+<script src="{{ '/assets/moe/cv.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

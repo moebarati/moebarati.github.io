@@ -4,6 +4,7 @@
 
   const desktopMenu = cv.querySelector('.cv-index');
   const mobileMenu = cv.querySelector('.mobile-index');
+  const siteHeader = document.querySelector('.moe-header');
   const mobileSummary = mobileMenu.querySelector('summary');
   const currentSection = cv.querySelector('#current-section');
   const desktopLinks = [...desktopMenu.querySelectorAll('a')];
@@ -14,7 +15,8 @@
   let menuHeight = 0;
 
   function updateCurrentSection() {
-    const line = menuHeight + 25;
+    const menuBottom = siteHeader.offsetHeight + menuHeight;
+    const line = menuBottom + 25;
     let next = 0;
     for (let index = 1; index < headings.length; index += 1) {
       if (headings[index].getBoundingClientRect().top > line) break;
@@ -25,7 +27,7 @@
       const target = document.getElementById(window.location.hash.slice(1));
       const section = target?.closest('.cv-section');
       const linkedIndex = headings.indexOf(section?.querySelector('h2'));
-      next = linkedIndex >= next && target.getBoundingClientRect().top >= menuHeight
+      next = linkedIndex >= next && target.getBoundingClientRect().top >= menuBottom
         ? linkedIndex
         : headings.length - 1;
     }
@@ -50,6 +52,9 @@
   mobileMenu.querySelector('nav').addEventListener('click', event => {
     if (event.target.closest('a')) mobileMenu.open = false;
   });
+  document.addEventListener('pointerdown', event => {
+    if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
+  });
   mobileMenu.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !mobileMenu.open) return;
     mobileMenu.open = false;
@@ -59,6 +64,7 @@
   const observer = new ResizeObserver(updateMenuHeight);
   observer.observe(desktopMenu);
   observer.observe(mobileSummary);
+  observer.observe(siteHeader);
   window.addEventListener('scroll', updateCurrentSection, { passive: true });
   window.addEventListener('hashchange', updateCurrentSection);
   updateMenuHeight();

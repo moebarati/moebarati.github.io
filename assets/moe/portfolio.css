@@ -178,7 +178,7 @@
 #site .portfolio-materials { padding: 0; margin: 0; list-style: none; }
 #site .portfolio-materials > li + li { margin-top: 7px; }
 #site .portfolio-materials .portfolio-tags { margin-inline-start: 6px; }
-#site :is(.portfolio-figure, .portfolio-recording, .portfolio-image-dialog figure) { margin: 0; }
+#site :is(.portfolio-figure, .portfolio-recording) { margin: 0; }
 #site .portfolio-figure a { display: inline-block; max-width: 100%; overflow: visible; }
 #site .portfolio-figure img { display: block; max-width: 100%; height: auto; border-radius: 3px; }
 #site .portfolio-gallery {
@@ -189,37 +189,3 @@
 }
 #site .portfolio-recording video { display: block; max-width: 100%; height: auto; }
 #site .moe-portfolio figcaption { margin-top: 5px; }
-
-#site .portfolio-image-dialog {
-  width: fit-content;
-  max-width: min(100% - 24px, 1000px);
-  max-height: calc(100% - 24px);
-  padding: 14px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
-}
-#site .portfolio-image-dialog::backdrop { background: rgb(35 40 37 / .76); }
-#site .portfolio-image-dialog h2 { padding-inline-end: 80px; margin-bottom: 10px; }
-#site .portfolio-image-dialog form { position: absolute; inset: 8px 12px auto auto; }
-#site .portfolio-image-dialog button {
-  min-height: 44px;
-  padding-inline: 12px;
-  background: var(--paper);
-  color: var(--teal);
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  font: inherit;
-  cursor: pointer;
-}
-#site .portfolio-image-dialog p { margin-top: 8px; }
-#site .portfolio-image-dialog img {
-  display: block;
-  max-width: 100%;
-  max-height: 75vh;
-  width: auto;
-  height: auto;
-  margin-inline: auto;
-  object-fit: contain;
-}

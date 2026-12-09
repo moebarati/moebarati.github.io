@@ -59,29 +59,28 @@ if (canPreview) {
   const title = viewer.querySelector("h2");
   const download = viewer.querySelector(".file-viewer-download");
   const status = viewer.querySelector(".file-viewer-status");
+  const body = viewer.querySelector(".file-viewer-body");
   const figure = viewer.querySelector(".file-viewer-image");
   const image = figure.querySelector("img");
   const caption = figure.querySelector("figcaption");
+  const imageNavigation = viewer.querySelector(".file-viewer-image-navigation");
+  const imagePosition = imageNavigation.querySelector('[role="status"]');
   const pdfModule = new URL("pdf-preview.js", import.meta.url);
   pdfModule.search = new URL(import.meta.url).search;
   let trigger;
   let session;
+  let galleryImages = [];
+  let imageIndex = 0;
 
-  document.addEventListener("click", async event => {
-    const link = event.target.closest("a[data-file-preview]");
-    if (!link || event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-    event.preventDefault();
-    trigger = link;
+  async function showFile(link) {
     session?.abort();
     session = new AbortController();
     const { signal } = session;
     title.textContent = link.dataset.fileTitle || link.getAttribute("aria-label") || link.textContent.trim();
     download.href = link.href;
     status.textContent = "Loading preview…";
-    viewer.showModal();
-    viewer.querySelector(".file-viewer-body").scrollTop = 0;
+    figure.hidden = true;
+    body.scrollTop = 0;
 
     try {
       if (link.dataset.filePreview === "image") {
@@ -99,12 +98,52 @@ if (canPreview) {
     } catch {
       if (!signal.aborted) status.textContent = "Preview unavailable. Use Download to open the file.";
     }
+  }
+
+  function moveImage(step) {
+    imageIndex = (imageIndex + step + galleryImages.length) % galleryImages.length;
+    imagePosition.textContent = (imageIndex + 1) + " of " + galleryImages.length;
+    showFile(galleryImages[imageIndex]);
+  }
+
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-file-preview]");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    trigger = link;
+    const gallery = link.dataset.filePreview === "image" && link.closest("[data-image-gallery]");
+    galleryImages = gallery ? [...gallery.querySelectorAll('a[data-file-preview="image"]')] : [];
+    imageNavigation.hidden = galleryImages.length < 2;
+    if (imageNavigation.hidden) {
+      showFile(link);
+    } else {
+      imageIndex = galleryImages.indexOf(link);
+      moveImage(0);
+    }
+    viewer.showModal();
+    body.scrollTop = 0;
+  });
+
+  imageNavigation.addEventListener("click", event => {
+    const button = event.target.closest("[data-image-step]");
+    if (button) moveImage(Number(button.dataset.imageStep));
+  });
+
+  viewer.addEventListener("keydown", event => {
+    if (imageNavigation.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    moveImage(event.key === "ArrowLeft" ? -1 : 1);
   });
 
   viewer.addEventListener("close", () => {
     session?.abort();
     figure.hidden = true;
     image.removeAttribute("src");
+    imageNavigation.hidden = true;
+    galleryImages = [];
     trigger?.focus({ preventScroll: true });
   });
 }

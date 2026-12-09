@@ -1,7 +1,9 @@
 {% assign detail = include.project %}
 {% assign project_heading = include.heading | default: 'h2' %}
+{% assign project_image = detail.featured_image %}
+{% if project_image.card_only %}{% assign project_image = nil %}{% endif %}
 <article class="portfolio-project-content">
-  <header class="portfolio-project-heading{% if detail.featured_image %} portfolio-project-with-image{% endif %}">
+  <header class="portfolio-project-heading{% if project_image %} portfolio-project-with-image{% endif %}">
     <div>
       <{{ project_heading }} id="portfolio-project-title" class="moe-title moe-drawer-title">{{ detail.title | escape }}</{{ project_heading }}>
       {% if detail.title_fa %}<p class="portfolio-project-title-fa"><bdi lang="fa" dir="rtl">{{ detail.title_fa | escape }}</bdi></p>{% endif %}
@@ -12,7 +14,7 @@
       {% endif %}
       {% if detail.isbn %}<p class="portfolio-meta">ISBN {{ detail.isbn | escape }}</p>{% endif %}
     </div>
-    {% if detail.featured_image %}{% include portfolio-image.html image=detail.featured_image %}{% endif %}
+    {% if project_image %}{% include portfolio-image.html image=project_image %}{% endif %}
   </header>
   <div class="portfolio-narrative">
     {% if include.narrative %}

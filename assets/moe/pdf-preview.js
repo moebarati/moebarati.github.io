@@ -9,7 +9,7 @@ export async function previewPdf(viewer, link, signal) {
   const status = viewer.querySelector(".file-viewer-status");
   const canvas = viewer.querySelector(".file-viewer-page");
   const pageText = viewer.querySelector(".file-viewer-page-text");
-  const pagination = viewer.querySelector(".file-viewer-pagination");
+  const pagination = viewer.querySelector(".file-viewer-pdf-navigation");
   const pageNumber = pagination.querySelector("input");
   const pageCount = pagination.querySelector("span");
   const previous = pagination.querySelector('[data-page-step="-1"]');

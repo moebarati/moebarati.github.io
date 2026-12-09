@@ -4,7 +4,7 @@
     {% include portfolio-image.html image=material %}
   {% when "gallery" %}
     {% if material.title %}<h3>{{ material.title | escape }}</h3>{% endif %}
-    <div class="portfolio-gallery">
+    <div class="portfolio-gallery" data-image-gallery>
       {% for image in material.images %}
         {% include portfolio-image.html image=image %}
       {% endfor %}

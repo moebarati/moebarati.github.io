@@ -15,7 +15,12 @@
     <canvas class="file-viewer-page" aria-hidden="true" hidden></canvas>
     <div class="file-viewer-page-text"></div>
   </div>
-  <nav class="file-viewer-pagination" aria-label="PDF pages" hidden>
+  <nav class="file-viewer-pagination file-viewer-image-navigation" aria-label="Gallery images" hidden>
+    <button class="moe-pill" type="button" data-image-step="-1" aria-label="Previous image">Previous</button>
+    <span role="status"></span>
+    <button class="moe-pill" type="button" data-image-step="1" aria-label="Next image">Next</button>
+  </nav>
+  <nav class="file-viewer-pagination file-viewer-pdf-navigation" aria-label="PDF pages" hidden>
     <button class="moe-pill" type="button" data-page-step="-1" aria-label="Previous page">Previous</button>
     <label>Page <input type="number" min="1" value="1" inputmode="numeric"> <span></span></label>
     <button class="moe-pill" type="button" data-page-step="1" aria-label="Next page">Next</button>

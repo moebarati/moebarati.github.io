@@ -72,7 +72,7 @@ redirect_from:
           <div><dt>Semantic technologies</dt><dd>RDF, SHACL, knowledge graphs, ontologies, semantic modelling, metadata and XML.</dd></div>
           <div><dt>Engineering and documentation tools</dt><dd>YAML, Jira, Confluence, Git, Bitbucket and Artifactory.</dd></div>
           <div><dt>AI-assisted engineering</dt><dd>GitHub Copilot, multi-agent orchestration and structured knowledge bases.</dd></div>
-          <div><dt>Academic and analytical background</dt><dd>Natural language processing, computational linguistics, text mining, Python, machine learning and statistical analysis.</dd></div>
+          <div><dt>Academic and analytical background</dt><dd>Natural language processing, argument mining, computational linguistics and text mining. Machine learning, neural networks, feature engineering, model evaluation and statistical analysis. Python, BERT, TensorFlow, Keras and scikit-learn.</dd></div>
         </dl>
       </section>
     </section>
@@ -267,6 +267,7 @@ redirect_from:
             <p class="entry-date">2021–2022 <span aria-hidden="true">·</span> Belgium</p>
           </header>
           <p><strong>Thesis:</strong> <cite>Providing Formative Feedback on English Learners’ Persuasive Essays: An End-To-End Argument Mining Task.</cite></p>
+          <p><strong>Research:</strong> Developed and evaluated NLP models for argument mining and automated assessment of persuasive writing using BERT embeddings, neural networks and linguistic feature engineering.</p>
         </section>
         <section class="cv-entry">
           <header class="entry-heading">

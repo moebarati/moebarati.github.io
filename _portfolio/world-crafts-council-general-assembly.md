@@ -72,6 +72,9 @@ materials:
         alt: Four people beside the World Crafts Council assembly banner and flags
         width: 560
         height: 420
+external_references:
+  - title: Opening of the 18th General Assembly in Isfahan · iFilm (Persian)
+    url: https://fa.ifilmtv.ir/News/Content/9471/
 related_cv:
   - anchor: wcc-general-assembly
     title: World Crafts Council assignment

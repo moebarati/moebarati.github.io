@@ -17,41 +17,36 @@ materials_heading: Launch archive
 materials:
   - kind: gallery
     title: Opening day
+    hide_image_titles: true
     images:
       - src: /assets/moe/works/ryka/ryka-opening-day-handshake-preview.webp
         full_src: /assets/moe/works/ryka/ryka-opening-day-handshake.webp
         alt: Handshake in front of the illuminated Ryka logo
-        caption: At the reception desk
         width: 560
         height: 373
       - src: /assets/moe/works/ryka/ryka-opening-day-entrance-preview.webp
         full_src: /assets/moe/works/ryka/ryka-opening-day-entrance.webp
         alt: Two people talking near the institute entrance
-        caption: At the entrance
         width: 560
         height: 373
       - src: /assets/moe/works/ryka/ryka-opening-day-reception-preview.webp
         full_src: /assets/moe/works/ryka/ryka-opening-day-reception.webp
         alt: Opening reception beside Ryka’s bilingual wall sign
-        caption: The opening reception
         width: 560
         height: 373
       - src: /assets/moe/works/ryka/ryka-opening-day-guests-preview.webp
         full_src: /assets/moe/works/ryka/ryka-opening-day-guests.webp
         alt: Two guests seated beside bookshelves
-        caption: Opening-day guests
         width: 560
         height: 391
       - src: /assets/moe/works/ryka/ryka-opening-day-discussion-preview.webp
         full_src: /assets/moe/works/ryka/ryka-opening-day-discussion.webp
         alt: Three people talking around a glass table
-        caption: A conversation at the opening
         width: 560
         height: 373
       - src: /assets/moe/works/ryka/ryka-opening-day-discussion-detail-preview.webp
         full_src: /assets/moe/works/ryka/ryka-opening-day-discussion-detail.webp
         alt: Closer view of the discussion around the glass table
-        caption: A closer view of the discussion
         width: 560
         height: 368
   - kind: gallery

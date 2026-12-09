@@ -577,6 +577,7 @@ h6 { font-size: var(--type-h6) !important; }
   min-width: 0;
   overflow-wrap: anywhere;
 }
+#site .file-viewer-toolbar:has(h2[hidden]) { justify-content: flex-end; }
 #site .file-viewer-download {
   display: inline-flex;
   align-items: center;

@@ -77,6 +77,7 @@ if (canPreview) {
     session = new AbortController();
     const { signal } = session;
     title.textContent = link.dataset.fileTitle || link.getAttribute("aria-label") || link.textContent.trim();
+    title.hidden = link.closest("[data-hide-image-titles]") !== null;
     download.href = link.href;
     status.textContent = "Loading preview…";
     figure.hidden = true;

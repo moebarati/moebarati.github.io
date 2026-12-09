@@ -7,13 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asul&amp;family=Instrument+Serif&amp;family=Radley&amp;display=swap">
-  {% if page.url == "/portfolio/" or page.collection == "portfolio" or page.layout == "moe-video" %}
+  {% if page.url == "/portfolio/" or page.collection == "portfolio" %}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&amp;family=Instrument+Sans&amp;display=swap">
     <link rel="stylesheet" href="{{ '/assets/moe/portfolio.css' | relative_url }}">
   {% endif %}
   <link rel="stylesheet" href="/assets/moe/site.css">
 </head>
-<body id="site"{% if page.url == "/portfolio/" %} class="moe-gallery-page"{% endif %}>
+<body id="site"{% if page.url == "/portfolio/" or page.collection == "portfolio" %} class="moe-gallery-page"{% endif %}>
   <header class="moe-header">
     <a class="moe-brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>
       <span class="moe-signature" aria-hidden="true"></span>

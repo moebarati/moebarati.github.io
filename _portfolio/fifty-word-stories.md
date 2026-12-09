@@ -4,9 +4,14 @@ title: 50-Word Stories
 title_fa: داستان‌های ۵۰ کلمه‌ای
 primary_category: translation
 period: '2020'
+card_year: '2020'
+card_hints:
+  - Bilingual book
+  - English → Persian
+  - 150 stories
 organisation: Amin Negar Publications
 role: Compiler and translator
-credit: Compiled and translated from English into Persian · Amin Negar Publications, 2020
+credit: Compiler and translator · Amin Negar Publications · 2020
 summary: A bilingual collection of 150 short stories, selected and translated from English into Persian.
 isbn: 978-622-683532-9
 featured_image:
@@ -20,7 +25,7 @@ tags:
   - Publication
 materials:
   - kind: pdf
-    title: Download PDF
+    title: Download bilingual PDF
     url: /files/50-word-stories.pdf
     download: true
 related_cv:
@@ -30,6 +35,6 @@ order: 10
 published: true
 ---
 
-## Overview
+While studying Translation Studies, I selected 150 short stories from [FiftyWordStories.com](https://fiftywordstories.com/) and translated them from English into Persian. I looked for stories whose humour would carry across to Persian readers.
 
-While I was a Translation Studies student, I selected and translated 150 stories from FiftyWordStories.com, looking for humour that would also work for Persian readers. The book presents each translation alongside its English original and includes a foreword by Tim Sevenhuysen, the site’s founder.
+The book presents each translation alongside its English original. Tim Sevenhuysen, the founder of FiftyWordStories.com, wrote the foreword.

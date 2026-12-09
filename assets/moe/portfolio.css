@@ -8,7 +8,7 @@
 #site :is(.portfolio-narrative, .portfolio-evidence) { max-width: var(--portfolio-measure); }
 #site .portfolio-intro .moe-title { margin-bottom: 16px; }
 
-#site :is(.portfolio-breadcrumb, .portfolio-related) :is(ul, ol) {
+#site .portfolio-related ul {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
@@ -127,13 +127,12 @@
   color: var(--portfolio-accent) !important;
   font: 650 var(--type-small)/1.4 var(--portfolio-sans);
 }
-#site .portfolio-index :is(.portfolio-card-copy, .portfolio-preview-content) h2 {
+#site .portfolio-index .portfolio-card-copy h2 {
   --type-h2: clamp(23px, 3vw, 31px);
   margin-block: 6px 8px;
   font-family: "DM Serif Text", Radley, Georgia, serif;
   line-height: 1.13;
 }
-#site .portfolio-card-copy h2 bdi { display: block; margin-top: 4px; font-size: .69em; }
 #site .portfolio-index .portfolio-card-summary {
   color: var(--portfolio-muted) !important;
   font-family: var(--portfolio-sans);
@@ -143,7 +142,7 @@
 #site .portfolio-project-preview {
   position: fixed;
   inset: 0 0 0 auto;
-  width: min(482px, 100vw);
+  width: min(610px, 100vw - 64px);
   max-width: none;
   height: 100dvh;
   max-height: 100dvh;
@@ -151,6 +150,7 @@
   padding: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  scroll-padding-top: 76px;
   border: 0;
   border-inline-start: 1px solid var(--rule);
   background: var(--paper);
@@ -168,39 +168,43 @@
   padding: 11px 22px 9px;
   background: var(--paper);
 }
-#site .portfolio-preview-content { padding: 0 22px 24px; }
-#site .portfolio-preview-content .portfolio-cover {
-  margin-bottom: 17px;
-  border-radius: 7px;
+#site .portfolio-preview-content { padding: 0 22px 26px; }
+#site .portfolio-direct-project { max-width: 760px; }
+#site .portfolio-direct-project > p { margin-bottom: 18px; }
+#site .portfolio-project-content .portfolio-project-title {
+  --type-h1: clamp(30px, 5vw, 43px);
+  --type-h2: clamp(30px, 5vw, 43px);
+  font-family: "DM Serif Text", Radley, Georgia, serif;
+  line-height: 1.08;
 }
-#site .portfolio-index .portfolio-preview-content h2 { --type-h2: clamp(26px, 4.5vw, 34px); }
-#site .portfolio-preview-content h2 bdi { font-size: .68em; }
-#site .portfolio-preview-content .portfolio-meta {
-  margin-block: 14px 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
+#site .portfolio-project-content .portfolio-project-title-fa {
+  margin-top: 6px;
+  font-size: 1.15rem;
 }
-#site .portfolio-preview-materials { margin-top: 16px; }
-#site .portfolio-preview-materials h3 {
-  --type-h3: 16px;
-  font: 650 1rem/1.45 var(--portfolio-sans);
-  margin-bottom: 4px;
+#site .portfolio-project-content .portfolio-project-heading .portfolio-meta:first-of-type,
+#site .portfolio-project-title-fa + .portfolio-meta { margin-top: 10px; }
+#site .portfolio-project-content .portfolio-project-heading { margin-bottom: 20px; }
+#site .portfolio-project-content .portfolio-project-with-image {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 140px);
+  gap: 10px 20px;
 }
-#site .portfolio-preview-materials a { font: 400 var(--type-small)/1.45 var(--portfolio-sans); }
-#site .portfolio-index .portfolio-open-project {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: 18px;
-  padding: 7px 14px;
-  border: 1px solid var(--portfolio-accent);
+#site .portfolio-project-content :is(.portfolio-narrative, .portfolio-evidence, .portfolio-related) {
+  max-width: none;
+}
+#site .portfolio-evidence :is(h2, h3) { margin-bottom: 8px; }
+#site .portfolio-evidence > .portfolio-meta { margin-bottom: 12px; }
+#site .portfolio-evidence .portfolio-materials > li:has(.portfolio-recording) + li { margin-top: 20px; }
+#site .portfolio-evidence .portfolio-recording figcaption {
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+#site .portfolio-evidence .portfolio-recording video {
+  width: 100%;
+  background: #292e2b;
   border-radius: 5px;
-  background: var(--portfolio-accent);
-  color: #fff !important;
-  font: 650 var(--type-small)/1.4 var(--portfolio-sans);
-  text-decoration: none;
 }
-#site .portfolio-index .portfolio-open-project:hover { background: #184448; }
+#site .portfolio-recording + a { display: inline-block; margin-top: 5px; }
+#site .portfolio-index a[download][href$=".pdf"] { font-family: var(--portfolio-sans); font-weight: 650; }
 
 @media (min-width: 960px) {
   #site .portfolio-collection:has(.portfolio-card:nth-of-type(3)) {
@@ -216,7 +220,12 @@
     border: 1px solid var(--rule);
     border-radius: 14px 14px 0 0;
   }
-  #site .portfolio-preview-content .portfolio-cover { aspect-ratio: 2.03; }
+  #site .portfolio-project-content .portfolio-project-with-image {
+    grid-template-columns: minmax(0, 1fr) clamp(78px, 25vw, 115px);
+    gap: 12px;
+  }
+  #site .portfolio-preview-content { padding-inline: 17px; }
+  #site .portfolio-preview-top { padding-inline: 17px; }
 }
 @media (max-width: 525px) {
   #site .portfolio-collection { grid-template-columns: minmax(0, 1fr); }
@@ -227,7 +236,6 @@
 #site .moe-portfolio bdi[lang="fa"] { display: inline-block; white-space: normal; }
 #site .portfolio-meta,
 #site .portfolio-tags,
-#site .portfolio-breadcrumb a,
 #site .portfolio-related a,
 #site .moe-portfolio figcaption {
   font-family: "Instrument Sans", system-ui, sans-serif;
@@ -238,19 +246,11 @@
 #site .portfolio-tags,
 #site .moe-portfolio figcaption { color: var(--portfolio-muted) !important; }
 
-#site .portfolio-breadcrumb { margin-bottom: 14px; }
-#site .portfolio-breadcrumb ol { column-gap: 12px; }
-#site .portfolio-breadcrumb li + li::before {
-  content: "/";
-  margin-inline-end: 12px;
-  color: var(--portfolio-muted);
-}
 #site .portfolio-project-heading {
   display: grid;
   gap: 18px 30px;
   margin-bottom: clamp(24px, 5vw, 38px);
 }
-#site .portfolio-project-with-image { grid-template-columns: minmax(0, 1fr) minmax(0, 160px); }
 #site .portfolio-project-heading .portfolio-meta + .portfolio-meta { margin-top: 5px; }
 #site .portfolio-narrative h2 { margin-block: 26px 8px; }
 #site .portfolio-narrative h2:first-child { margin-top: 0; }
@@ -280,7 +280,7 @@
 
 #site .portfolio-image-dialog {
   width: fit-content;
-  max-width: calc(100% - 24px);
+  max-width: min(100% - 24px, 1000px);
   max-height: calc(100% - 24px);
   padding: 14px;
   border: 1px solid var(--rule);
@@ -312,8 +312,3 @@
   object-fit: contain;
 }
 #site .moe-portfolio :is(a, button):focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-
-@media (max-width: 540px) {
-  #site .portfolio-project-with-image { grid-template-columns: 1fr; }
-  #site .portfolio-project-heading .portfolio-figure { max-width: 145px; }
-}

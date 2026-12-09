@@ -1,0 +1,82 @@
+{% assign direct_project = include.project %}
+{% assign projects = site.portfolio | where: "published", true | sort: "order" %}
+{% assign categories = site.data.portfolio_categories %}
+{% assign active_categories = projects | map: "primary_category" %}
+{% for project in projects %}
+  {% if project.secondary_categories %}
+    {% assign active_categories = active_categories | concat: project.secondary_categories %}
+  {% endif %}
+{% endfor %}
+<div class="moe-page moe-portfolio portfolio-index" data-portfolio-url="{{ '/portfolio/' | relative_url }}" data-site-name="{{ site.name | escape }}">
+  {% if direct_project %}
+    <div class="portfolio-direct-project">
+      <p><a href="{{ '/portfolio/' | relative_url }}">Back to portfolio</a></p>
+      {% include portfolio-project-content.html project=direct_project narrative=include.narrative heading='h1' %}
+    </div>
+  {% endif %}
+  <div class="portfolio-gallery-view"{% if direct_project %} hidden{% endif %}>
+    <header class="portfolio-intro">
+      <h1 class="moe-title">Professional Portfolio</h1>
+      <p>A selection of projects, ventures and professional contributions from across my career, spanning business, education, technology, research and professional communication. Each entry offers a closer look at the work, its context and, where available, the materials that document it.</p>
+    </header>
+
+    {% if projects.size > 0 %}
+      <div class="portfolio-filters" role="group" aria-label="Filter by category" hidden>
+        <button type="button" data-portfolio-filter="" aria-pressed="true">All projects</button>
+        {% for category in categories %}
+          {% if active_categories contains category.id %}
+            <button type="button" data-portfolio-filter="{{ category.id | escape }}" aria-pressed="false">{{ category.title | escape }}</button>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="portfolio-result-count" role="status" aria-atomic="true" hidden></p>
+
+      <div class="portfolio-collection" id="translation-and-interpretation">
+        {% for project in projects %}
+          {% assign category = categories | where: "id", project.primary_category | first %}
+          {% assign project_categories = project.primary_category | split: " " %}
+          {% if project.secondary_categories %}
+            {% assign project_categories = project_categories | concat: project.secondary_categories %}
+          {% endif %}
+          {% assign card_period = project.card_year | default: project.period %}
+          {% assign project_title_id = "work-title-" | append: project.project_id %}
+          {% assign project_url = project.url | relative_url %}
+          <article class="portfolio-card" id="work-{{ project.project_id | escape }}"
+            data-portfolio-categories="{{ project_categories | join: ' ' | escape }}">
+            <a class="portfolio-card-link" href="{{ project_url | escape }}" aria-labelledby="{{ project_title_id | escape }}"
+              data-portfolio-preview="preview-{{ project.project_id | escape }}"{% if project.project_id == direct_project.project_id %} data-direct-project{% endif %}>
+              {% include portfolio-cover.html image=project.featured_image %}
+              <div class="portfolio-card-copy">
+                {% include portfolio-card-category.html category=category period=card_period %}
+                <h2 id="{{ project_title_id | escape }}">{{ project.short_title | default: project.title | escape }}</h2>
+                {% if project.card_hints.size > 0 %}
+                  <p class="portfolio-card-summary">{{ project.card_hints | join: ' · ' | escape }}</p>
+                {% elsif project.summary %}
+                  <p class="portfolio-card-summary">{{ project.summary | escape }}</p>
+                {% endif %}
+              </div>
+            </a>
+          </article>
+          {% unless project.project_id == direct_project.project_id %}
+            <template id="preview-{{ project.project_id | escape }}">
+              {% include portfolio-project-content.html project=project %}
+            </template>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="portfolio-result-count">Projects will appear here when published.</p>
+    {% endif %}
+  </div>
+  {% if projects.size > 0 %}
+    <dialog class="portfolio-project-preview" aria-labelledby="portfolio-project-title">
+      <div class="portfolio-preview-top">
+        <button type="button" class="portfolio-preview-close" autofocus>Close</button>
+      </div>
+      <div class="portfolio-preview-content"></div>
+    </dialog>
+    <script src="{{ '/assets/moe/portfolio-gallery.js' | relative_url }}" defer></script>
+    {% include portfolio-image-dialog.html %}
+    <script src="{{ '/assets/moe/portfolio-media.js' | relative_url }}" defer></script>
+  {% endif %}
+</div>

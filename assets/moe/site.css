@@ -523,17 +523,3 @@ h6 { font-size: var(--type-h6) !important; }
   #site .moe-home-title { margin-bottom: 12px; }
   #site .moe-headshot { float: right; width: clamp(84px, 25vw, 118px); margin: 0 0 8px 14px; }
 }
-
-#site .moe-video-context {
-  display: grid;
-  gap: 10px;
-  max-width: 68ch;
-  margin-block: 14px;
-}
-#site .moe-work-video {
-  display: block;
-  width: min(100%, 640px);
-  height: auto;
-  margin-block: 1.5rem;
-  background: #121212;
-}

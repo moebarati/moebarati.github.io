@@ -11,13 +11,17 @@
     </div>
   {% when "video" %}
     <figure class="portfolio-recording">
-      <video controls playsinline preload="metadata" aria-label="{{ material.title | escape }}"{% if material.poster %} poster="{{ material.poster | relative_url | escape }}"{% endif %}{% if material.width and material.height %} width="{{ material.width }}" height="{{ material.height }}"{% endif %}>
+      <figcaption>{{ material.title | escape }}{% if material.caption %} · {{ material.caption | escape }}{% endif %}</figcaption>
+      <video controls playsinline preload="none" aria-label="{{ material.title | escape }}"{% if material.language %} lang="{{ material.language | escape }}"{% endif %}{% if material.poster %} poster="{{ material.poster | relative_url | escape }}"{% endif %}{% if material.width and material.height %} width="{{ material.width }}" height="{{ material.height }}"{% endif %}>
         <source src="{{ material.url | relative_url | escape }}" type="{{ material.mime_type | default: 'video/mp4' | escape }}">
         {% if material.captions %}<track kind="captions" src="{{ material.captions.url | relative_url | escape }}" srclang="{{ material.captions.lang | escape }}" label="{{ material.captions.label | escape }}">{% endif %}
       </video>
-      <figcaption>{{ material.title | escape }}{% if material.caption %} · {{ material.caption | escape }}{% endif %}</figcaption>
-      <a href="{{ material.url | relative_url | escape }}">{{ material.action | default: "Open recording" | escape }}</a>
     </figure>
+    {% if material.download %}
+      <a href="{{ material.url | relative_url | escape }}" download>Download {{ material.title | escape }}</a>
+    {% else %}
+      <a href="{{ material.url | relative_url | escape }}">{{ material.action | default: "Open recording" | escape }}</a>
+    {% endif %}
   {% when "pdf", "link" %}
     {% assign target = material.url %}
     {% unless target contains "://" %}{% assign target = target | relative_url %}{% endunless %}

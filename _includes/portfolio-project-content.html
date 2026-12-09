@@ -1,0 +1,56 @@
+{% assign detail = include.project %}
+{% assign project_heading = include.heading | default: 'h2' %}
+<article class="portfolio-project-content">
+  <header class="portfolio-project-heading{% if detail.featured_image %} portfolio-project-with-image{% endif %}">
+    <div>
+      <{{ project_heading }} id="portfolio-project-title" class="portfolio-project-title">{{ detail.title | escape }}</{{ project_heading }}>
+      {% if detail.title_fa %}<p class="portfolio-project-title-fa"><bdi lang="fa" dir="rtl">{{ detail.title_fa | escape }}</bdi></p>{% endif %}
+      {% if detail.credit %}
+        <p class="portfolio-meta">{{ detail.credit | escape }}</p>
+      {% else %}
+        {% include portfolio-meta.html project=detail %}
+      {% endif %}
+      {% if detail.isbn %}<p class="portfolio-meta">ISBN {{ detail.isbn | escape }}</p>{% endif %}
+    </div>
+    {% if detail.featured_image %}{% include portfolio-image.html image=detail.featured_image %}{% endif %}
+  </header>
+  <div class="portfolio-narrative">
+    {% if include.narrative %}
+      {{ include.narrative }}
+    {% else %}
+      {{ detail.content | markdownify }}
+    {% endif %}
+  </div>
+  {% assign section_heading = 'h3' %}
+  {% if project_heading == 'h1' %}{% assign section_heading = 'h2' %}{% endif %}
+  {% if detail.materials.size > 0 %}
+    <section class="portfolio-evidence" aria-labelledby="supporting-materials">
+      <{{ section_heading }} id="supporting-materials">{{ detail.materials_heading | default: 'Supporting materials' | escape }}</{{ section_heading }}>
+      {% if detail.materials_note %}<p class="portfolio-meta">{{ detail.materials_note | escape }}</p>{% endif %}
+      <ul class="portfolio-materials">
+        {% for entry in detail.materials %}
+          <li{% if entry.id %} id="{{ entry.id | escape }}" tabindex="-1"{% endif %}>{% include portfolio-material.html material=entry %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if detail.external_references.size > 0 %}
+    <section class="portfolio-evidence" aria-labelledby="portfolio-references">
+      <{{ section_heading }} id="portfolio-references">References and external links</{{ section_heading }}>
+      <ul>
+        {% for reference in detail.external_references %}
+          <li><a href="{{ reference.url | escape }}">{{ reference.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+  {% if detail.related_cv.size > 0 %}
+    <nav class="portfolio-related" aria-label="Related CV entries">
+      <ul>
+        {% for entry in detail.related_cv %}
+          <li><a href="{{ '/cv/#' | append: entry.anchor | relative_url }}">CV · {{ entry.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+</article>

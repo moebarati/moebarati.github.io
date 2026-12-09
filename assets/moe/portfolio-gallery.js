@@ -3,74 +3,131 @@
   const filters = gallery?.querySelector(".portfolio-filters");
   if (!filters) return;
 
+  const galleryPath = gallery.dataset.portfolioUrl;
   const buttons = Array.from(filters.querySelectorAll("[data-portfolio-filter]"));
   const cards = Array.from(gallery.querySelectorAll(".portfolio-card"));
+  const links = Array.from(gallery.querySelectorAll("[data-portfolio-preview]"));
   const count = gallery.querySelector(".portfolio-result-count");
+  const view = gallery.querySelector(".portfolio-gallery-view");
+  const fallback = gallery.querySelector(".portfolio-direct-project");
+  const directContent = fallback?.querySelector(".portfolio-project-content");
+  const dialog = gallery.querySelector(".portfolio-project-preview");
+  const canOpen = typeof dialog?.showModal === "function";
+  const content = dialog?.querySelector(".portfolio-preview-content");
+  const closeButton = dialog?.querySelector(".portfolio-preview-close");
+  let activeLink;
 
-  function applyFilter() {
-    const requested = location.hash.slice(1);
-    const active = buttons.find(button => button.dataset.portfolioFilter === requested) || buttons[0];
-    const category = active.dataset.portfolioFilter;
-
+  function applyFilter(category) {
+    const active = buttons.find(button => button.dataset.portfolioFilter === category) || buttons[0];
+    const selected = active.dataset.portfolioFilter;
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button === active)));
+
     let visible = 0;
     for (const card of cards) {
-      card.hidden = category !== "" && !card.dataset.portfolioCategories.split(" ").includes(category);
+      card.hidden = selected !== "" && !card.dataset.portfolioCategories.split(" ").includes(selected);
       if (!card.hidden) visible += 1;
     }
     const message = visible === 1 ? "1 project" : `${visible} projects`;
     if (count.textContent !== message) count.textContent = message;
   }
 
+  function clearProject() {
+    content.querySelectorAll("video").forEach(video => video.pause());
+    content.replaceChildren();
+  }
+
+  function syncLocation() {
+    const fragment = location.hash.slice(1);
+    const projectLink = canOpen && links.find(link => link.pathname === location.pathname);
+    applyFilter(projectLink ? history.state?.portfolioFilter : fragment);
+    if (!canOpen) return;
+
+    if (projectLink) {
+      if (projectLink !== activeLink) {
+        clearProject();
+        const project = projectLink.hasAttribute("data-direct-project")
+          ? directContent
+          : document.getElementById(projectLink.dataset.portfolioPreview)?.content.cloneNode(true);
+        if (!project) return;
+        content.append(project);
+        activeLink = projectLink;
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+        const title = content.querySelector("#portfolio-project-title").textContent;
+        document.title = `${title} · ${gallery.dataset.siteName}`;
+      }
+      const target = fragment && document.getElementById(fragment);
+      if (target && content.contains(target)) {
+        target.scrollIntoView({ block: "start" });
+        target.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    document.title = `Professional Portfolio · ${gallery.dataset.siteName}`;
+    if (dialog.open) {
+      dialog.close();
+      clearProject();
+      if (!activeLink?.closest("[hidden]")) activeLink?.focus({ preventScroll: true });
+      activeLink = undefined;
+    }
+  }
+
+  function closeProject() {
+    if (history.state?.portfolioFromGallery) {
+      history.back();
+    } else {
+      history.replaceState(null, "", galleryPath);
+      syncLocation();
+    }
+  }
+
   filters.hidden = false;
-  applyFilter();
   count.hidden = false;
+  if (canOpen) {
+    if (fallback) {
+      fallback.hidden = true;
+      directContent.remove();
+    }
+    view.hidden = false;
+
+    links.forEach(link => link.setAttribute("aria-haspopup", "dialog"));
+    gallery.addEventListener("click", event => {
+      const link = event.target.closest("a[data-portfolio-preview]");
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      history.pushState({
+        portfolioFromGallery: true,
+        portfolioFilter: location.hash.slice(1)
+      }, "", link.href);
+      syncLocation();
+    });
+
+    closeButton.addEventListener("click", closeProject);
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeProject();
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+        closeProject();
+      }
+    });
+  }
 
   filters.addEventListener("click", event => {
     const button = event.target.closest("[data-portfolio-filter]");
     if (!button || button.getAttribute("aria-pressed") === "true") return;
 
-    const url = new URL(location.href);
+    const url = new URL(galleryPath, location.href);
     url.hash = button.dataset.portfolioFilter;
     history.pushState(null, "", url);
-    applyFilter();
+    syncLocation();
   });
-  window.addEventListener("popstate", applyFilter);
-  window.addEventListener("hashchange", applyFilter);
-
-  const dialog = gallery.querySelector(".portfolio-project-preview");
-  if (typeof dialog?.showModal !== "function") return;
-
-  const content = dialog.querySelector(".portfolio-preview-content");
-  let trigger;
-  gallery.querySelectorAll("[data-portfolio-preview]").forEach(link => link.setAttribute("aria-haspopup", "dialog"));
-
-  gallery.addEventListener("click", event => {
-    const link = event.target.closest("a[data-portfolio-preview]");
-    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-
-    const template = document.getElementById(link.dataset.portfolioPreview);
-    if (!template) return;
-
-    event.preventDefault();
-    content.replaceChildren(template.content.cloneNode(true));
-    trigger = link;
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  });
-
-  dialog.addEventListener("click", event => {
-    if (event.target !== dialog) return;
-
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
-      dialog.close();
-    }
-  });
-
-  dialog.addEventListener("close", () => {
-    content.replaceChildren();
-    if (!trigger?.closest("[hidden]")) trigger?.focus({ preventScroll: true });
-    trigger = undefined;
-  });
+  window.addEventListener("popstate", syncLocation);
+  window.addEventListener("hashchange", syncLocation);
+  syncLocation();
 })();

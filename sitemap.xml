@@ -8,7 +8,7 @@ sitemap: false
   {%- assign pages = site.html_pages | concat: projects | sort: "url" %}
   {%- for entry in pages %}
     {%- if entry.sitemap == false %}{% continue %}{% endif %}
-    {%- if entry.layout == "moe" or entry.layout == "moe-post" or entry.layout == "moe-video" or entry.layout == "moe-portfolio-project" %}
+    {%- if entry.layout == "moe" or entry.layout == "moe-post" or entry.layout == "moe-portfolio-project" %}
   <url>
     <loc>{{ entry.url | absolute_url | xml_escape }}</loc>
     {%- if entry.last_modified_at %}

@@ -2,19 +2,7 @@
 layout: moe
 title: "Working Knowledge"
 permalink: /working-knowledge/
+writing_landing: true
+writing_publication: working-knowledge
 ---
-<article class="moe-page">
-  <h1 class="moe-title">Working Knowledge</h1>
-  <p class="moe-tagline">Professional writing on knowledge engineering and AI.</p>
-  <p class="moe-copy">I write about knowledge graphs, ontologies, provenance and what it takes to make an AI answer easier to check.</p>
-  {% assign articles = site.pages | where: "layout", "moe-post" | sort: "published_on" | reverse %}
-  <ol class="moe-writing-list" role="list">
-    {% for article in articles %}
-    <li>
-      <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
-      <p class="moe-writing-meta"><time datetime="{{ article.published_on }}">{{ article.published_on | date: "%-d %B %Y" }}</time></p>
-      <p>{{ article.summary | escape }}</p>
-    </li>
-    {% endfor %}
-  </ol>
-</article>
+{% include moe-writing.html %}

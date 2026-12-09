@@ -12,8 +12,11 @@
     <link rel="stylesheet" href="{{ '/assets/moe/portfolio.css' | relative_url }}">
   {% endif %}
   <link rel="stylesheet" href="/assets/moe/site.css{% if page.url == '/' %}?v={{ site.time | date: '%s' }}{% endif %}">
+  {% if page.writing_landing %}
+    <link rel="stylesheet" href="{{ '/assets/moe/writing.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% endif %}
 </head>
-<body id="site"{% if page.url == "/portfolio/" or page.collection == "portfolio" %} class="moe-gallery-page"{% endif %}>
+<body id="site"{% if page.url == "/portfolio/" or page.collection == "portfolio" %} class="moe-gallery-page"{% elsif page.writing_landing %} class="moe-writing-page"{% endif %}>
   <header class="moe-header">
     <a class="moe-brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>
       <span class="moe-signature" aria-hidden="true"></span>

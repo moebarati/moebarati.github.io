@@ -1,0 +1,41 @@
+{% assign publications = site.data.writing_publications %}
+{% assign publication_ids = 'working-knowledge,loose-certainties' | split: ',' %}
+{% assign current = publications[page.writing_publication] %}
+{% assign all_articles = site.pages | where: 'layout', 'moe-post' | where_exp: 'article', 'article.published != false' | sort: 'published_on' | reverse %}
+<div class="moe-page moe-writing" data-writing-url="{{ '/writing/' | relative_url }}" data-site-name="{{ site.name | escape }}">
+  {% if current %}
+    <div class="moe-writing-direct">
+      <a class="moe-writing-back" href="{{ '/writing/' | relative_url }}">Back to Writing</a>
+      {% include moe-publication.html id=page.writing_publication publication=current articles=all_articles direct=true %}
+    </div>
+  {% endif %}
+  <div class="moe-writing-view"{% if current %} hidden{% endif %}>
+    <h1 class="moe-title moe-writing-title">Writing</h1>
+    <div class="moe-writing-covers">
+      {% for id in publication_ids %}
+        {% assign publication = publications[id] %}
+        <a class="moe-writing-cover moe-writing-cover--{{ id }}" href="{{ publication.url | relative_url | escape }}"
+          aria-labelledby="cover-title-{{ id }}" data-publication="{{ id }}"{% if id == page.writing_publication %} data-direct-publication{% endif %}>
+          <img src="{{ publication.cover | relative_url | escape }}" alt="" width="764" height="508" decoding="async">
+          <div class="moe-writing-cover-copy">
+            <h2 id="cover-title-{{ id }}">{{ publication.title | escape }}</h2>
+            <p>{{ publication.cover_description | escape }}</p>
+            <span class="moe-writing-cover-action">Explore publication</span>
+          </div>
+        </a>
+        {% unless id == page.writing_publication %}
+          <template id="publication-{{ id }}">
+            {% include moe-publication.html id=id publication=publication articles=all_articles %}
+          </template>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+  <dialog class="moe-writing-panel">
+    <div class="moe-writing-panel-actions">
+      <button type="button" autofocus>Close</button>
+    </div>
+    <div class="moe-writing-panel-body"></div>
+  </dialog>
+</div>
+<script src="{{ '/assets/moe/writing.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

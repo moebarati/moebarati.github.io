@@ -1,9 +1,13 @@
 ---
 layout: moe
 ---
+{% assign publication_id = page.url | remove_first: '/' | split: '/' | first %}
+{% assign publication = site.data.writing_publications[publication_id] %}
+{% assign publication_url = publication.url | default: '/writing/' %}
+{% assign publication_title = publication.title | default: 'Writing' %}
 <article class="moe-page moe-post">
   <header class="moe-post-header">
-    <p><a href="{{ '/working-knowledge/' | relative_url }}">Working Knowledge</a></p>
+    <p><a href="{{ publication_url | relative_url }}">Back to {{ publication_title | escape }}</a></p>
     <h1 class="moe-title">{{ page.title | escape }}</h1>
     <p class="moe-writing-meta"><time datetime="{{ page.published_on }}">{{ page.published_on | date: "%-d %B %Y" }}</time></p>
   </header>
@@ -11,7 +15,8 @@ layout: moe
     {{ content }}
   </div>
   <footer class="moe-post-credit">
-    <p>Also posted on LinkedIn.</p>
+    {% if publication_id == 'working-knowledge' %}<p>Also posted on LinkedIn.</p>{% endif %}
+    <p><a href="{{ publication_url | relative_url }}">Back to {{ publication_title | escape }}</a></p>
   </footer>
 </article>
 {% if site.feedback_origin %}

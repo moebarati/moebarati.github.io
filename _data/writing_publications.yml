@@ -1,0 +1,13 @@
+working-knowledge:
+  title: Working Knowledge
+  url: /working-knowledge/
+  cover: /assets/moe/writing/working-knowledge.webp
+  cover_description: Knowledge engineering, ontologies, provenance and AI.
+  intro: I write about knowledge graphs, ontologies, provenance and what it takes to make an AI answer easier to check.
+loose-certainties:
+  title: Loose Certainties
+  url: /loose-certainties/
+  cover: /assets/moe/writing/loose-certainties.webp
+  cover_description: Personal essays on fairness, belonging and changing your mind.
+  tagline: Serious thoughts, suspiciously held.
+  intro: Personal essays about fairness, belonging and ideas I’m still thinking through.

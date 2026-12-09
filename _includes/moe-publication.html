@@ -1,0 +1,32 @@
+{% assign publication_heading = 'h2' %}
+{% assign article_heading = 'h3' %}
+{% if include.direct %}
+  {% assign publication_heading = 'h1' %}
+  {% assign article_heading = 'h2' %}
+{% endif %}
+<section class="moe-publication" aria-labelledby="publication-title-{{ include.id }}">
+  <header class="moe-publication-heading">
+    <{{ publication_heading }} class="moe-title" id="publication-title-{{ include.id }}">{{ include.publication.title | escape }}</{{ publication_heading }}>
+    {% if include.publication.tagline %}<p class="moe-tagline">{{ include.publication.tagline | escape }}</p>{% endif %}
+    <p>{{ include.publication.intro | escape }}</p>
+  </header>
+  {% assign articles = include.articles | where_exp: 'article', 'article.url contains include.publication.url' %}
+  {% if articles.size > 0 %}
+    <ol class="moe-publication-articles" role="list">
+      {% for article in articles %}
+        <li>
+          <a class="moe-publication-entry" href="{{ article.url | relative_url | escape }}">
+            {% if article.published_on %}<time datetime="{{ article.published_on }}">{{ article.published_on | date: "%-d %B %Y" }}</time>{% endif %}
+            <div>
+              <{{ article_heading }}>{{ article.title | escape }}</{{ article_heading }}>
+              {% assign summary = article.listing_summary | default: article.summary %}
+              {% if summary %}<p>{{ summary | escape }}</p>{% endif %}
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="moe-publication-empty">The first essays will appear here when published.</p>
+  {% endif %}
+</section>

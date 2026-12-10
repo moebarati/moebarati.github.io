@@ -279,6 +279,7 @@ h6 { font-size: var(--type-h6) !important; }
   --cv-nav-height: 46px;
 }
 #site .moe-cv :is(.cv-identity, .cv-content) { max-width: var(--reading-width); }
+#site .moe-cv .cv-content { --type-h2: 23px; }
 #site .moe-cv .cv-identity { padding-bottom: 25px; }
 #site .moe-cv .location { margin-top: 5px; }
 #site .moe-cv :is(.location, .entry-date, .entry-official-title) {
@@ -352,10 +353,16 @@ h6 { font-size: var(--type-h6) !important; }
 }
 #site .moe-cv .mobile-index { display: none; }
 
-#site .moe-cv .cv-content :is(h2, h3, h4, [id]) {
+#site .moe-cv .cv-content :is(h2, h3, h4, h5, h6) {
+  color: var(--teal) !important;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.3;
+}
+#site .moe-cv .cv-content :is(h2, h3, h4, h5, h6, [id]) {
   scroll-margin-top: calc(var(--cv-nav-height) + 18px);
 }
-#site .moe-cv .cv-section > h2 { margin-bottom: .82rem; }
+#site .moe-cv .cv-section > h2 { margin-bottom: 17px; }
 #site .moe-cv .cv-section + .cv-section { margin-top: 2.45rem; padding-top: 1.45rem; border-top: 1px solid var(--rule); }
 #site .moe-cv .cv-content p + p { margin-top: .7rem; }
 #site .moe-cv .cv-content ul { margin: 0; padding-left: 1.28em; }
@@ -364,11 +371,11 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .cv-content li::marker { color: var(--teal); }
 #site .moe-cv .cv-list { margin: 0; }
 #site .moe-cv .cv-list div + div { margin-top: .7rem; }
-#site .moe-cv .cv-list dt, #site .moe-cv .affiliations dt { font-weight: 700; }
+#site .moe-cv .cv-list dt, #site .moe-cv .language-list dt { font-weight: 700; }
 #site .moe-cv .cv-content dd { margin: 0; }
 #site .moe-cv .cv-entry + .cv-entry { margin-top: 1.45rem; }
 #site .moe-cv .cv-entry > h3 { margin-bottom: .38rem; }
-#site .moe-cv .entry-heading { margin-bottom: .5rem; }
+#site .moe-cv .entry-heading { margin-bottom: 9px; }
 #site .moe-cv .cv-content :is(.entry-role, .entry-focus, .entry-date, .entry-official-title) { margin-top: .14rem; }
 #site .moe-cv .entry-focus { margin-bottom: .12rem; }
 #site .moe-cv .cv-content p.entry-date + p { margin-top: .4rem; }
@@ -406,6 +413,7 @@ h6 { font-size: var(--type-h6) !important; }
 }
 #site .moe-cv .affiliations div + div { border-top: 1px solid var(--rule); }
 #site .moe-cv .affiliations dd { color: var(--muted) !important; }
+#site .moe-cv .career-entries .affiliations dd { font-size: var(--type-small); }
 #site .moe-cv .language-list div { grid-template-columns: minmax(100px, 1fr) minmax(0, 1fr); }
 #site .moe-cv .career-entries {
   margin-inline-start: 5px;

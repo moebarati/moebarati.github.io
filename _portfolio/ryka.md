@@ -49,6 +49,36 @@ materials:
         alt: Closer view of the discussion around the glass table
         width: 560
         height: 368
+      - src: /assets/moe/works/ryka/ryka-classroom-table-preview.webp
+        full_src: /assets/moe/works/ryka/ryka-classroom-table.webp
+        alt: Chairs around a classroom table with a laptop and books
+        width: 560
+        height: 420
+      - src: /assets/moe/works/ryka/ryka-classroom-whiteboard-preview.webp
+        full_src: /assets/moe/works/ryka/ryka-classroom-whiteboard.webp
+        alt: Classroom table facing a whiteboard and wall-mounted screen
+        width: 560
+        height: 420
+      - src: /assets/moe/works/ryka/ryka-reception-logo-preview.webp
+        full_src: /assets/moe/works/ryka/ryka-reception-logo.webp
+        alt: Ryka logo on the wall behind the reception desk
+        width: 560
+        height: 420
+      - src: /assets/moe/works/ryka/ryka-reception-bookshelves-preview.webp
+        full_src: /assets/moe/works/ryka/ryka-reception-bookshelves.webp
+        alt: Bookshelves beside the reception desk
+        width: 560
+        height: 420
+      - src: /assets/moe/works/ryka/ryka-hallway-planters-preview.webp
+        full_src: /assets/moe/works/ryka/ryka-hallway-planters.webp
+        alt: Hallway with wall lights and planters
+        width: 560
+        height: 420
+      - src: /assets/moe/works/ryka/ryka-reception-desk-preview.webp
+        full_src: /assets/moe/works/ryka/ryka-reception-desk.webp
+        alt: Flowers on the reception desk beside the bookshelves
+        width: 560
+        height: 420
   - kind: gallery
     title: Brand identity
     images:

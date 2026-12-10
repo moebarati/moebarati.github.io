@@ -74,4 +74,4 @@ order: 30
 published: true
 ---
 
-Ryka offered English language instruction and preparation for international exams. The photos and printed materials show how the institute introduced itself, from its bilingual identity to the illuminated sign at the opening reception.
+Ryka offered English language instruction and preparation for international exams. The photos and printed materials show how the institute introduced itself.

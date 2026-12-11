@@ -14,11 +14,14 @@ permalink: /photography/
     {% for photo in site.data.photography %}
       {% assign original = '/assets/moe/photography/originals/' | append: photo.file | append: '.JPG' %}
       {% assign thumbnail = '/assets/moe/photography/previews/' | append: photo.file | append: '.webp' %}
+      {% assign width = photo.width | default: 4608 %}
+      {% assign height = photo.height | default: 3456 %}
+      {% assign thumbnail_height = height | times: 640.0 | divided_by: width | round %}
       <figure>
         <a href="{{ original | relative_url }}" data-photo-id="{{ photo.file | downcase }}" aria-label="View photo: {{ photo.alt | escape }}">
-          <img src="{{ thumbnail | relative_url }}" alt="{{ photo.alt | escape }}" width="640" height="480" loading="lazy" decoding="async">
+          <img src="{{ thumbnail | relative_url }}" alt="{{ photo.alt | escape }}" width="640" height="{{ thumbnail_height }}" loading="lazy" decoding="async">
         </a>
-        <figcaption hidden>{{ photo.metadata | escape }} · 4608 × 3456 px</figcaption>
+        <figcaption hidden>{{ photo.metadata | escape }} · {{ width }} × {{ height }} px</figcaption>
       </figure>
     {% endfor %}
   </div>

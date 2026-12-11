@@ -2,8 +2,8 @@ export const moderationPage = `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Working Knowledge moderation</title>
-<h1>Working Knowledge moderation</h1>
+<title>Means &amp; Ends moderation</title>
+<h1>Means &amp; Ends moderation</h1>
 <form id="unlock">
   <label>Moderation key <input name="key" type="password" required></label>
   <button>View comments</button>

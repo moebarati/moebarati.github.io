@@ -597,7 +597,7 @@ redirect_from:
           <p>Credited co-author, with a contribution focused on academic translation, manuscript editing and publication support.</p>
         </div>
       </details>
-      <p>Additional translation and interpretation projects are available in the <a href="/portfolio/">Professional Portfolio</a>. My professional articles are available in <a href="/working-knowledge/">Working Knowledge</a>.</p>
+      <p>Additional translation and interpretation projects are available in the <a href="/portfolio/">Professional Portfolio</a>. My professional articles are available in <a href="/means-and-ends/">Means &amp; Ends</a>.</p>
       <h3 class="subsection-title" id="awards" tabindex="-1">Awards and distinctions</h3>
       <dl class="cv-list">
         <div><dt>Try It Award — Social Entrepreneurship</dt><dd>University of Isfahan Social Entrepreneurship Academy, March 2018. Recognised at the university’s Social Entrepreneurship Awards for developing and pitching the Isfahan Marathon proposal. The proposed international marathon combined cultural heritage, destination branding, tourism and commercial sustainability.</dd></div>

@@ -15,11 +15,11 @@
       {% for id in publication_ids %}
         {% assign publication = publications[id] %}
         <a class="moe-writing-cover moe-writing-cover--{{ id }}" href="{{ publication.url | relative_url | escape }}"
-          aria-labelledby="cover-title-{{ id }}" data-publication="{{ id }}"{% if id == page.writing_publication %} data-direct-publication{% endif %}>
+          aria-labelledby="cover-title-{{ id }}" aria-describedby="cover-subtitle-{{ id }}" data-publication="{{ id }}"{% if id == page.writing_publication %} data-direct-publication{% endif %}>
           <img src="{{ publication.cover | relative_url | escape }}" alt="" width="764" height="508" decoding="async">
           <div class="moe-writing-cover-copy">
             <h2 class="moe-card-title" id="cover-title-{{ id }}">{{ publication.title | escape }}</h2>
-            <p>{{ publication.cover_description | escape }}</p>
+            <p id="cover-subtitle-{{ id }}">{{ publication.subtitle | escape }}</p>
             <span class="moe-writing-cover-action">Explore publication</span>
           </div>
         </a>

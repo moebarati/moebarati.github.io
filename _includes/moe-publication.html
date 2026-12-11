@@ -7,10 +7,10 @@
 <section class="moe-publication" aria-labelledby="publication-title-{{ include.id }}">
   <header class="moe-publication-heading">
     <{{ publication_heading }} class="moe-title moe-drawer-title" id="publication-title-{{ include.id }}">{{ include.publication.title | escape }}</{{ publication_heading }}>
-    {% if include.publication.tagline %}<p class="moe-tagline">{{ include.publication.tagline | escape }}</p>{% endif %}
-    <p>{{ include.publication.intro | escape }}</p>
+    <p class="moe-tagline">{{ include.publication.subtitle | escape }}</p>
   </header>
-  {% assign articles = include.articles | where_exp: 'article', 'article.url contains include.publication.url' %}
+  {% assign article_prefix = include.publication.article_prefix | default: include.publication.url %}
+  {% assign articles = include.articles | where_exp: 'article', 'article.url contains article_prefix' %}
   {% if articles.size > 0 %}
     <ol class="moe-publication-articles" role="list">
       {% for article in articles %}

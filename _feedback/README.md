@@ -1,7 +1,8 @@
-# Working Knowledge feedback
+# Means & Ends feedback
 
 The public article pages load reactions and comments when `feedback_origin` in
 the site configuration is set to the deployed Worker's HTTPS origin.
+The Worker and database keep their existing `working-knowledge-feedback` names.
 
 ## Set up the Worker
 

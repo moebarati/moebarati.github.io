@@ -5,7 +5,6 @@ const articles = new Set([
   'provenance-when-ai-relies-on-semantic-assets',
   'when-human-oversight-is-only-on-paper',
   'the-dying-ontology',
-  'why-legal-ai-needs-more-than-retrieval',
   'designing-semantic-governance-for-change',
 ]);
 const visitorId = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -156,7 +155,8 @@ function gmailSender(env) {
 }
 
 function postUrl(env, article) {
-  return `${env.SITE_ORIGIN}/working-knowledge/${article}/`;
+  const path = articles.has(article) ? `/working-knowledge/${article}/` : '/means-and-ends/';
+  return `${env.SITE_ORIGIN}${path}`;
 }
 
 async function notifyComment(env, sendEmail, id, moderationUrl, now) {
@@ -168,7 +168,7 @@ async function notifyComment(env, sendEmail, id, moderationUrl, now) {
   `, now, id, now - 15 * 60_000).first();
   if (!row) return;
   try {
-    await sendEmail('Working Knowledge comment awaiting review', `Article: ${postUrl(env, row.article)}\nReview comments: ${moderationUrl}`);
+    await sendEmail('Means & Ends comment awaiting review', `Article: ${postUrl(env, row.article)}\nReview comments: ${moderationUrl}`);
     await query(env, 'UPDATE comments SET email_sent_at = ? WHERE id = ?', Date.now(), id).run();
   } catch (error) {
     await query(env, 'UPDATE comments SET email_claimed_at = NULL WHERE id = ? AND email_sent_at IS NULL', id).run();
@@ -189,7 +189,7 @@ async function digest(env, sendEmail, now) {
     `, state.sent_through, now).all();
     if (results.length) {
       const counts = results.map(row => `${row.count} ${row.kind} · ${postUrl(env, row.article)}`);
-      await sendEmail('Working Knowledge reaction digest', counts.join('\n'));
+      await sendEmail('Means & Ends reaction digest', counts.join('\n'));
     }
     await query(env, 'UPDATE reaction_digest SET sent_through = ?, claimed_at = NULL WHERE id = 1', now).run();
   } catch (error) {

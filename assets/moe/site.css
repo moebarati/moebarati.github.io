@@ -379,7 +379,8 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .cv-content :is(.entry-role, .entry-focus, .entry-date, .entry-official-title) { margin-top: .14rem; }
 #site .moe-cv .entry-focus { margin-bottom: .12rem; }
 #site .moe-cv .cv-content p.entry-date + p { margin-top: .4rem; }
-#site .moe-cv .cv-content h4 { margin: .85rem 0 .35rem; }
+#site .moe-cv .cv-content :is(h4, h5) { margin: .85rem 0 .35rem; }
+#site .moe-cv .cv-content .entry-heading h4 { margin: 0; }
 #site .moe-cv h3.subsection-title { margin: 1.25rem 0 .42rem; }
 #site .moe-cv .cv-project-group .cv-entry > h4 { margin-top: 0; }
 #site .moe-cv .cv-project-group .cv-entry + .cv-entry { margin-top: 1rem; }

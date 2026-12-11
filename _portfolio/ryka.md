@@ -1,12 +1,12 @@
 ---
 project_id: ryka
-title: Ryka Education & Research Institute
+title: Ryka — Education & Research Institute
 primary_category: business-and-entrepreneurship
 card_hints:
   - Institute launch
   - Brand identity
   - Opening day
-summary: Brand materials and opening-day photographs from the launch of Ryka Education & Research Institute.
+summary: Brand materials and opening-day photographs from the launch of Ryka — Education & Research Institute.
 featured_image:
   src: /assets/moe/works/ryka/ryka-opening-day-handshake-preview.webp
   alt: Handshake in front of the illuminated Ryka logo

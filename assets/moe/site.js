@@ -65,6 +65,7 @@ if (canPreview) {
   const caption = figure.querySelector("figcaption");
   const imageNavigation = viewer.querySelector(".file-viewer-image-navigation");
   const imagePosition = imageNavigation.querySelector('[role="status"]');
+  const photoReactions = viewer.querySelector('[data-photo-reactions]');
   const pdfModule = new URL("pdf-preview.js", import.meta.url);
   pdfModule.search = new URL(import.meta.url).search;
   let trigger;
@@ -79,6 +80,11 @@ if (canPreview) {
     title.textContent = link.dataset.fileTitle || link.getAttribute("aria-label") || link.textContent.trim();
     title.hidden = link.closest("[data-hide-image-titles]") !== null;
     download.href = link.href;
+    download.textContent = link.dataset.photoId ? "Download original" : "Download";
+    if (link.dataset.photoId) {
+      viewer.classList.add("moe-photo-viewer");
+      photoReactions?.dispatchEvent(new CustomEvent("photo-preview", { detail: { id: link.dataset.photoId, signal } }));
+    }
     status.textContent = "Loading preview…";
     figure.hidden = true;
     body.scrollTop = 0;
@@ -144,6 +150,8 @@ if (canPreview) {
     figure.hidden = true;
     image.removeAttribute("src");
     imageNavigation.hidden = true;
+    if (photoReactions) photoReactions.hidden = true;
+    viewer.classList.remove("moe-photo-viewer");
     galleryImages = [];
     trigger?.focus({ preventScroll: true });
   });

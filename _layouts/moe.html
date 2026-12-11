@@ -15,6 +15,9 @@
   {% if page.writing_landing %}
     <link rel="stylesheet" href="{{ '/assets/moe/writing.css' | relative_url }}?v={{ css_version }}">
   {% endif %}
+  {% if page.url == "/photography/" %}
+    <link rel="stylesheet" href="{{ '/assets/moe/photography.css' | relative_url }}?v={{ css_version }}">
+  {% endif %}
 </head>
 <body id="site">
   <header class="moe-header">

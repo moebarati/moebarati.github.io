@@ -15,6 +15,24 @@
     <canvas class="file-viewer-page" aria-hidden="true" hidden></canvas>
     <div class="file-viewer-page-text"></div>
   </div>
+  {% if page.url == "/photography/" and site.photo_reactions_origin %}
+    <div class="photo-reactions" data-photo-reactions="{{ site.photo_reactions_origin | escape }}" role="group" aria-label="Photo reactions" hidden>
+      <button class="moe-pill" type="button" data-photo-reaction="heart" aria-label="Heart" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21 3.6 12.5a5 5 0 0 1 7-7.1L12 6.8l1.4-1.4a5 5 0 0 1 7 7.1Z"/>
+        </svg>
+        <span data-reaction-count aria-hidden="true">–</span>
+      </button>
+      <button class="moe-pill" type="button" data-photo-reaction="thumbs-up" aria-label="Thumbs up" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 11 11.5 3a2.6 2.6 0 0 1 2.5 3.2l-.9 3.8h5.7a2.2 2.2 0 0 1 2.2 2.7l-1.5 6A2.9 2.9 0 0 1 16.7 21H10a5 5 0 0 1-3-1Z"/>
+          <path d="M3 11h4v10H3z"/>
+        </svg>
+        <span data-reaction-count aria-hidden="true">–</span>
+      </button>
+      <span class="photo-reaction-status" role="status"></span>
+    </div>
+  {% endif %}
   <nav class="file-viewer-pagination file-viewer-image-navigation" aria-label="Gallery images" hidden>
     <button class="moe-pill" type="button" data-image-step="-1" aria-label="Previous image">Previous</button>
     <span role="status"></span>

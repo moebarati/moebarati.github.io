@@ -5,7 +5,11 @@ permalink: /photography/
 ---
 <article class="moe-page">
   <h1 class="moe-title">Photography</h1>
-  <p class="moe-copy">Photographs from the archive and from taking the camera out again. You’re welcome to use my photographs for personal or commercial purposes with credit to Moe Barati.</p>
+  <div class="moe-copy">
+    <p>If we were having coffee and you asked what I like to photograph, I’d probably start showing you pictures before I’d worked out an answer. A market stall with rows of colourful jars. An archway that made me wonder what the garden looked like from the other side. A room where, for a few minutes, the most interesting thing was what the light was doing to the floor.</p>
+    <p>Looking through these photos again, it’s the small things I’m glad I stopped for. I’ve put a few favourites here, including some I hadn’t looked at in years. I hope you find one you want to linger over.</p>
+    <p>If a photo fits something you’re making, it’s free to use in personal or commercial projects. Please make sure to credit me as Moe Barati.</p>
+  </div>
   <div class="photography-gallery" data-image-gallery data-hide-image-titles>
     {% for photo in site.data.photography %}
       {% assign original = '/assets/moe/photography/originals/' | append: photo.file | append: '.JPG' %}

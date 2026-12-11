@@ -41,7 +41,6 @@ h6 { font-size: var(--type-h6) !important; }
 
 #site {
   --site-width: 840px;
-  --reading-width: 680px;
   --site-gutter: clamp(18px, 4.8vw, 36px);
   --page-inset: clamp(22px, 6vw, 42px);
   --title-gap: 16px;
@@ -83,7 +82,7 @@ h6 { font-size: var(--type-h6) !important; }
   line-height: 1.35;
 }
 #site a { text-underline-offset: .25em; }
-#site :is(.moe-header, .moe-pages, .moe-footer) { max-width: var(--site-width); margin-inline: auto; }
+#site .moe-frame { max-width: var(--site-width); margin-inline: auto; }
 #site .moe-header {
   position: sticky;
   top: 0;
@@ -167,7 +166,6 @@ h6 { font-size: var(--type-h6) !important; }
   letter-spacing: -.018em;
   margin-bottom: var(--title-gap);
 }
-#site .moe-home-title { grid-area: title; margin: 0; }
 #site .moe-card-title {
   font-size: var(--type-card-title) !important;
   line-height: 1.12;
@@ -176,26 +174,18 @@ h6 { font-size: var(--type-h6) !important; }
   font-size: var(--type-panel-title) !important;
   line-height: 1.08;
 }
-#site .moe-about-page {
-  display: grid;
-  /* Give the portrait the space beyond the original 760px grid. */
-  grid-template-columns: minmax(0, 1fr) calc(clamp(132px, 24vw, 164px) + max(0px, 100% - 760px));
-  grid-template-areas: "title photo" "intro photo" "body photo";
-  align-items: start;
-  gap: 12px clamp(18px, 4vw, 34px);
-}
-#site .moe-about { display: contents; }
+#site .moe-about-body { display: flow-root; }
 #site .moe-headshot {
-  grid-area: photo;
-  display: block;
-  width: 100%;
+  float: inline-end;
+  width: min(29%, 244px);
   height: auto;
+  margin-block-end: 12px;
+  margin-inline-start: clamp(18px, 4vw, 34px);
   border-radius: 5px;
 }
-#site .moe-lead { grid-area: intro; max-width: 46ch; }
-#site .moe-about-body { grid-area: body; max-width: 56ch; margin-top: 22px; }
 #site bdi[lang="fa"] { font-family: "Noto Sans Arabic", Tahoma, Arial, sans-serif; white-space: nowrap; }
 #site .moe-about-body p + p { margin-top: 15px; }
+#site .moe-about-body p:first-of-type + p { margin-top: 22px; }
 #site .moe-page a { color: var(--teal) !important; text-decoration: underline; }
 #site .moe-about-actions {
   display: flex;
@@ -205,12 +195,10 @@ h6 { font-size: var(--type-h6) !important; }
   margin-top: 10px;
 }
 #site .moe-about-actions a { display: inline-flex; min-height: 44px; align-items: center; }
-#site .moe-copy { max-width: 46ch; }
 #site .moe-tagline { color: var(--teal) !important; margin-bottom: 8px; }
 
 #site .moe-writing-meta { font-size: var(--type-small); }
 
-#site .moe-post { max-width: var(--reading-width); }
 #site .moe-post-header .moe-writing-meta { margin-top: 6px; }
 #site .moe-post-body { margin-top: 24px; }
 #site .moe-post-body p + p { margin-top: 1em; }
@@ -223,7 +211,6 @@ h6 { font-size: var(--type-h6) !important; }
 }
 
 #site .moe-feedback {
-  max-width: var(--reading-width);
   margin: 30px 0 0;
   padding-top: 18px;
   border-top: 1px solid var(--rule);
@@ -278,7 +265,6 @@ h6 { font-size: var(--type-h6) !important; }
   --cv-wash-rule: #bdcdc3;
   --cv-nav-height: 46px;
 }
-#site .moe-cv :is(.cv-identity, .cv-content) { max-width: var(--reading-width); }
 #site .moe-cv .cv-content { --type-h2: 23px; }
 #site .moe-cv .cv-identity { padding-bottom: 25px; }
 #site .moe-cv .location { margin-top: 5px; }
@@ -286,39 +272,23 @@ h6 { font-size: var(--type-h6) !important; }
   font: 400 var(--type-small)/1.5 var(--font-body);
   color: var(--muted) !important;
 }
-#site .moe-cv :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
-#site .moe-cv .profile-links { display: flex; gap: 8px; margin-top: .64rem; }
+#site .moe-cv :focus-visible,
+#site .moe-cv .cv-disclosure > summary:focus { outline: 2px solid var(--teal); outline-offset: 4px; }
+#site .moe-cv .profile-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .64rem; }
 #site .moe-cv .profile-link {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .25rem .75rem;
   border: 1px solid var(--rule);
   border-radius: 5px;
   background: var(--paper);
   text-decoration: none;
 }
-#site .moe-cv .profile-link svg { width: 19px; height: 19px; fill: currentColor; }
 #site .moe-cv .profile-link:is(:hover, :focus-visible) {
   border-color: var(--teal);
   background: var(--cv-wash);
 }
-#site .moe-cv .profile-link-label {
-  visibility: hidden;
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 6px);
-  left: 0;
-  padding: 3px 7px;
-  border: 1px solid var(--cv-wash-rule);
-  border-radius: 3px;
-  background: var(--paper);
-  font: 400 var(--type-small)/1.6 var(--font-body);
-  white-space: nowrap;
-  pointer-events: none;
-}
-#site .moe-cv .profile-link:is(:hover, :focus-visible) .profile-link-label { visibility: visible; }
 
 #site .moe-cv .cv-index {
   position: sticky;
@@ -332,8 +302,8 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .index-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 2px;
+  justify-content: flex-start;
+  gap: 0 .45rem;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -373,7 +343,92 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .cv-list div + div { margin-top: .7rem; }
 #site .moe-cv .cv-list dt, #site .moe-cv .language-list dt { font-weight: 700; }
 #site .moe-cv .cv-content dd { margin: 0; }
+#site .moe-cv .cv-highlights,
+#site .moe-cv .cv-competencies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.25rem;
+  margin: 0;
+}
+#site .moe-cv .cv-competencies div + div { margin-top: 0; }
+#site .moe-cv .cv-highlights dt {
+  color: var(--teal) !important;
+  font-size: var(--type-h3);
+  line-height: 1.35;
+  margin-bottom: .18rem;
+}
+#site .moe-cv .cv-enterprise-highlight {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+  padding-top: .55rem;
+}
+#site .moe-cv .cv-content .cv-learning-topics {
+  columns: 2;
+  column-gap: 1.8rem;
+}
+#site .moe-cv .cv-learning-topics li { break-inside: avoid; }
+#site .moe-cv .cv-legacy-anchor { display: block; }
+#site .moe-cv .cv-experience-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .85rem;
+  margin: -.45rem 0 .2rem;
+}
+#site .moe-cv .cv-experience-controls button {
+  min-height: 44px;
+  padding: .2rem .15rem;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+#site .moe-cv .cv-disclosure > summary {
+  position: relative;
+  min-height: 44px;
+  padding: .4rem 1.3rem .4rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+#site .moe-cv .cv-disclosure > summary::-webkit-details-marker { display: none; }
+#site .moe-cv .cv-disclosure > summary::after {
+  content: "";
+  position: absolute;
+  inset: .88rem .28rem auto auto;
+  width: 7px;
+  height: 7px;
+  border: solid var(--teal);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+#site .moe-cv .cv-disclosure[open] > summary::after { transform: rotate(225deg); }
+#site .moe-cv .cv-disclosure > summary > span { display: block; }
+#site .moe-cv .cv-summary-heading { color: var(--teal); line-height: 1.35; }
+#site .moe-cv .cv-entry-name { font-size: var(--type-h3); }
+#site .moe-cv .cv-entry-intro { margin-top: .17rem; }
+#site .moe-cv .cv-entry-disclosure > summary .entry-date { margin: 0 0 .15rem; }
+#site .moe-cv .cv-entry-disclosure > summary .entry-role,
+#site .moe-cv .cv-entry-disclosure > summary .entry-official-title { margin: 0; }
+#site .moe-cv .cv-disclosure-content { padding: .28rem 0 .45rem; }
+#site .moe-cv .cv-disclosure-content > .cv-disclosure { margin-top: .4rem; }
+#site .moe-cv .cv-disclosure-content > ul + dl { margin-top: .6rem; }
+#site .moe-cv .cv-career-group {
+  margin-top: .8rem;
+  padding-top: .3rem;
+  border-top: 1px solid var(--rule);
+}
+#site .moe-cv .cv-freelance-overview > span { display: block; margin-top: .5rem; }
+#site .moe-cv .cv-freelance-overview span > span { display: block; }
+#site .moe-cv .cv-career-group[open] > summary .cv-freelance-overview { display: none; }
+#site .moe-cv .cv-freelance-role + .cv-freelance-role,
+#site .moe-cv .cv-publication + .cv-publication {
+  border-top: 1px solid var(--rule);
+  margin-top: .22rem;
+}
 #site .moe-cv .cv-entry + .cv-entry { margin-top: 1.45rem; }
+#site .moe-cv .career-entries > .cv-entry + .cv-entry { margin-top: .72rem; }
 #site .moe-cv .cv-entry > h3 { margin-bottom: .38rem; }
 #site .moe-cv .entry-heading { margin-bottom: 9px; }
 #site .moe-cv .cv-content :is(.entry-role, .entry-focus, .entry-date, .entry-official-title) { margin-top: .14rem; }
@@ -382,7 +437,7 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-cv .cv-content :is(h4, h5) { margin: .85rem 0 .35rem; }
 #site .moe-cv .cv-content .entry-heading h4 { margin: 0; }
 #site .moe-cv h3.subsection-title { margin: 1.25rem 0 .42rem; }
-#site .moe-cv .cv-project-group .cv-entry > h4 { margin-top: 0; }
+#site .moe-cv .cv-project-group .cv-entry > h5 { margin-top: 0; }
 #site .moe-cv .cv-project-group .cv-entry + .cv-entry { margin-top: 1rem; }
 #site .moe-cv .cv-scope {
   display: grid;
@@ -434,21 +489,13 @@ h6 { font-size: var(--type-h6) !important; }
   border-radius: 50%;
   background: var(--paper);
 }
+#site .moe-cv .career-entries .cv-entry:has(> .cv-entry-disclosure)::before { top: .75rem; }
 #site .moe-cv .career-entries .entry-heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 #site .moe-cv .career-entries .entry-date { order: -1; margin: 0 0 .32rem; }
-@media (681px <= width < 910px) {
-  #site .moe-cv { --cv-nav-height: 82px; }
-  #site .moe-cv .cv-index .index-links {
-    display: grid;
-    grid-template-columns: repeat(4, max-content);
-    column-gap: 12px;
-    text-align: center;
-  }
-}
 @media (max-width: 680px) {
   #site .moe-cv .cv-identity { padding-bottom: 1rem; }
   #site .moe-cv .cv-index { display: none; }
@@ -507,12 +554,33 @@ h6 { font-size: var(--type-h6) !important; }
 }
 @media (max-width: 440px) {
   #site .moe-cv .affiliations:not(.language-list) div { grid-template-columns: 1fr; gap: 0; }
+  #site .moe-cv .cv-competencies { grid-template-columns: minmax(0, 1fr); }
+  #site .moe-cv .cv-highlights { column-gap: .9rem; }
+  #site .moe-cv .cv-content .cv-learning-topics { columns: auto; }
 }
 @media print {
   #site .moe-header { position: static; }
   #site .moe-file-viewer { display: none; }
-  #site .moe-cv :is(.cv-index, .mobile-index, .profile-links) { display: none; }
-  #site .moe-cv :is(h2, h3, h4, .entry-heading) { break-after: avoid; }
+  #site .moe-cv :focus,
+  #site .moe-cv .cv-disclosure > summary:focus { outline: none; }
+  #site .moe-cv :is(.cv-index, .mobile-index, .profile-links, .cv-experience-controls, .cv-screen-summary) {
+    display: none !important;
+  }
+  #site .moe-cv .cv-disclosure > summary {
+    min-height: 0;
+    padding: .15rem 0;
+    cursor: auto;
+  }
+  #site .moe-cv .cv-disclosure > summary::after,
+  #site .moe-cv .cv-print-content-only > summary { display: none; }
+  /* Print the content of closed disclosures in browsers that support this pseudo-element. */
+  #site .moe-cv .cv-disclosure::details-content { content-visibility: visible; }
+  #site .moe-cv :is(h2, h3, h4, h5, .entry-heading, .cv-disclosure > summary) {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  #site .moe-cv .cv-list > div { break-inside: avoid; }
+  #site .moe-cv .career-entries .cv-entry:has(> .cv-entry-disclosure)::before { top: .48rem; }
 }
 
 /* Writing and Portfolio share the same browsing panel. */
@@ -692,8 +760,9 @@ h6 { font-size: var(--type-h6) !important; }
   }
   #site .moe-menu:not([open]) .moe-links { display: none; }
   #site .moe-menu .moe-links a { min-height: 44px; display: flex; align-items: center; }
-  #site .moe-about-page { display: block; }
-  #site .moe-about { display: flow-root; }
-  #site .moe-home-title { margin-bottom: 12px; }
-  #site .moe-headshot { float: right; width: clamp(101px, 30vw, 142px); margin: 0 0 8px 14px; }
+  #site .moe-headshot {
+    width: clamp(101px, 30vw, 142px);
+    margin-block-end: 8px;
+    margin-inline-start: 14px;
+  }
 }

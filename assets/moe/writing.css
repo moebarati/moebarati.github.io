@@ -35,7 +35,6 @@
 }
 #site .moe-writing-cover:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; }
 #site .moe-writing-back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; }
-#site .moe-publication { max-width: var(--reading-width); }
 #site .moe-publication-heading { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
 #site .moe-publication-heading p + p { margin-top: 6px; }
 #site .moe-publication-articles { margin: 0; padding: 0; list-style: none; }

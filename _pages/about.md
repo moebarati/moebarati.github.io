@@ -9,15 +9,11 @@ redirect_from:
   - /about/
   - /about.html
 ---
-<article class="moe-page moe-about-page" aria-labelledby="moe-about-heading">
-  <div class="moe-about">
-    <h1 class="moe-title moe-home-title" id="moe-about-heading">About me</h1>
-    <img class="moe-headshot" src="/assets/moe/headshot.webp" alt="Photograph of Moe Barati" width="1229" height="1536">
-    <div class="moe-lead">
-      <p>I’m Moe Barati (<bdi lang="fa" dir="rtl">محمدرضا براتی</bdi>). I grew up in Isfahan, Iran, lived in England for a few years, and now live in Antwerp, Belgium.</p>
-    </div>
-  </div>
+<article class="moe-page" aria-labelledby="moe-about-heading">
+  <h1 class="moe-title" id="moe-about-heading">About me</h1>
   <div class="moe-about-body">
+    <img class="moe-headshot" src="/assets/moe/headshot.webp" alt="Photograph of Moe Barati" width="1229" height="1536">
+    <p>I’m Moe Barati (<bdi lang="fa" dir="rtl">محمدرضا براتی</bdi>). I grew up in Isfahan, Iran, lived in England for a few years, and now live in Antwerp, Belgium.</p>
     <p>Looking back at my professional journey, I find that much of what I have done has been a form of translation — not merely between languages, but between people, ideas and systems.</p>
     <p>As a teacher, I helped turn knowledge into understanding. As an interpreter, I brought people together across linguistic and cultural boundaries. Entrepreneurship and management taught me to connect ideas with opportunities, products with customer needs, and individual efforts with shared objectives.</p>
     <p>The contexts have changed over the years, but my interest in understanding how things relate to one another has remained remarkably consistent.</p>

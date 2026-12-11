@@ -20,7 +20,7 @@
   {% endif %}
 </head>
 <body id="site">
-  <header class="moe-header">
+  <header class="moe-frame moe-header">
     <a class="moe-brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>
       <span class="moe-signature" aria-hidden="true"></span>
       <span>Moe Barati</span>
@@ -35,10 +35,10 @@
       </nav>
     </details>
   </header>
-  <main class="moe-pages">
+  <main class="moe-frame moe-pages">
     {{ content }}
   </main>
-  <footer class="moe-footer">
+  <footer class="moe-frame moe-footer">
     <div>
       <p>© {{ "now" | date: "%Y" }} · All rights reserved.</p>
       <a href="#site">Back to top <span aria-hidden="true">↑</span></a>

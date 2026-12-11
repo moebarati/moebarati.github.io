@@ -1,6 +1,3 @@
-#site .portfolio-intro,
-#site :is(.portfolio-narrative, .portfolio-evidence) { max-width: var(--reading-width); }
-
 #site .portfolio-related ul {
   display: flex;
   flex-wrap: wrap;
@@ -96,7 +93,6 @@
 }
 #site .portfolio-card-copy h2 { margin-block: 6px 8px; }
 #site .portfolio-index .portfolio-card-summary { color: var(--muted) !important; }
-#site .portfolio-direct-project { max-width: var(--reading-width); }
 #site .portfolio-direct-project > p { margin-bottom: 18px; }
 #site .portfolio-project-content .portfolio-project-title-fa {
   margin-top: 6px;

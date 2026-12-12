@@ -12,7 +12,7 @@ entries:
     carousel: true
     carousel_order: 2
     carousel_excerpt: >-
-      Beyond his technical abilities, he is a supportive and motivating teammate, always ready to share knowledge, provide guidance, and inspire those around him.
+      His exceptional professionalism, ambition, and dedication consistently stand out.
     highlights:
       - >-
         Beyond his technical abilities, he is a supportive and motivating teammate, always ready to share knowledge, provide guidance, and inspire those around him.
@@ -30,6 +30,10 @@ entries:
     date: '2021-03'
     source_type: linkedin
     publication_approved: true
+    carousel: true
+    carousel_order: 5
+    carousel_excerpt: >-
+      He is much more than an experienced translator.
     highlights:
       - He is outstanding, reliable and very professional.
       - He is much more than an experienced translator.
@@ -57,10 +61,6 @@ entries:
     date: '2019-11'
     source_type: linkedin
     publication_approved: true
-    carousel: true
-    carousel_order: 5
-    carousel_excerpt: >-
-      Although the discussions and presentations are quite heated and technical with a wide range of disciplines, Mohammadreza's interpretation service was precise and facilitated the discussions to reach consensus and satisfaction of all parties.
     highlights:
       - >-
         Although the discussions and presentations are quite heated and technical with a wide range of disciplines, Mohammadreza's interpretation service was precise and facilitated the discussions to reach consensus and satisfaction of all parties.
@@ -74,6 +74,10 @@ entries:
     date: '2019-11'
     source_type: linkedin
     publication_approved: true
+    carousel: true
+    carousel_order: 7
+    carousel_excerpt: >-
+      His high professionalism allowed me to deliver effective teaching sessions, thanks to his perfect support with simultaneous translation from english to persian and viceversa.
     highlights:
       - Believe me, he was large part reason of my lecturings' success.
     text: |-
@@ -89,7 +93,7 @@ entries:
     carousel: true
     carousel_order: 4
     carousel_excerpt: >-
-      I also appreciated the way he helps to build an atmosphere of trust and friendship between clients, students and partners.
+      Besides his excellence work as interpreter, Mohammad is a clever person who makes things easier and helps you to understand Iranian culture and manners.
     highlights:
       - >-
         I also appreciated the way he helps to build an atmosphere of trust and friendship between clients, students and partners.
@@ -106,7 +110,7 @@ entries:
     carousel: true
     carousel_order: 1
     carousel_excerpt: >-
-      Mr Barati’s performance was excellent, he also mastered time pressure as well as unexpected interruptions and rapid change of topics, without the chance to prepare in detail.
+      The task for Mr Barati was much more demanding than just translation since the topic of my training was very complex, including special terminology (strategy and process management).
     highlights:
       - >-
         The task for Mr Barati was much more demanding than just translation since the topic of my training was very complex, including special terminology (strategy and process management). Mr Barati’s performance was excellent, he also mastered time pressure as well as unexpected interruptions and rapid change of topics, without the chance to prepare in detail.
@@ -155,7 +159,7 @@ entries:
     carousel: true
     carousel_order: 6
     carousel_excerpt: >-
-      He demonstrated commitment to deliver high quality results and invested time in understanding our needs prior to his delivery so that he would be fully prepared to translate technical words and pass on the complete message.
+      He was punctual and reliable and had a very pleasant personality.
     highlights:
       - >-
         He demonstrated commitment to deliver high quality results and invested time in understanding our needs prior to his delivery so that he would be fully prepared to translate technical words and pass on the complete message.

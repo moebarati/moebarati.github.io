@@ -743,7 +743,7 @@ h6 { font-size: var(--type-h6) !important; }
 #site .moe-footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-small); text-decoration: underline; }
 #site .moe-footer-recommendations { margin-inline-start: 12px; }
 #site .moe-drawing { display: block; flex: none; width: clamp(56px, 13vw, 68px); height: auto; border-radius: 50%; }
-@media (max-width: 680px) {
+@media (max-width: 800px) {
   #site .moe-desktop { display: none; }
   #site .moe-menu { display: block; flex: 1; }
   #site .moe-menu .moe-links {
@@ -761,6 +761,8 @@ h6 { font-size: var(--type-h6) !important; }
   }
   #site .moe-menu:not([open]) .moe-links { display: none; }
   #site .moe-menu .moe-links a { min-height: 44px; display: flex; align-items: center; }
+}
+@media (max-width: 680px) {
   #site .moe-headshot {
     width: clamp(101px, 30vw, 142px);
     margin-block-end: 8px;

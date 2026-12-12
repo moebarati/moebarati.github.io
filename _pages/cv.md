@@ -590,11 +590,11 @@ redirect_from:
       <details class="cv-disclosure cv-publication">
         <summary>
           <span class="cv-summary-heading"><cite>50-Word Stories</cite> (2020)</span>
-          <span class="cv-entry-intro">Amin Negar Publications · Translator</span>
+          <span class="cv-entry-intro">Amin Negar Publications · Compiler and translator</span>
         </summary>
         <div class="cv-disclosure-content">
-          <p>Amin Negar Publications. ISBN 978-622-683532-9. Contribution: Translator.</p>
-          <p>A translated collection of short stories written by English language learners.</p>
+          <p>Amin Negar Publications. ISBN 978-622-683532-9. Contribution: Compiler and translator.</p>
+          <p>A bilingual anthology of 150 stories I selected from FiftyWordStories.com and translated into Persian, with each translation presented alongside its English original.</p>
           <p><a href="{{ '/files/cv/50-word-stories-publication-permit-persian.pdf' | relative_url }}" hreflang="fa" aria-label="Publication permit for 50-Word Stories (Persian PDF)">Publication permit (Persian PDF)</a></p>
           <p>{% include portfolio-link.html id="fifty-word-stories" label="50-Word Stories portfolio entry" %}</p>
         </div>

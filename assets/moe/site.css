@@ -741,6 +741,7 @@ h6 { font-size: var(--type-h6) !important; }
 }
 #site .moe-footer p { font-size: var(--type-small); line-height: 1.4; }
 #site .moe-footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--type-small); text-decoration: underline; }
+#site .moe-footer-recommendations { margin-inline-start: 12px; }
 #site .moe-drawing { display: block; flex: none; width: clamp(56px, 13vw, 68px); height: auto; border-radius: 50%; }
 @media (max-width: 680px) {
   #site .moe-desktop { display: none; }

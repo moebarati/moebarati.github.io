@@ -1,0 +1,4 @@
+{%- assign visible_recommendations = site.data.recommendations.entries | where: "publication_approved", true -%}
+{%- if site.recommendations_review == true -%}
+  {%- assign visible_recommendations = site.data.recommendations.entries -%}
+{%- endif -%}

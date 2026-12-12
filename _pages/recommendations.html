@@ -1,0 +1,75 @@
+---
+layout: moe
+title: Recommendations
+description: "Professional recommendations for Moe Barati from people he has worked with in business, education, technology and professional communication."
+permalink: /recommendations/
+---
+{% include visible-recommendations.html %}
+{% assign recommendations_by_date = visible_recommendations | group_by: "date" | sort: "name" | reverse %}
+{% assign linkedin_recommendations = visible_recommendations | where: "source_type", "linkedin" %}
+{% assign artwork = site.data.recommendation_artwork %}
+<article class="moe-page moe-recommendations" aria-labelledby="recommendations-heading">
+  <h1 class="moe-title" id="recommendations-heading">Recommendations</h1>
+  {% if recommendations_by_date.size > 0 %}
+    <p class="moe-recommendations-intro">Perspectives from people I have worked with across different stages of my professional journey, reflecting our shared experiences in business, education, technology and professional communication.</p>
+    {% if linkedin_recommendations.size > 0 %}
+      <p class="moe-recommendations-note"><a href="{{ site.data.recommendations.linkedin_profile_url | escape }}">View my LinkedIn profile</a></p>
+    {% endif %}
+    {% assign displayed_artwork = '' | split: ',' %}
+    <div class="moe-recommendation-list" data-recommendation-layout>
+    {% for month in recommendations_by_date %}
+    {% for record in month.items %}
+      {% assign heading_id = 'recommendation-' | append: record.id %}
+        <article id="{{ heading_id | escape }}" class="moe-recommendation-entry" aria-labelledby="{{ heading_id | append: '-name' | escape }}">
+          <header class="moe-recommendation-byline">
+            <h2 id="{{ heading_id | append: '-name' | escape }}">
+              {% if record.recommender_profile_url %}<a href="{{ record.recommender_profile_url | escape }}">{% endif %}
+              {% include recommendation-name.html record=record %}
+              {% if record.recommender_profile_url %}</a>{% endif %}
+            </h2>
+            {% if record.additional_role %}
+              <p>{{ record.title | escape }}, {{ record.organisation | escape }} · {{ record.additional_role | escape }}</p>
+            {% else %}
+              <p>{{ record.title | escape }} · {{ record.organisation | escape }}</p>
+            {% endif %}
+            <time datetime="{{ record.date | escape }}">{{ record.date | append: '-01' | date: '%B %Y' }}</time>
+          </header>
+          <blockquote{% if record.source_url %} cite="{{ record.source_url | escape }}"{% endif %}>
+            {% include recommendation-text.html record=record %}
+          </blockquote>
+          <p class="moe-recommendation-source">
+            {% if record.source_type == 'linkedin' %}
+              Originally published on {% if record.source_url %}<a href="{{ record.source_url | escape }}">LinkedIn</a>{% else %}LinkedIn{% endif %}
+            {% else %}
+              {% if record.source_url %}<a href="{{ record.source_url | escape }}">{% endif %}
+              {% assign fallback_source = record.source_type | replace: '_', ' ' | capitalize %}
+              {{ record.source_label | default: fallback_source | escape }}
+              {% if record.source_url %}</a>{% endif %}
+            {% endif %}
+          </p>
+        </article>
+        {% assign mosaics = artwork | where: 'after', record.id %}
+        {% for mosaic in mosaics %}
+          {% assign displayed_artwork = displayed_artwork | concat: mosaic.images %}
+          <figure class="moe-recommendation-mosaic" aria-hidden="true" style="--art-ratio: {{ mosaic.height_ratio }}; --art-columns: {{ mosaic.columns }}; --art-rows: {{ mosaic.rows }}">
+            {% for image in mosaic.images %}
+              {% assign artwork_path = '/assets/moe/recommendation-art/' | append: image.file %}
+              <img src="{{ artwork_path | relative_url }}" alt="" loading="lazy" decoding="async">
+            {% endfor %}
+          </figure>
+        {% endfor %}
+    {% endfor %}
+    {% endfor %}
+    </div>
+    {% if displayed_artwork.size > 0 %}
+      <details class="moe-recommendation-art-credits">
+        <summary>Artwork credits</summary>
+        <ul>
+          {% for image in displayed_artwork %}
+            <li><a href="{{ image.source | escape }}">{{ image.title | escape }} ({{ image.date | escape }})</a> · {{ image.museum | escape }} · {{ image.rights | escape }}</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  {% endif %}
+</article>

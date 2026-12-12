@@ -22,6 +22,7 @@ redirect_from:
     <p>My interests extend beyond technology to business strategy, leadership, economics and organisational development. I’m particularly interested in how organisations bring their people and capabilities together, make decisions, turn strategy into action and create value.</p>
     <p>In <a href="/means-and-ends/">Means &amp; Ends</a>, I write about the questions that arise from my professional experiences and intellectual interests. In <a href="/loose-certainties/">Loose Certainties</a>, I explore things I care about and ideas I’m still thinking through.</p>
     <p>I also share a selection of my <a href="/photography/">photographs</a> here. You’re welcome to use them for personal or commercial purposes with credit to Moe Barati.</p>
+    {% include recommendation-carousel.html %}
     <div class="moe-about-actions">
       <a href="https://be.linkedin.com/in/mohammadreza-barati" target="_blank" rel="noopener noreferrer">Say hello on LinkedIn</a>
       <a href="/cv/">Read my CV</a>

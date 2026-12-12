@@ -1,4 +1,5 @@
 <!doctype html>
+{% include visible-recommendations.html %}
 <html lang="en" class="moe-site">
 <head>
   <meta charset="utf-8">
@@ -9,6 +10,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&amp;family=Instrument+Serif&amp;display=swap">
   {% assign css_version = site.time | date: '%s' %}
   <link rel="stylesheet" href="{{ '/assets/moe/site.css' | relative_url }}?v={{ css_version }}">
+  {% if visible_recommendations.size > 0 %}
+    {% if page.url == "/" or page.url == "/recommendations/" %}
+      <link rel="stylesheet" href="{{ '/assets/moe/recommendations.css' | relative_url }}?v={{ css_version }}">
+    {% endif %}
+  {% endif %}
+  {% if page.url == "/recommendations/" %}
+    {% if site.recommendations_review == true or visible_recommendations.size == 0 %}<meta name="robots" content="noindex">{% endif %}
+  {% endif %}
   {% if page.url == "/portfolio/" or page.collection == "portfolio" %}
     <link rel="stylesheet" href="{{ '/assets/moe/portfolio.css' | relative_url }}?v={{ css_version }}">
   {% endif %}
@@ -42,10 +51,19 @@
     <div>
       <p>© {{ "now" | date: "%Y" }} · All rights reserved.</p>
       <a href="#site">Back to top <span aria-hidden="true">↑</span></a>
+      {% if visible_recommendations.size > 0 %}
+        <a class="moe-footer-recommendations" href="{{ '/recommendations/' | relative_url }}"{% if page.url == "/recommendations/" %} aria-current="page"{% endif %}>Recommendations</a>
+      {% endif %}
     </div>
     <img class="moe-drawing" src="/assets/moe/portrait-illustration.webp" alt="Illustrated portrait of Moe Barati" width="1536" height="1536">
   </footer>
   {% include moe-file-viewer.html %}
   <script type="module" src="{{ '/assets/moe/site.js' | relative_url }}?v={{ css_version }}"></script>
+  {% if page.url == "/" and visible_recommendations.size > 0 %}
+    <script defer src="{{ '/assets/moe/recommendations.js' | relative_url }}?v={{ css_version }}"></script>
+  {% endif %}
+  {% if page.url == "/recommendations/" and visible_recommendations.size > 0 %}
+    <script defer src="{{ '/assets/moe/recommendation-layout.js' | relative_url }}?v={{ css_version }}"></script>
+  {% endif %}
 </body>
 </html>

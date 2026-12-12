@@ -1,0 +1,25 @@
+{%- capture paragraph_break %}
+
+{% endcapture -%}
+{%- capture marked_break -%}</mark>{{ paragraph_break }}<mark>{%- endcapture -%}
+{%- assign recommendation_text = include.record.text -%}
+{%- if include.record.omit_signoff -%}
+  {%- assign signoff = include.record.omit_signoff | prepend: ' ' -%}
+  {%- assign signoff_length = signoff | size -%}
+  {%- assign signoff_start = recommendation_text.size | minus: signoff_length -%}
+  {%- assign ending = recommendation_text | slice: signoff_start, signoff_length -%}
+  {%- if ending == signoff -%}
+    {%- assign recommendation_text = recommendation_text | slice: 0, signoff_start -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign rendered = recommendation_text | escape -%}
+{%- for highlight in include.record.highlights -%}
+  {%- assign selection = highlight | escape -%}
+  {%- assign marked_selection = selection | replace: paragraph_break, marked_break -%}
+  {%- capture markup -%}<mark>{{ marked_selection }}</mark>{%- endcapture -%}
+  {%- assign rendered = rendered | replace_first: selection, markup -%}
+{%- endfor -%}
+{%- assign paragraphs = rendered | split: paragraph_break -%}
+{%- for paragraph in paragraphs -%}
+  <p>{{ paragraph }}</p>
+{%- endfor -%}

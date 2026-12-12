@@ -1,0 +1,168 @@
+# All thumbnails are crops of distinct public-domain or CC0 museum photographs.
+- after: harald-strommer
+  height_ratio: 0.43
+  columns: 3
+  rows: 2
+  images:
+    - file: safavid-cobalt-vine.webp
+      title: "Wall Tile"
+      date: "1600s"
+      museum: "Cleveland Museum of Art"
+      source: "https://clevelandart.org/art/1915.650"
+      rights: "CC0"
+    - file: nishapur-turquoise-stars.webp
+      title: "Star- and Hexagonal-Tile Panel"
+      date: "late 13th–14th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/449137"
+      rights: "Public Domain"
+    - file: isfahan-palace-tile.webp
+      title: "Tile Panel"
+      date: "first quarter 17th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/444949"
+      rights: "Public Domain"
+    - file: kashan-scrollwork-star.webp
+      title: "Star-Shaped Tile"
+      date: "13th–14th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/450428"
+      rights: "Public Domain"
+    - file: kashan-cross-leaves.webp
+      title: "Cross-Shaped Tile"
+      date: "13th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/450453"
+      rights: "Public Domain"
+    - file: kashan-corner-scrolls.webp
+      title: "Corner Tile"
+      date: "early 14th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/450365"
+      rights: "Public Domain"
+
+- after: maxim-henri-lagrilliere
+  height_ratio: 0.67
+  columns: 2
+  rows: 2
+  images:
+    - file: sialk-beaker.webp
+      title: "Beaker with geometric decoration"
+      date: "ca. 4000–3600 BCE"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/323786"
+      rights: "Public Domain"
+    - file: cheshmeh-ali-jar.webp
+      title: "Jar with geometric designs"
+      date: "ca. 5300–4300 BCE"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/325065"
+      rights: "Public Domain"
+    - file: nishapur-terracotta-rosettes.webp
+      title: "Fragment of a Frieze"
+      date: "11th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/449617"
+      rights: "Public Domain"
+    - file: sasanian-silver-hunt.webp
+      title: "Plate with king hunting rams"
+      date: "ca. mid-5th–mid-6th century CE"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/322973"
+      rights: "Public Domain"
+
+- after: juan-garcia-del-valle
+  height_ratio: 0.54
+  columns: 3
+  rows: 2
+  images:
+    - file: central-iran-floral-carpet.webp
+      title: "Fragment of a Floral Carpet"
+      date: "16th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/447079"
+      rights: "Public Domain"
+    - file: khorasan-carpet.webp
+      title: "Carpet Fragment"
+      date: "late 16th–early 17th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/454032"
+      rights: "Public Domain"
+    - file: kirman-carpet-vines.webp
+      title: "Blue-ground Carpet Fragment with Scrolling Floral Vines"
+      date: "17th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/452190"
+      rights: "Public Domain"
+    - file: persian-floral-velvet.webp
+      title: "Velvet Fragment with Floral Pattern"
+      date: "16th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/445692"
+      rights: "Public Domain"
+    - file: safavid-tent-silk.webp
+      title: "Textile Fragment"
+      date: "ca. 1540"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/447967"
+      rights: "Public Domain"
+    - file: safavid-silk-flowers.webp
+      title: "Textile Fragment"
+      date: "17th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/444983"
+      rights: "Public Domain"
+
+- after: christian-forstner
+  height_ratio: 0.35
+  columns: 3
+  rows: 1
+  images:
+    - file: ilkhanid-lotus-tile.webp
+      title: "Wall Tile with Lotus Blossom"
+      date: "c. 1300–50"
+      museum: "Cleveland Museum of Art"
+      source: "https://clevelandart.org/art/1915.645"
+      rights: "CC0"
+    - file: shahnama-star-tile.webp
+      title: "Star-Shaped Tile"
+      date: "13th–14th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/450427"
+      rights: "Public Domain"
+    - file: safavid-floral-textile.webp
+      title: "Floral Textile Fragment"
+      date: "early 17th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/450738"
+      rights: "Public Domain"
+
+- after: werner-schachner
+  height_ratio: 0.27
+  columns: 4
+  rows: 1
+  images:
+    - file: khargird-cobalt-star.webp
+      title: "Twelve-Pointed Star-Shaped Tile"
+      date: "dated 846 AH/1442–43 CE"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/446971"
+      rights: "Public Domain"
+    - file: kashan-luster-frieze.webp
+      title: "Tile from an Inscriptional Frieze"
+      date: "early 14th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/444708"
+      rights: "Public Domain"
+    - file: safavid-woven-flowers.webp
+      title: "Textile Fragment"
+      date: "16th–17th century"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/447099"
+      rights: "Public Domain"
+    - file: iron-age-incised-jar.webp
+      title: "Spouted jar with geometric decoration"
+      date: "ca. early 1st millennium BCE"
+      museum: "The Metropolitan Museum of Art"
+      source: "https://www.metmuseum.org/art/collection/search/325713"
+      rights: "Public Domain"

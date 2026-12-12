@@ -1,0 +1,34 @@
+{% include visible-recommendations.html %}
+{% assign slides = visible_recommendations | where: "carousel", true | sort: "carousel_order" %}
+{% if slides.size > 0 %}
+<section class="moe-recommendation-carousel" aria-labelledby="moe-recommendation-carousel-heading" data-recommendation-carousel>
+  <h2 id="moe-recommendation-carousel-heading">In Their Words</h2>
+  <div class="moe-recommendation-window">
+    <div class="moe-recommendation-slides" data-recommendation-slides aria-live="off">
+      {% for record in slides %}
+      <figure id="quote-{{ record.id | escape }}" class="moe-recommendation-slide" data-recommendation-slide{% if forloop.first %} data-current{% else %} hidden{% endif %}>
+        <blockquote{% if record.source_url %} cite="{{ record.source_url | escape }}"{% endif %}><p>{{ record.carousel_excerpt | escape }}</p></blockquote>
+        <figcaption>
+          <strong>{% include recommendation-name.html record=record %}</strong>
+          <span>{{ record.title | escape }}, {{ record.organisation | escape }}{% if record.additional_role %} · {{ record.additional_role | escape }}{% endif %}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if slides.size > 1 %}
+    <div class="moe-recommendation-controls" data-recommendation-controls hidden>
+      <button type="button" class="moe-pill" data-recommendation-rotation aria-label="Pause automatic recommendation rotation"><span aria-hidden="true" class="moe-recommendation-rotation-icon"></span></button>
+      <button type="button" class="moe-pill" data-recommendation-step="-1" aria-label="Previous recommendation"><span aria-hidden="true">←</span></button>
+      <button type="button" class="moe-pill" data-recommendation-step="1" aria-label="Next recommendation"><span aria-hidden="true">→</span></button>
+      <div class="moe-recommendation-positions" role="group" aria-label="Show a specific recommendation">
+        {% for record in slides %}
+        <button type="button" data-recommendation-position="{{ forloop.index0 }}" aria-label="Show recommendation {{ forloop.index }} of {{ slides.size }} by {{ record.name | escape }}" aria-controls="quote-{{ record.id | escape }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="moe-recommendation-announcement" role="status" data-recommendation-announcement></p>
+    {% endif %}
+  </div>
+  <p class="moe-recommendation-all"><a href="{{ '/recommendations/' | relative_url }}">Read all recommendations</a></p>
+</section>
+{% endif %}

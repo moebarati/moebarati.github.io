@@ -571,7 +571,7 @@ redirect_from:
         </summary>
         <div class="cv-disclosure-content">
           <p lang="fa" dir="rtl">راهنمای گام به گام تحلیل داده‌ها با نرم‌افزار SPSS</p>
-          <p>By Julie Pallant, edited by Vahidreza Barati. <time datetime="2022-12-12">12 December 2022</time> · Persian · 482 pages · ISBN 978-622-5900-08-0.</p>
+          <p>By Julie Pallant. <time datetime="2022-12-12">12 December 2022</time> · Persian · 482 pages · ISBN 978-622-5900-08-0.</p>
           <p>Contributed to the Persian translation of Julie Pallant's practical guide to statistical data analysis using SPSS, making research methodology and quantitative analysis techniques accessible to Persian-speaking students and researchers.</p>
           <p>{% include portfolio-link.html id="spss-survival-manual" label="SPSS Survival Manual portfolio entry and full translation credits" %}</p>
         </div>

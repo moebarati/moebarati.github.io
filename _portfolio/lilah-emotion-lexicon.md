@@ -10,7 +10,6 @@ featured_image:
   alt: Open Persian lexicon with the University of Antwerp logo
   width: 840
   height: 500
-  card_only: true
 materials_heading: Supporting evidence
 materials:
   - kind: link

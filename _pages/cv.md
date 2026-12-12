@@ -565,6 +565,18 @@ redirect_from:
       <h2 id="publications" tabindex="-1">Publications and distinctions</h2>
       <h3 class="subsection-title">Publications</h3>
       <details class="cv-disclosure cv-publication">
+        <summary id="spss-survival-manual">
+          <span class="cv-summary-heading"><cite>SPSS Survival Manual — Persian Translation</cite> (2022)</span>
+          <span class="cv-entry-intro">Jahad Daneshgahi, Isfahan University of Technology · Co-translator</span>
+        </summary>
+        <div class="cv-disclosure-content">
+          <p lang="fa" dir="rtl">راهنمای گام به گام تحلیل داده‌ها با نرم‌افزار SPSS</p>
+          <p>By Julie Pallant, edited by Vahidreza Barati. <time datetime="2022-12-12">12 December 2022</time> · Persian · 482 pages · ISBN 978-622-5900-08-0.</p>
+          <p>Contributed to the Persian translation of Julie Pallant's practical guide to statistical data analysis using SPSS, making research methodology and quantitative analysis techniques accessible to Persian-speaking students and researchers.</p>
+          <p>{% include portfolio-link.html id="spss-survival-manual" label="SPSS Survival Manual portfolio entry and full translation credits" %}</p>
+        </div>
+      </details>
+      <details class="cv-disclosure cv-publication">
         <summary>
           <span class="cv-summary-heading"><cite>An English-Turkish Idiom Dictionary for Turkish and Foreign Learner</cite> (2021)</span>
           <span class="cv-entry-intro">Amin Negar Publications · Co-author</span>

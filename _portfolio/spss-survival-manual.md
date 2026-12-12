@@ -23,8 +23,9 @@ tags:
   - Translation
   - Publication
 external_references:
-  - title: Mahdroo bibliographic record
-    url: https://mahdroo.ir/shop/product/book-245001-d0ovl3
+  - id: bibliographic-record
+    title: Official bibliographic record — Iran Book and Literature House
+    url: https://ketab.ir/book/b31bdaf5-1421-4769-952c-d7c6376db90d
 related_cv:
   - anchor: spss-survival-manual
     title: Publications and distinctions

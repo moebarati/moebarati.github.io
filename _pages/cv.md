@@ -574,6 +574,11 @@ redirect_from:
           <p>By Julie Pallant. <time datetime="2022-12-12">12 December 2022</time> · Persian · 482 pages · ISBN 978-622-5900-08-0.</p>
           <p>Contributed to the Persian translation of Julie Pallant's practical guide to statistical data analysis using SPSS, making research methodology and quantitative analysis techniques accessible to Persian-speaking students and researchers.</p>
           <p>{% include portfolio-link.html id="spss-survival-manual" label="SPSS Survival Manual portfolio entry and full translation credits" %}</p>
+          {% assign spss_project = site.portfolio | where: "project_id", "spss-survival-manual" | where: "published", true | first %}
+          {% assign spss_record = spss_project.external_references | where: "id", "bibliographic-record" | first %}
+          {% if spss_record %}
+            <p><a href="{{ spss_record.url | escape }}" target="_blank" rel="noopener noreferrer">{{ spss_record.title | escape }}</a></p>
+          {% endif %}
         </div>
       </details>
       <details class="cv-disclosure cv-publication">

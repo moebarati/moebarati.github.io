@@ -41,7 +41,7 @@
       <{{ section_heading }} id="portfolio-references">References and external links</{{ section_heading }}>
       <ul>
         {% for reference in detail.external_references %}
-          <li><a href="{{ reference.url | escape }}">{{ reference.title | escape }}</a></li>
+          <li><a href="{{ reference.url | escape }}" target="_blank" rel="noopener noreferrer">{{ reference.title | escape }}</a></li>
         {% endfor %}
       </ul>
     </section>

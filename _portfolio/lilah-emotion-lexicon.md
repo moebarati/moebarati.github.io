@@ -5,6 +5,12 @@ primary_category: technology-and-research
 period: '2022'
 credit: Multilingual linguistic resource development · CLiPS, University of Antwerp · 2022
 summary: Contribution to a multilingual emotion lexicon through the translation, linguistic validation and semantic disambiguation of approximately 6,000 emotion-associated lexical entries into Persian.
+featured_image:
+  src: /assets/moe/works/lilah-emotion-lexicon.webp
+  alt: Open Persian lexicon with the University of Antwerp logo
+  width: 840
+  height: 500
+  card_only: true
 materials_heading: Supporting evidence
 materials:
   - kind: link

@@ -100,6 +100,28 @@
 }
 #site .portfolio-card-copy h2 { margin-block: 6px 8px; }
 #site .portfolio-index .portfolio-card-summary { color: var(--muted) !important; }
+/* The whole desktop overlay scrolls, including the space beside the panel. */
+@media (min-width: 641px) {
+  #site .portfolio-project-preview.moe-drawer {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow-y: auto;
+  }
+  #site .portfolio-preview-panel {
+    width: min(620px, 100% - 64px);
+    min-height: 100%;
+    margin-inline-start: auto;
+    border-inline-start: 1px solid var(--rule);
+    background: var(--paper);
+    box-shadow: 0 16px 55px #182c2a42;
+  }
+  #site .portfolio-preview-content { padding-bottom: max(42px, 6vh); }
+}
 #site .portfolio-direct-project > p { margin-bottom: 18px; }
 #site .portfolio-project-content .portfolio-project-title-fa {
   margin-top: 6px;

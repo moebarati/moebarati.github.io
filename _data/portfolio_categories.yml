@@ -1,11 +1,11 @@
-- id: business-and-entrepreneurship
-  title: Business and entrepreneurship
-- id: management-and-organisational-development
-  title: Management and organisational development
-- id: technology-and-research
-  title: Technology and research
-- id: technology-and-innovation
-  title: Technology & Innovation
+- id: entrepreneurship
+  title: Entrepreneurship
+- id: management
+  title: Management
+- id: research
+  title: Research
+- id: technology
+  title: Technology
 - id: translation
   title: Translation
 - id: interpretation

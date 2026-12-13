@@ -1,7 +1,9 @@
 ---
 project_id: lilah-emotion-lexicon
 title: LiLaH Emotion Lexicon
-primary_category: technology-and-research
+primary_category: research
+secondary_categories:
+  - technology
 period: '2022'
 credit: Multilingual linguistic resource development · CLiPS, University of Antwerp · 2022
 summary: Contribution to a multilingual emotion lexicon through the translation, linguistic validation and semantic disambiguation of approximately 6,000 emotion-associated lexical entries into Persian.

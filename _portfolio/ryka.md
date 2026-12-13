@@ -1,7 +1,7 @@
 ---
 project_id: ryka
 title: Ryka — Education & Research Institute
-primary_category: business-and-entrepreneurship
+primary_category: entrepreneurship
 card_hints:
   - Institute launch
   - Brand identity

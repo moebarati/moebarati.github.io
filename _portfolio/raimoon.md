@@ -1,7 +1,7 @@
 ---
 project_id: raimoon
 title: Raimoon Café & Pizzeria
-primary_category: business-and-entrepreneurship
+primary_category: entrepreneurship
 period: '2013–2015'
 credit: Founder & General Manager · Isfahan, Iran · 2013–2015
 card_hints:

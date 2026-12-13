@@ -22,7 +22,7 @@
 
     {% if projects.size > 0 %}
       <div class="portfolio-filters" role="group" aria-label="Filter by category" hidden>
-        <button type="button" class="moe-pill" data-portfolio-filter="" aria-pressed="true">All projects</button>
+        <button type="button" class="moe-pill" data-portfolio-filter="" aria-pressed="true">All</button>
         {% for category in categories %}
           {% if active_categories contains category.id %}
             <button type="button" class="moe-pill" data-portfolio-filter="{{ category.id | escape }}" aria-pressed="false">{{ category.title | escape }}</button>
@@ -33,7 +33,6 @@
 
       <div class="portfolio-collection" id="translation-and-interpretation">
         {% for project in projects %}
-          {% assign category = categories | where: "id", project.primary_category | first %}
           {% assign project_categories = project.primary_category | split: " " %}
           {% if project.secondary_categories %}
             {% assign project_categories = project_categories | concat: project.secondary_categories %}
@@ -47,7 +46,7 @@
               data-portfolio-preview="preview-{{ project.project_id | escape }}"{% if project.project_id == direct_project.project_id %} data-direct-project{% endif %}>
               {% include portfolio-cover.html image=project.featured_image %}
               <div class="portfolio-card-copy">
-                {% include portfolio-card-category.html category=category period=card_period %}
+                {% include portfolio-card-category.html category_ids=project_categories period=card_period %}
                 <h2 class="moe-card-title" id="{{ project_title_id | escape }}">{{ project.short_title | default: project.title | escape }}</h2>
                 {% if project.card_hints.size > 0 %}
                   <p class="portfolio-card-summary">{{ project.card_hints | join: ' · ' | escape }}</p>
@@ -70,10 +69,12 @@
   </div>
   {% if projects.size > 0 %}
     <dialog class="portfolio-project-preview moe-drawer" aria-labelledby="portfolio-project-title">
-      <div class="portfolio-preview-top moe-drawer-actions">
-        <button type="button" class="portfolio-preview-close moe-pill" autofocus>Close</button>
+      <div class="portfolio-preview-panel">
+        <div class="portfolio-preview-top moe-drawer-actions">
+          <button type="button" class="portfolio-preview-close moe-pill" autofocus>Close</button>
+        </div>
+        <div class="portfolio-preview-content moe-drawer-content"></div>
       </div>
-      <div class="portfolio-preview-content moe-drawer-content"></div>
     </dialog>
     <script src="{{ '/assets/moe/portfolio-gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {% endif %}

@@ -1,7 +1,9 @@
-{% if include.category or include.period %}
-  <p class="portfolio-card-category">
-    {%- if include.category %}{{ include.category.title | escape }}{% endif -%}
-    {%- if include.category and include.period %} · {% endif -%}
-    {%- if include.period %}{{ include.period | escape }}{% endif -%}
-  </p>
+{% assign card_labels = "" | split: "" %}
+{% for category_id in include.category_ids %}
+  {% assign card_category = site.data.portfolio_categories | where: "id", category_id | first %}
+  {% if card_category %}{% assign card_labels = card_labels | push: card_category.title %}{% endif %}
+{% endfor %}
+{% if include.period %}{% assign card_labels = card_labels | push: include.period %}{% endif %}
+{% if card_labels.size > 0 %}
+  <p class="portfolio-card-category">{{ card_labels | join: " · " | escape }}</p>
 {% endif %}

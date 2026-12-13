@@ -1,9 +1,9 @@
 ---
 project_id: adaptive-digital-learning
 title: Adaptive Digital Learning
-primary_category: technology-and-innovation
+primary_category: research
 secondary_categories:
-  - technology-and-research
+  - technology
 period: '2020'
 credit: Research-led Product Concept · 2020
 summary: A research-led product concept for an interactive digital learning experience designed to improve children’s English reading skills through immersive gameplay, embedded assessment and learner analytics.

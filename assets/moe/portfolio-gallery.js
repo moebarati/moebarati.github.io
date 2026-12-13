@@ -17,8 +17,17 @@
   const closeButton = dialog?.querySelector(".portfolio-preview-close");
   let activeLink;
 
+  // Keep bookmarked filters useful after splitting the old category names.
+  const legacyFilters = new Map([
+    ["business-and-entrepreneurship", "entrepreneurship"],
+    ["management-and-organisational-development", "management"],
+    ["technology-and-research", "research"],
+    ["technology-and-innovation", "technology"]
+  ]);
+
   function applyFilter(category) {
-    const active = buttons.find(button => button.dataset.portfolioFilter === category) || buttons[0];
+    const filter = legacyFilters.get(category) ?? category;
+    const active = buttons.find(button => button.dataset.portfolioFilter === filter) || buttons[0];
     const selected = active.dataset.portfolioFilter;
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button === active)));
 
@@ -117,11 +126,7 @@
       closeProject();
     });
     dialog.addEventListener("click", event => {
-      if (event.target !== dialog) return;
-      const { left, right, top, bottom } = dialog.getBoundingClientRect();
-      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-        closeProject();
-      }
+      if (event.target === dialog) closeProject();
     });
   }
 

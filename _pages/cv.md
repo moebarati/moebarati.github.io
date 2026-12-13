@@ -423,6 +423,8 @@ redirect_from:
                 <li>Delivered specialised English language instruction for academic, professional and business purposes.</li>
                 <li>Assessed learner progress and adapted instructional approaches accordingly.</li>
               </ul>
+              <h5 id="adaptive-digital-learning" tabindex="-1">Technology &amp; Innovation</h5>
+              <p>In 2020, I drew on my teaching experience to propose {% include portfolio-link.html id="adaptive-digital-learning" label="Adaptive Digital Learning" %}, an independent product concept in which children would practise reading English by solving a mystery at school.</p>
               <h5>Selected institutions</h5>
               <ul>
                 <li>Academic Centre for Education, Culture and Research (ACECR)</li>

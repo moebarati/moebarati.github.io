@@ -3,7 +3,7 @@
 {% assign project_image = detail.featured_image %}
 {% if project_image.card_only %}{% assign project_image = nil %}{% endif %}
 <article class="portfolio-project-content">
-  <header class="portfolio-project-heading{% if project_image %} portfolio-project-with-image{% endif %}">
+  <header class="portfolio-project-heading{% if project_image.presentation == 'banner' %} portfolio-project-banner{% elsif project_image %} portfolio-project-with-image{% endif %}">
     <div>
       <{{ project_heading }} id="portfolio-project-title" class="moe-title moe-drawer-title">{{ detail.title | escape }}</{{ project_heading }}>
       {% if detail.title_fa %}<p class="portfolio-project-title-fa"><bdi lang="fa" dir="rtl">{{ detail.title_fa | escape }}</bdi></p>{% endif %}

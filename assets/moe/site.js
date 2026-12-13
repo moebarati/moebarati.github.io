@@ -80,7 +80,7 @@ if (canPreview) {
     title.textContent = link.dataset.fileTitle || link.getAttribute("aria-label") || link.textContent.trim();
     title.hidden = link.closest("[data-hide-image-titles]") !== null;
     download.href = link.href;
-    download.textContent = link.dataset.photoId ? "Download original" : "Download";
+    download.textContent = link.dataset.photoId && !link.hasAttribute("data-photo-copy") ? "Download original" : "Download";
     if (link.dataset.photoId) {
       viewer.classList.add("moe-photo-viewer");
       photoReactions?.dispatchEvent(new CustomEvent("photo-preview", { detail: { id: link.dataset.photoId, signal } }));

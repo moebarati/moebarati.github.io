@@ -373,7 +373,7 @@ redirect_from:
               <h5>Selected clients and engagements</h5>
               <ul>
                 <li>Office of the President of Iran — interpretation for the First Vice-President and international delegates at the Makran International Investment Conference (2017).</li>
-                <li>Mobarakeh Steel Company — business excellence training and assessments (2018–2021).</li>
+                <li id="mobarakeh-steel-engagement" tabindex="-1">Selected through a competitive, referral-based, multi-stage assessment as the preferred interpreter for Mobarakeh Steel Company's international business excellence programmes. Supported management development activities, EFQM assessments and international consultancy engagements between 2018 and 2021. {% include portfolio-link.html id="mobarakeh-steel-business-excellence" anchor="portfolio-project-title" label="View the Mobarakeh Steel portfolio entry" %}.</li>
                 <li>Isfahan Chamber of Commerce — international business delegations, conferences and meetings (2016–2021).</li>
                 <li>Isfahan Governor-General’s Office — governmental and international engagements (2019–2022).</li>
                 <li>Isfahan Municipality — institutional meetings, conferences and international engagements (2014–2021), including {% include portfolio-link.html id="isfahan-age-friendly-city" label="Isfahan Age-Friendly City" %}.</li>

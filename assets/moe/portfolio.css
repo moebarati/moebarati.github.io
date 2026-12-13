@@ -62,6 +62,13 @@
   object-fit: cover;
   object-position: center 45%;
 }
+#site .portfolio-cover-logo { background: #fff; }
+#site .portfolio-cover-logo img {
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: center;
+  padding: clamp(14px, 4vw, 36px);
+}
 #site :is(.portfolio-cover-portrait, .portfolio-cover-document) {
   display: grid;
   place-items: center;
@@ -109,6 +116,12 @@
   max-width: none;
 }
 #site .portfolio-evidence :is(h2, h3) { margin-bottom: 8px; }
+#site .portfolio-evidence .portfolio-recommendation { margin: 14px 0 0; }
+#site .portfolio-recommendation blockquote {
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-inline-start: 2px solid var(--rule);
+}
 #site .portfolio-evidence > .portfolio-meta { margin-bottom: 12px; }
 #site .portfolio-evidence .portfolio-materials > li:has(.portfolio-recording) + li { margin-top: 20px; }
 #site .portfolio-evidence .portfolio-recording figcaption {

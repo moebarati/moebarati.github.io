@@ -25,6 +25,9 @@
   </div>
   {% assign section_heading = 'h3' %}
   {% if project_heading == 'h1' %}{% assign section_heading = 'h2' %}{% endif %}
+  {% if detail.supporting_recommendations.size > 0 %}
+    {% include portfolio-recommendations.html selections=detail.supporting_recommendations heading=section_heading %}
+  {% endif %}
   {% if detail.materials.size > 0 %}
     <section class="portfolio-evidence" aria-labelledby="supporting-materials">
       <{{ section_heading }} id="supporting-materials">{{ detail.materials_heading | default: 'Supporting materials' | escape }}</{{ section_heading }}>

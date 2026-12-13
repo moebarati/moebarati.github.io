@@ -1,0 +1,23 @@
+{%- assign approved_recommendations = site.data.recommendations.entries | where: 'publication_approved', true -%}
+{%- capture excerpts -%}
+  {%- for selection in include.selections -%}
+    {%- assign record = approved_recommendations | where: 'id', selection.id | first -%}
+    {%- assign excerpt = record.highlights[selection.highlight_index] -%}
+    {%- if excerpt and record.text contains excerpt -%}
+      {%- assign recommendation_url = '/recommendations/#recommendation-' | append: record.id | relative_url -%}
+      <figure class="portfolio-recommendation">
+        <blockquote cite="{{ recommendation_url | escape }}"><p>{{ excerpt | escape }}</p></blockquote>
+        <figcaption>
+          <a href="{{ recommendation_url | escape }}">{% include recommendation-name.html record=record %}</a><br>
+          {{ record.title | escape }}, {{ record.organisation | escape }}{% if record.additional_role %} · {{ record.additional_role | escape }}{% endif %}
+        </figcaption>
+      </figure>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if excerpts != empty %}
+  <section class="portfolio-evidence" aria-labelledby="professional-recommendations">
+    <{{ include.heading }} id="professional-recommendations">Professional Recommendations</{{ include.heading }}>
+    {{ excerpts }}
+  </section>
+{%- endif %}

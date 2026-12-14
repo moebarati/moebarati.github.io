@@ -79,7 +79,7 @@ redirect_from:
             <div><dt>Business and entrepreneurship</dt><dd>Business management, business strategy, entrepreneurship, business development, commercial management, financial management, business operations, marketing and customer experience.</dd></div>
             <div><dt>Stakeholder management and organisational delivery</dt><dd>Stakeholder management, cross-functional collaboration, negotiation, business analysis, project management, process improvement and organisational coordination.</dd></div>
             <div><dt>AI integration and technology</dt><dd>AI integration, generative AI, agentic workflows, AI-assisted engineering, automation, multi-agent orchestration, human-in-the-loop workflows and specification-driven development.</dd></div>
-            <div><dt>Knowledge and information management</dt><dd>Knowledge engineering, semantic architecture, knowledge governance, metadata management, knowledge graphs, ontology alignment, information architecture and technical documentation.</dd></div>
+            <div><dt>Knowledge and information management</dt><dd>Knowledge engineering, semantic architecture, ontology stewardship and governance, metadata management, knowledge graphs, ontology alignment, information architecture and technical documentation.</dd></div>
             <div><dt>Communication and professional development</dt><dd>Intercultural communication, business communication, educational leadership, teaching, translation and interpretation.</dd></div>
           </dl>
         </div>
@@ -120,12 +120,13 @@ redirect_from:
               <h4>Key responsibilities</h4>
               <ul>
                 <li>Own the lifecycle of an enterprise semantic content model supporting international legal information products.</li>
+                <li>Assumed ownership of an extension of the enterprise ontology in April 2026, taking responsibility for its governance and maintenance following a structured knowledge transfer covering ontology architecture, decision-making processes and Protégé.</li>
                 <li>Translate business and product requirements into scalable architectural solutions, balancing business needs, technical constraints and downstream implications.</li>
                 <li>Coordinate international business and technical stakeholders, negotiate priorities and manage delivery expectations.</li>
                 <li>Assess architectural decisions, implementation risks and cross-system dependencies.</li>
-                <li>Manage model development, validation, versioning, releases and corrective updates.</li>
+                <li>Manage development, validation, versioning, releases and corrective updates for the semantic content model.</li>
                 <li>Design and implement AI-assisted engineering workflows to improve efficiency, consistency and knowledge management.</li>
-                <li>Contribute to enterprise ontology development and harmonise semantic models across markets.</li>
+                <li>Harmonise semantic models across markets.</li>
               </ul>
               <h4>Additional experience and achievements</h4>
               <ul>

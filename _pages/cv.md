@@ -377,6 +377,7 @@ redirect_from:
                 <li>Isfahan Chamber of Commerce — international business delegations, conferences and meetings (2016–2021).</li>
                 <li>Isfahan Governor-General’s Office — governmental and international engagements (2019–2022).</li>
                 <li>Isfahan Municipality — institutional meetings, conferences and international engagements (2014–2021), including {% include portfolio-link.html id="isfahan-age-friendly-city" label="Isfahan Age-Friendly City" %}.</li>
+                <li id="smart-tehran-congress" tabindex="-1">Tehran Municipality — conference interpreter for panels on smart cities, digital transformation and urban innovation at the Third Smart Tehran Congress and Exhibition (Milad Tower International Conference Centre, Tehran, December 2019).</li>
                 <li id="wcc-general-assembly" tabindex="-1">World Crafts Council (WCC) and ICCN — international assemblies and cultural events, including the 18th {% include portfolio-link.html id="world-crafts-council-general-assembly" label="World Crafts Council General Assembly" %} (Isfahan, September 2016).</li>
                 <li>National Welfare Organisation — specialist professional training programmes (Isfahan Office, 2019–2021).</li>
                 <li>University of Isfahan — institutional collaborations (2017–2018).</li>

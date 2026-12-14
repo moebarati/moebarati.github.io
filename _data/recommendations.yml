@@ -2,6 +2,56 @@ linkedin_profile_url: https://www.linkedin.com/in/mohammadreza-barati/
 
 # Optional highlights are exact, non-overlapping passages from the original text.
 entries:
+  - id: sven-krantz-knutzen
+    name: Sven Krantz-Knutzen
+    title: Content Intelligence Director
+    organisation: Wolters Kluwer
+    date: '2026-12'
+    source_type: linkedin
+    publication_approved: true
+    carousel: true
+    carousel_order: -1
+    additional_role: Former direct manager
+    carousel_excerpt: >-
+      Moe brings strong expertise in knowledge architecture, RDF, and related technologies. What makes him particularly valuable is his continuous drive to learn and innovate.
+    highlights:
+      - >-
+        Moe brings strong expertise in knowledge architecture, RDF, and related technologies. What makes him particularly valuable is his continuous drive to learn and innovate.
+      - >-
+        He has also taken responsibility for training and onboarding stakeholders and end users, demonstrating his ability to share knowledge and support technology adoption.
+    text: |-
+      I have had the pleasure of working with Moe for several years as his direct manager and have always valued his technical expertise, dedication, and proactive mindset.
+
+      Moe brings strong expertise in knowledge architecture, RDF, and related technologies. What makes him particularly valuable is his continuous drive to learn and innovate. In recent years, he has proactively expanded his capabilities into agentic engineering, AI-driven workflows, and modern documentation approaches, consistently exploring how emerging technologies can create practical value.
+
+      Equally important are his reliability and collaborative spirit. Moe is always willing to support colleagues, step in when needed, and deliver results, even in challenging and high-pressure situations. He has also taken responsibility for training and onboarding stakeholders and end users, demonstrating his ability to share knowledge and support technology adoption.
+
+      I have truly appreciated working with Moe and would highly recommend him as a skilled, committed, and forward-thinking professional.
+
+  - id: christian-dirschl
+    name: Christian Dirschl
+    title: Chief Content Architect
+    organisation: Wolters Kluwer
+    date: '2026-12'
+    source_type: linkedin
+    publication_approved: true
+    carousel: true
+    carousel_order: 0
+    additional_role: Senior colleague
+    carousel_excerpt: >-
+      In addition, Moe is a very kind and polite person who always feels responsible for the team's balance and health. Therefore, we all appreciate and enjoy the way he treats people from very different cultural backgrounds and very different levels of expertise. He sees the big picture and works towards it.
+    highlights:
+      - >-
+        In addition, Moe is a very kind and polite person who always feels responsible for the team's balance and health.
+      - >-
+        He sees the big picture and works towards it.
+    text: |-
+      I work with Moe in the Knowledge Management Team at Wolters Kluwer for several years now. I enjoy his participation and contribution to the team's successes every day. He is working hard and he always wants to improve and get better - which he does. I can always rely on him when we need to work on something new or on important, yet routine work. He delivers on time with the required quality.
+
+      This year 2026 was a very challenging year for all of us with having to change our WoW towards agentic AI methodology, procedures and tools. Moe accepted these challenges and moved forward with a lot of progress for the team and for himself in the end.
+
+      In addition, Moe is a very kind and polite person who always feels responsible for the team's balance and health. Therefore, we all appreciate and enjoy the way he treats people from very different cultural backgrounds and very different levels of expertise. He sees the big picture and works towards it. I am pleased to know him, both as a colleague and as a friend. I look forward to more years to come to work with him as closely as possible.
+
   - id: mehrdad-sadeghi
     name: Mehrdad Sadeghi
     title: English Trainer

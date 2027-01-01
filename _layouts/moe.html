@@ -49,7 +49,8 @@
   </main>
   <footer class="moe-frame moe-footer">
     <div>
-      <p>© {{ "now" | date: "%Y" }} · All rights reserved.</p>
+      <p>© <span id="copyright-year">2027</span> · All rights reserved.</p>
+      <script>document.getElementById("copyright-year").textContent = new Date().getFullYear();</script>
       <a href="#site">Back to top <span aria-hidden="true">↑</span></a>
       {% if visible_recommendations.size > 0 %}
         <a class="moe-footer-recommendations" href="{{ '/recommendations/' | relative_url }}"{% if page.url == "/recommendations/" %} aria-current="page"{% endif %}>Recommendations</a>
